@@ -63,9 +63,9 @@ mkdocs.yml                  # GitHub Pages site configuration
 | `ForMathlib/Algebra/Lie/Cohomology/Basic.lean` | Cochains, `ι_x`, `L_x`, `d_n` | Verified |
 | `ForMathlib/Algebra/Lie/Cohomology/LowDegree.lean` | Comparison with `d₁₂`, `d₂₃` | Verified |
 | `ForMathlib/Algebra/Lie/Cohomology/CartanMagic.lean` | Cartan magic, `d² = 0`, `ceCohomology` | Verified |
-| `ForMathlib/Algebra/Lie/Cohomology/Dixmier.lean` | Codim-1 Dixmier LES (`δ = L_X`) | Experimental scaffold |
-| `ForMathlib/Algebra/Lie/Cohomology/Gysin.lean` | 1D central Gysin LES | Experimental scaffold |
-| `ForMathlib/Algebra/Lie/Cohomology/CupProduct.lean` | Cup product via `domCoprod` | Experimental scaffold |
+| `ForMathlib/Algebra/Lie/Cohomology/Dixmier.lean` | Codim-1 Dixmier LES (`δ = L_X`) | Verified |
+| `ForMathlib/Algebra/Lie/Cohomology/Gysin.lean` | 1D central Gysin LES | Verified |
+| `ForMathlib/Algebra/Lie/Cohomology/CupProduct.lean` | Cup product via `domCoprod` | Verified |
 | `ForMathlib/LinearAlgebra/Matrix/RankCert.lean` | `Matrix.rank_eq_of_cert` | Verified |
 | `DaniMainkar/Basic.lean` | Definition, nilpotency, basis, `isoEquiv`, `lift` | Verified |
 | `DaniMainkar/Grading.lean` | Weight bigrading `C^{p,w}` | Experimental scaffold |

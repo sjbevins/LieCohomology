@@ -5,5 +5,8 @@ public import LieCohomology.DaniMainkar.Basic
 public import LieCohomology.DaniMainkar.Examples
 public import LieCohomology.ForMathlib.Algebra.Lie.Cohomology.Basic
 public import LieCohomology.ForMathlib.Algebra.Lie.Cohomology.CartanMagic
+public import LieCohomology.ForMathlib.Algebra.Lie.Cohomology.CupProduct
+public import LieCohomology.ForMathlib.Algebra.Lie.Cohomology.Dixmier
+public import LieCohomology.ForMathlib.Algebra.Lie.Cohomology.Gysin
 public import LieCohomology.ForMathlib.Algebra.Lie.Cohomology.LowDegree
 public import LieCohomology.ForMathlib.LinearAlgebra.Matrix.RankCert

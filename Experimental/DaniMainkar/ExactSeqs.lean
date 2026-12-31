@@ -5,8 +5,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import LieCohomology.DaniMainkar.Basic
-public import Experimental.ForMathlib.Algebra.Lie.Cohomology.Dixmier
-public import Experimental.ForMathlib.Algebra.Lie.Cohomology.Gysin
+public import LieCohomology.ForMathlib.Algebra.Lie.Cohomology.Dixmier
+public import LieCohomology.ForMathlib.Algebra.Lie.Cohomology.Gysin
 public import Mathlib.Combinatorics.SimpleGraph.DeleteEdges
 
 /-!
