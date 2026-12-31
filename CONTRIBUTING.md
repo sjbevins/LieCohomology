@@ -70,5 +70,5 @@ When a module compiles with zero `sorry` and zero extra axioms:
 ## Upstreaming to Mathlib
 
 General results under `LieCohomology/ForMathlib/` are structured for small, self-contained PRs
-(see [docs/ROADMAP.md](docs/ROADMAP.md)). Please check Mathlib `master` and open PRs first, write
+(see [wiki/src/content/docs/guide/roadmap.mdx](wiki/src/content/docs/guide/roadmap.mdx)). Please check Mathlib `master` and open PRs first, write
 your own PR description, and follow Mathlib's AI-disclosure policy.

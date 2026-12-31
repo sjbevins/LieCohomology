@@ -2,10 +2,10 @@ name: Deploy Wiki (GitHub Pages)
 
 on:
   push:
-    branches: [main]
+    branches: [main, ai-formalization]
     paths:
-      - "docs/**"
-      - "mkdocs.yml"
+      - "wiki/**"
+      - "scripts/sync_wiki_data.py"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -23,16 +23,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-node@v4
         with:
-          python-version: "3.12"
-      - name: Install MkDocs Material
-        run: pip install --no-cache-dir mkdocs-material pymdown-extensions
-      - name: Build site
-        run: mkdocs build --strict
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: "wiki/package-lock.json"
+      - name: Install dependencies
+        working-directory: wiki
+        run: npm ci
+      - name: Build Astro Starlight wiki
+        working-directory: wiki
+        run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: wiki/dist
 
   deploy:
     needs: build

@@ -1,0 +1,109 @@
+---
+title: Dani–Mainkar & Essential Cohomology
+description: Dani–Mainkar (2005), Pouseele–Tirao (2009), Mainkar (2015), Aldi–Bevins (2024), ABGGLP (2025), and AGGHK (2026).
+---
+
+import TheoremBox from '../../../components/TheoremBox.astro';
+
+This page synthesizes the modern graph-theoretic literature leading directly to [Path Graphs (`arXiv:2611.17014v2`)](/LieCohomology/literature/path-graphs-2611-17014/).
+
+## Dani–Mainkar (2005) & Mainkar (2015)
+
+- **Dani–Mainkar (2005):** Associates to every finite simple graph $G = (V, E)$ the 2-step nilpotent Lie algebra $\mathcal{L}(G)$ spanned by vertices $x_i$ and edges $x_{i,j}$ ($i < j, \{i, j\} \in E$) with $[x_i, x_j] = x_{i,j}$. Formalized in `DaniMainkar/Basic.lean` (`DaniMainkar`, `lowerCentralSeries_two_eq_bot`, `isoEquiv`, `lift`) and `DaniMainkar/Grading.lean`.
+
+<TheoremBox
+  kind="Theorem"
+  title="Graph Isomorphism Rigidity"
+  citation="Mainkar 2015; Aldi–Bevins 2024"
+  status="verified"
+  hypothesis="any Field k"
+  leanDecl="iso_iff_lieEquiv"
+  leanFile="DaniMainkar/Literature/Rigidity.lean"
+>
+  Two finite simple graphs are isomorphic if and only if their Dani–Mainkar Lie algebras are isomorphic:
+
+  $$
+  G \cong H \iff \mathcal{L}(G) \cong \mathcal{L}(H).
+  $$
+
+  Strengthened from characteristic $0$ to **every field $k$** via the derivation-algebra twin-class block structure (`RigidityDeriv.lean`).
+</TheoremBox>
+
+## Pouseele–Tirao (2009) — Symplectic Criterion & $b_2(G)$
+
+<TheoremBox
+  kind="Theorem"
+  title="Symplectic Criterion"
+  citation="Pouseele–Tirao 2009; Aldi–Bevins 2024 Thm. 13"
+  status="verified"
+  hypothesis="any Field k"
+  leanDecl="hasSymplecticForm_iff"
+  leanFile="DaniMainkar/Literature/Symplectic.lean"
+>
+  $\mathcal{L}(G)$ admits a symplectic form (closed non-degenerate 2-cochain) if and only if $|V(G)| + |E(G)|$ is even and $G$ admits a **system of distinct representatives** selecting one endpoint from each edge. (Equivalence with per-component $|E(C)| \le |V(C)|$ via Hall's theorem is scheduled in Phase 1.)
+</TheoremBox>
+
+<TheoremBox
+  kind="Theorem"
+  title="Low-Degree Betti Numbers b₀, b₁, b₂"
+  citation="Pouseele–Tirao 2009; ABGGLP 2025 Thm. 26"
+  status="verified"
+  hypothesis="any Field k"
+  leanDecl="bettiNumber_zero, bettiNumber_one, bettiNumber_two"
+  leanFile="DaniMainkar/Literature/LowDegree.lean"
+>
+  $$
+  b_0(G) = 1, \qquad b_1(G) = |V(G)|, \qquad 2b_2(G) + 2t_3(G) = |V|(|V| - 1) + \sum_{v \in V} (\deg v)^2,
+  $$
+
+  where $t_3(G)$ is the number of triangles ($K_3$ cliques) in $G$. Stated in multiplied-by-2 form to remain exact in `ℕ` over every field $k$.
+</TheoremBox>
+
+## Aldi–Bevins (2024) — Hypergraphs & 2-Step Nilpotent $L_\infty$-Algebras
+
+- **Reference:** *J. Pure Appl. Algebra* **228**(6) (2024), 107593 ([`arXiv:2212.13608`](https://arxiv.org/abs/2212.13608)).
+- **Formalized ($N = 2$ graph case):** rigidity (`iso_iff_lieEquiv`), SDR symplectic criterion (`hasSymplecticForm_iff`), $b_0(G) = 1$, $b_1(G) = |V|$, and $b_2(G)$ over any field $k$.
+- **Scheduled (Phase 4):** general finite simple hypergraphs, 2-step nilpotent $L_\infty$-algebras ($N \ge 3$), $L_\infty$ CE complex, hypergraph rigidity, SDR symplectic theorem, and low-degree $b_i(H)$ for $i \le N$.
+
+## ABGGLP (2025) — Essential Cohomology & Induced-Subgraph Decomposition
+
+- **Reference:** M. Aldi, A. Butler, J. Gardiner, D. Grandini, M. Lichtenwalner, K. Pan, *JPAA* **229**(1) (2025), 107838 ([`arXiv:2402.14188`](https://arxiv.org/abs/2402.14188)).
+
+<TheoremBox
+  kind="Theorem"
+  title="Induced-Subgraph Decomposition"
+  citation="ABGGLP 2025 Def. 15 & Thm. 20"
+  status="verified"
+  hypothesis="Field k"
+  leanDecl="supportCochain, essentialCohomology, bettiNumber_eq_sum_essential, poincarePoly_eq_sum_essential"
+  leanFile="DaniMainkar/Essential.lean"
+>
+  Because the differential preserves vertex support $S \subseteq V(G)$, the complex decomposes as $\mathcal{C}^\bullet(G) = \bigoplus_{S \subseteq V} \mathcal{C}^\bullet(G, S)$, yielding
+
+  $$
+  b_p(G) = \sum_{S \subseteq V(G)} \beta_p(G[S]),
+  \qquad
+  b(G, x) = \sum_{S \subseteq V(G)} \beta(G[S], x),
+  $$
+
+  together with disjoint-union multiplicativity $\beta(G_1 + G_2, x) = \beta(G_1, x)\beta(G_2, x)$, monotonicity $b_p(G[S]) \le b_p(G)$, and Euler characteristics $b(G, -1) = 0$ ($V \ne \varnothing$) and $\beta(G, -1) = (-1)^{|V|}$.
+</TheoremBox>
+
+<TheoremBox
+  kind="Lemma"
+  title="Essential Diagonal of Star Graphs"
+  citation="ABGGLP 2025"
+  status="verified"
+  hypothesis="CharZero k₀"
+  leanDecl="essentialBetti_starGraph_diag"
+  leanFile="DaniMainkar/Literature/StarGraphs.lean"
+>
+  For every $n \ge 1$, $\beta_n(S_n) = \binom{n}{\lfloor n/2 \rfloor} - 1$.
+</TheoremBox>
+
+- **Scheduled (Phase 2):** explicit 23-subgraph formula for $b_3(G)$, general $\beta_p(S_n)$ for all $p$, and GGI solvable graph Lie algebras $\mathcal{L}(G, \Sigma)$.
+
+## AGGHK (2026a, 2026b) — Independence Polynomials & Lower Bounds
+
+- **References:** *Ars Combin.* **169** (2026), 3–18; *JPAA* **230**(7) (2026), 108169.
+- Relates 2-step nilpotent Lie/hypergraph cohomology and the independence number/polynomial of graphs and hypergraphs. *(Scheduled in Phase 3.)*

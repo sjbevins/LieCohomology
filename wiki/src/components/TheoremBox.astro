@@ -1,0 +1,54 @@
+---
+interface Props {
+  kind?: 'Theorem' | 'Lemma' | 'Proposition' | 'Corollary' | 'Definition' | 'Remark' | 'Conjecture';
+  title?: string;
+  citation?: string;
+  status?: 'verified' | 'planned';
+  hypothesis?: string;
+  leanDecl?: string;
+  leanFile?: string;
+}
+
+const {
+  kind = 'Theorem',
+  title,
+  citation,
+  status = 'verified',
+  hypothesis,
+  leanDecl,
+  leanFile,
+} = Astro.props;
+
+const ghUrl = leanFile
+  ? `https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/${leanFile}`
+  : null;
+---
+
+<aside class={`mono-thm mono-thm-${status}`}>
+  <div class="mono-thm-head">
+    <div class="mono-thm-heading">
+      <span class="mono-thm-kind">{kind}</span>
+      {title && <strong> — {title}</strong>}
+      {citation && <span style="color: var(--mono-ink-muted); font-size: 0.9rem;"> ({citation})</span>}
+    </div>
+    <div class="mono-thm-badges">
+      {hypothesis && <span class="mono-badge mono-badge-muted">{hypothesis}</span>}
+      <span class={`mono-badge ${status === 'verified' ? 'mono-badge-verified' : 'mono-badge-planned'}`}>
+        {status === 'verified' ? '✓ Verified' : 'Planned'}
+      </span>
+    </div>
+  </div>
+  <div class="mono-thm-body">
+    <slot />
+  </div>
+  {(leanDecl || ghUrl) && (
+    <div class="mono-thm-foot">
+      <span>{leanDecl ? <>Lean: <code>{leanDecl}</code></> : null}</span>
+      {ghUrl && (
+        <a href={ghUrl} target="_blank" rel="noopener noreferrer">
+          View source ↗
+        </a>
+      )}
+    </div>
+  )}
+</aside>

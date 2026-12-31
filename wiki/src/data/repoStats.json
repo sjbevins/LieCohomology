@@ -1,0 +1,594 @@
+{
+  "topLevelModules": 16,
+  "totalModules": 40,
+  "libraryFiles": 39,
+  "verifiedDeclarations": 1187,
+  "totalLoc": 26372,
+  "sorryCount": 0,
+  "experimentalFiles": 0,
+  "leanVersion": "v4.38.0-rc2",
+  "mathlibRev": "7faef73f",
+  "branch": "ai-formalization",
+  "commit": "895775a",
+  "ciStatus": "passing",
+  "groups": {
+    "ForMathlib": {
+      "count": 7,
+      "loc": 5184,
+      "files": [
+        {
+          "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/Basic.lean",
+          "rel": "ForMathlib/Algebra/Lie/Cohomology/Basic.lean",
+          "name": "Basic",
+          "loc": 1071,
+          "decls": 35
+        },
+        {
+          "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/CartanMagic.lean",
+          "rel": "ForMathlib/Algebra/Lie/Cohomology/CartanMagic.lean",
+          "name": "CartanMagic",
+          "loc": 510,
+          "decls": 15
+        },
+        {
+          "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/CupProduct.lean",
+          "rel": "ForMathlib/Algebra/Lie/Cohomology/CupProduct.lean",
+          "name": "CupProduct",
+          "loc": 1586,
+          "decls": 42
+        },
+        {
+          "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/Dixmier.lean",
+          "rel": "ForMathlib/Algebra/Lie/Cohomology/Dixmier.lean",
+          "name": "Dixmier",
+          "loc": 1141,
+          "decls": 38
+        },
+        {
+          "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/Gysin.lean",
+          "rel": "ForMathlib/Algebra/Lie/Cohomology/Gysin.lean",
+          "name": "Gysin",
+          "loc": 641,
+          "decls": 19
+        },
+        {
+          "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/LowDegree.lean",
+          "rel": "ForMathlib/Algebra/Lie/Cohomology/LowDegree.lean",
+          "name": "LowDegree",
+          "loc": 198,
+          "decls": 5
+        },
+        {
+          "path": "LieCohomology/ForMathlib/LinearAlgebra/Matrix/RankCert.lean",
+          "rel": "ForMathlib/LinearAlgebra/Matrix/RankCert.lean",
+          "name": "RankCert",
+          "loc": 37,
+          "decls": 1
+        }
+      ]
+    },
+    "DaniMainkar": {
+      "count": 7,
+      "loc": 4479,
+      "files": [
+        {
+          "path": "LieCohomology/DaniMainkar/Basic.lean",
+          "rel": "DaniMainkar/Basic.lean",
+          "name": "Basic",
+          "loc": 442,
+          "decls": 36
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/Essential.lean",
+          "rel": "DaniMainkar/Essential.lean",
+          "name": "Essential",
+          "loc": 3363,
+          "decls": 105
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/ExactSeqs.lean",
+          "rel": "DaniMainkar/ExactSeqs.lean",
+          "name": "ExactSeqs",
+          "loc": 152,
+          "decls": 6
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/Examples.lean",
+          "rel": "DaniMainkar/Examples.lean",
+          "name": "Examples",
+          "loc": 46,
+          "decls": 6
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/Grading.lean",
+          "rel": "DaniMainkar/Grading.lean",
+          "name": "Grading",
+          "loc": 396,
+          "decls": 13
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/Literature.lean",
+          "rel": "DaniMainkar/Literature.lean",
+          "name": "Literature",
+          "loc": 33,
+          "decls": 0
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/PathGraphs.lean",
+          "rel": "DaniMainkar/PathGraphs.lean",
+          "name": "PathGraphs",
+          "loc": 47,
+          "decls": 0
+        }
+      ]
+    },
+    "DaniMainkar/Literature": {
+      "count": 11,
+      "loc": 7044,
+      "files": [
+        {
+          "path": "LieCohomology/DaniMainkar/Literature/BooleanLattice.lean",
+          "rel": "DaniMainkar/Literature/BooleanLattice.lean",
+          "name": "BooleanLattice",
+          "loc": 726,
+          "decls": 11
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/Literature/Common.lean",
+          "rel": "DaniMainkar/Literature/Common.lean",
+          "name": "Common",
+          "loc": 900,
+          "decls": 29
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/Literature/LowDegree.lean",
+          "rel": "DaniMainkar/Literature/LowDegree.lean",
+          "name": "LowDegree",
+          "loc": 691,
+          "decls": 14
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/Literature/LowDegreeWt.lean",
+          "rel": "DaniMainkar/Literature/LowDegreeWt.lean",
+          "name": "LowDegreeWt",
+          "loc": 383,
+          "decls": 9
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/Literature/PoincareDuality.lean",
+          "rel": "DaniMainkar/Literature/PoincareDuality.lean",
+          "name": "PoincareDuality",
+          "loc": 383,
+          "decls": 4
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/Literature/Rigidity.lean",
+          "rel": "DaniMainkar/Literature/Rigidity.lean",
+          "name": "Rigidity",
+          "loc": 530,
+          "decls": 5
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/Literature/RigidityDeriv.lean",
+          "rel": "DaniMainkar/Literature/RigidityDeriv.lean",
+          "name": "RigidityDeriv",
+          "loc": 732,
+          "decls": 25
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/Literature/StarBool.lean",
+          "rel": "DaniMainkar/Literature/StarBool.lean",
+          "name": "StarBool",
+          "loc": 690,
+          "decls": 32
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/Literature/StarGraphs.lean",
+          "rel": "DaniMainkar/Literature/StarGraphs.lean",
+          "name": "StarGraphs",
+          "loc": 890,
+          "decls": 11
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/Literature/Symplectic.lean",
+          "rel": "DaniMainkar/Literature/Symplectic.lean",
+          "name": "Symplectic",
+          "loc": 610,
+          "decls": 6
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/Literature/TiraoBound.lean",
+          "rel": "DaniMainkar/Literature/TiraoBound.lean",
+          "name": "TiraoBound",
+          "loc": 509,
+          "decls": 13
+        }
+      ]
+    },
+    "DaniMainkar/PathGraphs": {
+      "count": 12,
+      "loc": 8614,
+      "files": [
+        {
+          "path": "LieCohomology/DaniMainkar/PathGraphs/Bridge.lean",
+          "rel": "DaniMainkar/PathGraphs/Bridge.lean",
+          "name": "Bridge",
+          "loc": 640,
+          "decls": 15
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/PathGraphs/Defs.lean",
+          "rel": "DaniMainkar/PathGraphs/Defs.lean",
+          "name": "Defs",
+          "loc": 724,
+          "decls": 36
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/PathGraphs/Diff.lean",
+          "rel": "DaniMainkar/PathGraphs/Diff.lean",
+          "name": "Diff",
+          "loc": 621,
+          "decls": 49
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/PathGraphs/EssDixmier.lean",
+          "rel": "DaniMainkar/PathGraphs/EssDixmier.lean",
+          "name": "EssDixmier",
+          "loc": 907,
+          "decls": 13
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/PathGraphs/EssPoly.lean",
+          "rel": "DaniMainkar/PathGraphs/EssPoly.lean",
+          "name": "EssPoly",
+          "loc": 293,
+          "decls": 13
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/PathGraphs/EssRecursion.lean",
+          "rel": "DaniMainkar/PathGraphs/EssRecursion.lean",
+          "name": "EssRecursion",
+          "loc": 999,
+          "decls": 34
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/PathGraphs/Exterior.lean",
+          "rel": "DaniMainkar/PathGraphs/Exterior.lean",
+          "name": "Exterior",
+          "loc": 763,
+          "decls": 65
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/PathGraphs/OpDInjective.lean",
+          "rel": "DaniMainkar/PathGraphs/OpDInjective.lean",
+          "name": "OpDInjective",
+          "loc": 789,
+          "decls": 10
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/PathGraphs/OperatorRelations.lean",
+          "rel": "DaniMainkar/PathGraphs/OperatorRelations.lean",
+          "name": "OperatorRelations",
+          "loc": 615,
+          "decls": 18
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/PathGraphs/Operators.lean",
+          "rel": "DaniMainkar/PathGraphs/Operators.lean",
+          "name": "Operators",
+          "loc": 673,
+          "decls": 42
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/PathGraphs/TopSplit.lean",
+          "rel": "DaniMainkar/PathGraphs/TopSplit.lean",
+          "name": "TopSplit",
+          "loc": 591,
+          "decls": 26
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/PathGraphs/TotalPoly.lean",
+          "rel": "DaniMainkar/PathGraphs/TotalPoly.lean",
+          "name": "TotalPoly",
+          "loc": 999,
+          "decls": 26
+        }
+      ]
+    },
+    "Compute": {
+      "count": 2,
+      "loc": 1010,
+      "files": [
+        {
+          "path": "LieCohomology/Compute/DiffMatrix.lean",
+          "rel": "Compute/DiffMatrix.lean",
+          "name": "DiffMatrix",
+          "loc": 850,
+          "decls": 21
+        },
+        {
+          "path": "LieCohomology/Compute/RREF.lean",
+          "rel": "Compute/RREF.lean",
+          "name": "RREF",
+          "loc": 160,
+          "decls": 12
+        }
+      ]
+    }
+  },
+  "files": [
+    {
+      "path": "LieCohomology/Compute/DiffMatrix.lean",
+      "rel": "Compute/DiffMatrix.lean",
+      "name": "DiffMatrix",
+      "loc": 850,
+      "decls": 21
+    },
+    {
+      "path": "LieCohomology/Compute/RREF.lean",
+      "rel": "Compute/RREF.lean",
+      "name": "RREF",
+      "loc": 160,
+      "decls": 12
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/Basic.lean",
+      "rel": "DaniMainkar/Basic.lean",
+      "name": "Basic",
+      "loc": 442,
+      "decls": 36
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/Essential.lean",
+      "rel": "DaniMainkar/Essential.lean",
+      "name": "Essential",
+      "loc": 3363,
+      "decls": 105
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/ExactSeqs.lean",
+      "rel": "DaniMainkar/ExactSeqs.lean",
+      "name": "ExactSeqs",
+      "loc": 152,
+      "decls": 6
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/Examples.lean",
+      "rel": "DaniMainkar/Examples.lean",
+      "name": "Examples",
+      "loc": 46,
+      "decls": 6
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/Grading.lean",
+      "rel": "DaniMainkar/Grading.lean",
+      "name": "Grading",
+      "loc": 396,
+      "decls": 13
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/Literature/BooleanLattice.lean",
+      "rel": "DaniMainkar/Literature/BooleanLattice.lean",
+      "name": "BooleanLattice",
+      "loc": 726,
+      "decls": 11
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/Literature/Common.lean",
+      "rel": "DaniMainkar/Literature/Common.lean",
+      "name": "Common",
+      "loc": 900,
+      "decls": 29
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/Literature/LowDegree.lean",
+      "rel": "DaniMainkar/Literature/LowDegree.lean",
+      "name": "LowDegree",
+      "loc": 691,
+      "decls": 14
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/Literature/LowDegreeWt.lean",
+      "rel": "DaniMainkar/Literature/LowDegreeWt.lean",
+      "name": "LowDegreeWt",
+      "loc": 383,
+      "decls": 9
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/Literature/PoincareDuality.lean",
+      "rel": "DaniMainkar/Literature/PoincareDuality.lean",
+      "name": "PoincareDuality",
+      "loc": 383,
+      "decls": 4
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/Literature/Rigidity.lean",
+      "rel": "DaniMainkar/Literature/Rigidity.lean",
+      "name": "Rigidity",
+      "loc": 530,
+      "decls": 5
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/Literature/RigidityDeriv.lean",
+      "rel": "DaniMainkar/Literature/RigidityDeriv.lean",
+      "name": "RigidityDeriv",
+      "loc": 732,
+      "decls": 25
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/Literature/StarBool.lean",
+      "rel": "DaniMainkar/Literature/StarBool.lean",
+      "name": "StarBool",
+      "loc": 690,
+      "decls": 32
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/Literature/StarGraphs.lean",
+      "rel": "DaniMainkar/Literature/StarGraphs.lean",
+      "name": "StarGraphs",
+      "loc": 890,
+      "decls": 11
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/Literature/Symplectic.lean",
+      "rel": "DaniMainkar/Literature/Symplectic.lean",
+      "name": "Symplectic",
+      "loc": 610,
+      "decls": 6
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/Literature/TiraoBound.lean",
+      "rel": "DaniMainkar/Literature/TiraoBound.lean",
+      "name": "TiraoBound",
+      "loc": 509,
+      "decls": 13
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/Literature.lean",
+      "rel": "DaniMainkar/Literature.lean",
+      "name": "Literature",
+      "loc": 33,
+      "decls": 0
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/PathGraphs/Bridge.lean",
+      "rel": "DaniMainkar/PathGraphs/Bridge.lean",
+      "name": "Bridge",
+      "loc": 640,
+      "decls": 15
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/PathGraphs/Defs.lean",
+      "rel": "DaniMainkar/PathGraphs/Defs.lean",
+      "name": "Defs",
+      "loc": 724,
+      "decls": 36
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/PathGraphs/Diff.lean",
+      "rel": "DaniMainkar/PathGraphs/Diff.lean",
+      "name": "Diff",
+      "loc": 621,
+      "decls": 49
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/PathGraphs/EssDixmier.lean",
+      "rel": "DaniMainkar/PathGraphs/EssDixmier.lean",
+      "name": "EssDixmier",
+      "loc": 907,
+      "decls": 13
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/PathGraphs/EssPoly.lean",
+      "rel": "DaniMainkar/PathGraphs/EssPoly.lean",
+      "name": "EssPoly",
+      "loc": 293,
+      "decls": 13
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/PathGraphs/EssRecursion.lean",
+      "rel": "DaniMainkar/PathGraphs/EssRecursion.lean",
+      "name": "EssRecursion",
+      "loc": 999,
+      "decls": 34
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/PathGraphs/Exterior.lean",
+      "rel": "DaniMainkar/PathGraphs/Exterior.lean",
+      "name": "Exterior",
+      "loc": 763,
+      "decls": 65
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/PathGraphs/OpDInjective.lean",
+      "rel": "DaniMainkar/PathGraphs/OpDInjective.lean",
+      "name": "OpDInjective",
+      "loc": 789,
+      "decls": 10
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/PathGraphs/OperatorRelations.lean",
+      "rel": "DaniMainkar/PathGraphs/OperatorRelations.lean",
+      "name": "OperatorRelations",
+      "loc": 615,
+      "decls": 18
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/PathGraphs/Operators.lean",
+      "rel": "DaniMainkar/PathGraphs/Operators.lean",
+      "name": "Operators",
+      "loc": 673,
+      "decls": 42
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/PathGraphs/TopSplit.lean",
+      "rel": "DaniMainkar/PathGraphs/TopSplit.lean",
+      "name": "TopSplit",
+      "loc": 591,
+      "decls": 26
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/PathGraphs/TotalPoly.lean",
+      "rel": "DaniMainkar/PathGraphs/TotalPoly.lean",
+      "name": "TotalPoly",
+      "loc": 999,
+      "decls": 26
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/PathGraphs.lean",
+      "rel": "DaniMainkar/PathGraphs.lean",
+      "name": "PathGraphs",
+      "loc": 47,
+      "decls": 0
+    },
+    {
+      "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/Basic.lean",
+      "rel": "ForMathlib/Algebra/Lie/Cohomology/Basic.lean",
+      "name": "Basic",
+      "loc": 1071,
+      "decls": 35
+    },
+    {
+      "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/CartanMagic.lean",
+      "rel": "ForMathlib/Algebra/Lie/Cohomology/CartanMagic.lean",
+      "name": "CartanMagic",
+      "loc": 510,
+      "decls": 15
+    },
+    {
+      "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/CupProduct.lean",
+      "rel": "ForMathlib/Algebra/Lie/Cohomology/CupProduct.lean",
+      "name": "CupProduct",
+      "loc": 1586,
+      "decls": 42
+    },
+    {
+      "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/Dixmier.lean",
+      "rel": "ForMathlib/Algebra/Lie/Cohomology/Dixmier.lean",
+      "name": "Dixmier",
+      "loc": 1141,
+      "decls": 38
+    },
+    {
+      "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/Gysin.lean",
+      "rel": "ForMathlib/Algebra/Lie/Cohomology/Gysin.lean",
+      "name": "Gysin",
+      "loc": 641,
+      "decls": 19
+    },
+    {
+      "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/LowDegree.lean",
+      "rel": "ForMathlib/Algebra/Lie/Cohomology/LowDegree.lean",
+      "name": "LowDegree",
+      "loc": 198,
+      "decls": 5
+    },
+    {
+      "path": "LieCohomology/ForMathlib/LinearAlgebra/Matrix/RankCert.lean",
+      "rel": "ForMathlib/LinearAlgebra/Matrix/RankCert.lean",
+      "name": "RankCert",
+      "loc": 37,
+      "decls": 1
+    }
+  ]
+}

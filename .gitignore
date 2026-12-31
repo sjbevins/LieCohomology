@@ -22,3 +22,8 @@ __pycache__/
 
 # Papers and collaboration material stay out of the repository (licences, confidentiality).
 *.pdf
+
+# Astro Starlight wiki build outputs
+/wiki/node_modules/
+/wiki/dist/
+/wiki/.astro/

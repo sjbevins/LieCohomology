@@ -1,0 +1,207 @@
+---
+title: Path Graphs (arXiv:2611.17014v2)
+description: Complete companion guide to the verified Lean 4 formalization of path-graph Poincaré polynomials over any field k.
+---
+
+import TheoremBox from '../../../components/TheoremBox.astro';
+
+This page is a structured companion to **Aldi, Bevins, Chatzitheodoridis, Da Silva, Frias, and Mejía Gómez**, *Poincaré polynomials of nilmanifolds associated with path graphs*, [`arXiv:2611.17014v2`](https://arxiv.org/abs/2611.17014), and its **verified Lean 4 formalization** in `LieCohomology/DaniMainkar/PathGraphs.lean` (12 submodules: `Defs`, `Exterior`, `Diff`, `TopSplit`, `Bridge`, `Operators`, `EssDixmier`, `OperatorRelations`, `OpDInjective`, `EssRecursion`, `EssPoly`, and `TotalPoly`).
+
+All **10 formalized theorems** below compile with **zero `sorry`**, **standard axioms only**, and hold over an **arbitrary field `k`** (no `[CharZero k]` hypothesis required).
+
+## 1. Strategy Overview
+
+Direct computation of $H^\bullet(\mathcal{N}(P_n))$ scales exponentially because $\dim \mathcal{C}^\bullet(P_n) = 2^{2n - 1}$. Instead, the paper exploits two facts:
+
+1. Every induced subgraph of $P_n$ is a **disjoint union of smaller paths**.
+2. By ABGGLP (2025) Thm. 20, $b(P_n, x)$ is completely determined by $\beta(P_m, x)$ ($m \le n$) via $\beta(G_1 + G_2, x) = \beta(G_1, x)\beta(G_2, x)$.
+
+## 2. Cohomology Operators (§2.3)
+
+With $H_n^k := H^k(P_n)$ and $H_0^\bullet := \operatorname{span}([1])$:
+
+| Operator | Signature | Formula | Role |
+|---|---|---|---|
+| $I_n$ | $H_{n-1}^\bullet \to H_n^\bullet$ | $[\omega] \mapsto [\omega]$ | Inclusion (monic) |
+| $A_n$ | $H_{n-1}^\bullet \to H_n^{\bullet+1}$ | $[\omega] \mapsto [x_n^* \omega]$ | Wedge with new vertex ($A_n A_{n-1} = 0$) |
+| $B_n$ | $H_{n-1}^\bullet \to H_n^{\bullet+2}$ | $[\omega] \mapsto [x_n^* x_{n-1,n}^* \omega]$ | Wedge with new vertex & edge (monic) |
+| $D_n$ | $H_{n-1}^\bullet \to H_n^{\bullet+2}$ | $[\omega] \mapsto [x_{n-1,n}^* x_{n-1}^* \omega]$ | Auxiliary ($A_{n+1} B_n = D_{n+1} I_n A_n$) |
+| $C_n$ | $\kappa_{n-1} \to H_n^{\bullet+1}$ | $[\omega] \mapsto [x_n^* \eta + x_{n-1,n}^* \omega]$ | **Triple Massey product** $\langle x_n^*, x_{n-1}^*, \omega \rangle$ |
+
+## 3. Essential Betti Recursion (§3)
+
+<TheoremBox
+  kind="Theorem"
+  title="Coupled (p, q, r, t) Essential Recursion"
+  citation="Thm. 3.10"
+  status="verified"
+  hypothesis="any Field k"
+  leanDecl="pathPQRT, pathEssBettiRec, pathEssBetti_eq_rec"
+  leanFile="DaniMainkar/PathGraphs/EssRecursion.lean"
+>
+  For all $n \ge 1$ and $k \ge 1$, $\beta_k(P_n) = p_{n,k} + q_{n,k} + r_{n,k} + t_{n,k}$, where for $n, k \ge 3$:
+
+  $$
+  \begin{aligned}
+  p_{n,k} &= r_{n-1,k-1} + t_{n-1,k-1}, \\
+  q_{n,k} &= p_{n-1,k-2} + p_{n-2,k-2} + q_{n-1,k-2} + q_{n-2,k-2} + r_{n-1,k-2}, \\
+  r_{n,k} &= r_{n-2,k-2} + t_{n-1,k-2} + t_{n-2,k-2}, \\
+  t_{n,k} &= p_{n-1,k-1} + p_{n-2,k-1} + q_{n-1,k-1} + q_{n-2,k-1} + r_{n-1,k-1}
+  \end{aligned}
+  $$
+
+  with initial values $p_{1,1} = 1$, $r_{2,2} = 1$, $t_{2,2} = 1$, $t_{3,2} = 1$, $q_{2,3} = 1$.
+</TheoremBox>
+
+### Verified Table of Essential Betti Numbers $\beta_k(P_n)$ (Table 5)
+
+| $n \setminus k$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **1** | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| **2** | 0 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| **3** | 0 | 1 | 4 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| **4** | 0 | 0 | 1 | 8 | 9 | 4 | 1 | 0 | 0 | 0 | 0 |
+| **5** | 0 | 0 | 0 | 5 | 17 | 22 | 15 | 5 | 1 | 0 | 0 |
+| **6** | 0 | 0 | 0 | 1 | 8 | 37 | 56 | 44 | 22 | 6 | 1 |
+
+## 4. Essential & Total Poincaré Polynomials (§4–§5)
+
+<TheoremBox
+  kind="Lemma"
+  title="Scalar & Polynomial Essential Recursions"
+  citation="Lem. 4.1 & Lem. 4.2"
+  status="verified"
+  hypothesis="any Field k"
+  leanDecl="pathEssBetti_rec_scalar, pathEssPolyRec, pathEssPoincarePoly_rec"
+  leanFile="DaniMainkar/PathGraphs/EssPoly.lean"
+>
+  For $n \ge 4$:
+
+  $$
+  \beta_n(x) = x^2 \beta_{n-1}(x) + x^2(3 + x)\beta_{n-2}(x) + x^2(1 + x)\beta_{n-3}(x).
+  $$
+</TheoremBox>
+
+<TheoremBox
+  kind="Theorem"
+  title="Explicit Essential Poincaré Polynomial"
+  citation="Thm. 4.3"
+  status="verified"
+  hypothesis="any Field k"
+  leanDecl="thetaPoly, pathEssPoincarePoly_explicit"
+  leanFile="DaniMainkar/PathGraphs/EssPoly.lean"
+>
+  For all $n \ge 3$:
+
+  $$
+  \beta_{n+1}(x) = x\Theta_n(x) + 2x^2 \Theta_{n-1}(x) + x^2(1+x)\Theta_{n-2}(x).
+  $$
+</TheoremBox>
+
+<TheoremBox
+  kind="Lemma"
+  title="Convolution & Total Polynomial Recursion"
+  citation="Lem. 5.2 & Lem. 5.3"
+  status="verified"
+  hypothesis="any Field k"
+  leanDecl="pathPoincarePoly_convolution, pathPolyRec, pathPoincarePoly_rec"
+  leanFile="DaniMainkar/PathGraphs/TotalPoly.lean"
+>
+  For $n \ge 2$, $b_n(x) = \beta_n(x) + \sum_{j=1}^n \beta_{n-j}(x) b_{j-1}(x)$. For $n \ge 1$:
+
+  $$
+  b_{n+2}(x) = (1 + x^2) b_{n+1}(x) + x(1 + x)^2 b_n(x).
+  $$
+</TheoremBox>
+
+<TheoremBox
+  kind="Theorem"
+  title="Explicit Total Poincaré Polynomial"
+  citation="Thm. 5.4"
+  status="verified"
+  hypothesis="any Field k"
+  leanDecl="psiPoly, pathPoincarePoly_explicit"
+  leanFile="DaniMainkar/PathGraphs/TotalPoly.lean"
+>
+  For all $n \ge 1$:
+
+  $$
+  b_{n+1}(x) = (1 + x)\bigl(\Psi_n(x) + x\Psi_{n-1}(x)\bigr).
+  $$
+</TheoremBox>
+
+<TheoremBox
+  kind="Proposition"
+  title="Strict Unimodality"
+  citation="Prop. 5.6"
+  status="verified"
+  hypothesis="any Field k"
+  leanDecl="pathBetti_unimodal"
+  leanFile="DaniMainkar/PathGraphs/TotalPoly.lean"
+>
+  For all $n$ and $1 \le p \le n - 1$, $b_{n, p-1} < b_{n, p}$.
+</TheoremBox>
+
+## 5. Total Cohomology, Diameter Bound, & Remaining Results (§6)
+
+<TheoremBox
+  kind="Theorem"
+  title="Exact Fibonacci Formula"
+  citation="Thm. 6.1"
+  status="verified"
+  hypothesis="any Field k"
+  leanDecl="pathTotalBetti_eq_fib"
+  leanFile="DaniMainkar/PathGraphs/TotalPoly.lean"
+>
+  For all $n \ge 1$, $b(P_n, 1) = 2^{n-1} F_{n+2}$ (where $F_0 = 0, F_1 = 1$).
+</TheoremBox>
+
+<TheoremBox
+  kind="Corollary"
+  title="Sharp Diameter Lower Bound"
+  citation="Cor. 6.3"
+  status="verified"
+  hypothesis="any Field k"
+  leanDecl="totalBetti_ge_diam_fib"
+  leanFile="DaniMainkar/PathGraphs/TotalPoly.lean"
+>
+  For every finite connected simple graph $G$,
+
+  $$
+  b(G, 1) \ge 2^{\operatorname{diam}(G)} F_{\operatorname{diam}(G) + 3}.
+  $$
+</TheoremBox>
+
+<TheoremBox
+  kind="Corollary"
+  title="Order of Vanishing of Essential Polynomials"
+  citation="Cor. 4.4 · Phase 1"
+  status="planned"
+  hypothesis="any Field k"
+>
+  $\beta_{3r+1}(x) = x^{2r+1} + \cdots$, $\beta_{3r+2}(x) = (3r+2)x^{2r+2} + \cdots$, $\beta_{3r+3}(x) = x^{2r+2} + \cdots$.
+</TheoremBox>
+
+<TheoremBox
+  kind="Theorem"
+  title="Binet-Style Formula & Rational Generating Functions"
+  citation="Prop. 5.1, Thms. 4.3/5.4 GFs, Thm. 5.5 · Phase 1"
+  status="planned"
+  hypothesis="PowerSeries / Real"
+>
+  Arocha composition formula, formal power series identities, and radical formula $b_n(x) = \frac{1+x}{\delta(x)}\bigl((\psi_+^n - \psi_-^n) + x(\psi_+^{n-1} - \psi_-^{n-1})\bigr)$ with $\delta(x) = \sqrt{(1+x)^4 + 4x^2}$.
+</TheoremBox>
+
+<TheoremBox
+  kind="Theorem"
+  title="Saddle-Point Asymptotics"
+  citation="Thm. 6.4 · Phase 5"
+  status="planned"
+  hypothesis="Complex analysis"
+>
+  For any fixed $k \ge 0$, as $n \to \infty$,
+
+  $$
+  b_{n+k}(P_n) \sim \sqrt{\frac{5 + 3\sqrt{5}}{40\pi n}}\, (1 + \sqrt{5})^n.
+  $$
+</TheoremBox>

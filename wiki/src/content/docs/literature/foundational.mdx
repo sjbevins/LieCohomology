@@ -1,0 +1,93 @@
+---
+title: Foundational Papers (1954–2000)
+description: Nomizu, Dixmier, Kostant, Sigg, Arocha, Armstrong–Cairns–Jessup, and Tirao in the context of LieCohomology.
+---
+
+import TheoremBox from '../../../components/TheoremBox.astro';
+
+Before the Dani–Mainkar graph construction existed, seven landmark papers established the tools used throughout `LieCohomology`.
+
+## Nomizu (1954) — Nilmanifold Cohomology Is Algebraic
+
+- **Reference:** K. Nomizu, *Ann. of Math.* (2) **59** (1954), 531–538.
+- **Core theorem:** For a simply connected nilpotent real Lie group $G$ with lattice $\Gamma \subset G$ and Lie algebra $\mathfrak{g}$, left-invariant differential forms induce an isomorphism
+
+$$
+H^\bullet_{\mathrm{dR}}(\Gamma \backslash G) \cong H^\bullet_{\mathrm{CE}}(\mathfrak{g}, \mathbb{R}).
+$$
+
+- **Why it matters here:** Every Dani–Mainkar Lie algebra has structure constants in $\{-1, 0, 1\}$, so it admits a lattice $\Gamma$ by Mal'cev's criterion, turning topological de Rham cohomology into exact finite-dimensional linear algebra over $\mathbb{Q}$. *(Background context; not formalized in Lean.)*
+
+## Dixmier (1955) — The Codimension-1 Ideal Exact Sequence
+
+<TheoremBox
+  kind="Theorem"
+  title="Dixmier Exact Sequence"
+  citation="Dixmier 1955"
+  status="verified"
+  hypothesis="CommRing R"
+  leanDecl="dixmierShortExact, dixmier_connecting_eq_lieDeriv"
+  leanFile="ForMathlib/Algebra/Lie/Cohomology/Dixmier.lean"
+>
+  If $\mathfrak{h} \subset \mathfrak{g}$ is an ideal of codimension $1$ with splitting $X \in \mathfrak{g} \setminus \mathfrak{h}$, there is a long exact sequence
+
+  $$
+  \cdots \to H^{p-1}(\mathfrak{h}, M) \xrightarrow{\;\mathcal{L}_X\;} H^{p-1}(\mathfrak{h}, M) \to H^p(\mathfrak{g}, M) \to H^p(\mathfrak{h}, M) \xrightarrow{\;\mathcal{L}_X\;} H^p(\mathfrak{h}, M) \to \cdots
+  $$
+
+  Our Lean formalization holds over any `CommRing R`, any `LieAlgebra R L`, and any `LieModule R L M` — not just nilpotent algebras with trivial coefficients.
+</TheoremBox>
+
+## Kostant (1961) & Sigg (1996) — Free 2-Step Nilpotent Algebras ($K_n$)
+
+- **References:** B. Kostant, *Ann. of Math.* (2) **74** (1961), 329–387; S. Sigg, *J. Algebra* **185** (1996), 144–161.
+- **Connection to graphs:** The complete graph $K_n$ yields the **free 2-step nilpotent Lie algebra** on $n$ generators, $\mathcal{L}(K_n) = V \oplus \Lambda^2 V$. Sigg computes the complete $\mathfrak{gl}(V)$-module decomposition of $H^\bullet(\mathcal{L}(K_n))$ via Kostant's Laplacian formula.
+- **Wiki examples:** Exact bigraded tables for $K_3$ (dim 6, total 36) and $K_4$ (dim 10, total 420) appear in [Comparing Graph Families](/LieCohomology/examples/comparing-families/). *(Formalization scheduled in Phase 3.)*
+
+## Arocha (1984) — Independent Sets in Path Graphs
+
+- **Reference:** J. L. Arocha, *Cienc. Mat. (Havana)* **5**(3) (1984), 103–110.
+- **Formula:** The number of independent sets of size $k$ in $P_n$ is $s_k(P_n) = \binom{n - k + 1}{k}$.
+- **Used in:** `arXiv:2611.17014v2` Prop. 5.1 to count induced disjoint unions of paths inside $P_n$. *(Scheduled in Phase 1.)*
+
+## Armstrong–Cairns–Jessup (1997) — Star Graphs $S_n$
+
+<TheoremBox
+  kind="Theorem"
+  title="Star-Graph Betti Numbers"
+  citation="ACJ 1997; ABGGLP 2025"
+  status="verified"
+  hypothesis="CharZero k₀"
+  leanDecl="bettiNumber_starGraph, totalBetti_starGraph"
+  leanFile="DaniMainkar/Literature/StarGraphs.lean"
+>
+  For the star graph $S_n = K_{1,n}$ ($|V| = n + 1$, $|E| = n$),
+
+  $$
+  b_p(S_n) = \binom{n + 1}{\lceil p/2 \rceil}\binom{n}{\lfloor p/2 \rfloor},
+  \qquad
+  b(S_n, 1) = 2 \binom{2n + 1}{n}.
+  $$
+
+  Proved via the Boolean-lattice raising operator (`BooleanLattice.lean`, `StarBool.lean`).
+</TheoremBox>
+
+## Tirao (2000) — Refined Toral Rank Conjecture Bound
+
+<TheoremBox
+  kind="Theorem"
+  title="Refined TRC Bound (Dani–Mainkar Graphs)"
+  citation="Tirao 2000"
+  status="verified"
+  hypothesis="any Field k"
+  leanDecl="totalBetti_ge_tirao"
+  leanFile="DaniMainkar/Literature/TiraoBound.lean"
+>
+  For every finite simple graph $G$ and arbitrary field $k$,
+
+  $$
+  b(G, 1) \ge 2^{|E| + \lfloor (|V| + 1)/2 \rfloor}.
+  $$
+
+  For general 2-step nilpotent Lie algebras with center $\mathfrak{z}$, Tirao proves $\dim H^\bullet(\mathfrak{g}) \ge 2^{\dim \mathfrak{z} + \lfloor (\operatorname{codim} \mathfrak{z} + 1)/2 \rfloor}$ (general non-graph upgrade scheduled in Phase 3). As `arXiv:2611.17014v2` Remark 6.2 shows, path graphs beat Tirao's bound by an exponential factor $\bigl(\frac{1 + \sqrt{5}}{2^{3/2}}\bigr)^n \approx 1.14^n$.
+</TheoremBox>

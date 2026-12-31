@@ -14,16 +14,17 @@ kernel-checked rank certificates), built on Mathlib `master` (`v4.38.0-rc2`).
 
 General results live under `ForMathlib/` at the exact paths they would occupy upstream in Mathlib.
 
-## Documentation & Interactive Wiki
+## Documentation & Interactive Monograph Wiki
 
-The full **MkDocs Material wiki** lives under `docs/` (`mkdocs.yml`) and deploys automatically to
+The **Academic Monograph wiki** lives under `wiki/` (built with **Astro Starlight**, React, and
+KaTeX, optimized for iPhone, iPhone Duo foldables, and desktop) and deploys automatically to
 GitHub Pages at **[sjbevins.github.io/LieCohomology](https://sjbevins.github.io/LieCohomology/)**
 via `.github/workflows/pages.yml`:
 
-- **[Codebase Map & Module DAG](docs/guide/codebase-map.md)** and **[Conventions & Rosetta Stone](docs/guide/conventions.md)** (`d = -Q`, `starGraph n` vs `pathGraph n`, `Nat.fib`)
-- **[Theorem-to-Lean Index](docs/literature/theorem-index.md)** and **[Path Graphs Companion (`arXiv:2611.17014v2`)](docs/literature/path-graphs-2611-17014.md)**
-- **[Graph Cohomology Atlas](docs/examples/graph-atlas.md)** (all 18 graphs on ≤ 4 vertices + `P_5, P_6, S_4, C_5`, House)
-- **[Worked Dixmier & Gysin on `P_3`](docs/examples/worked-dixmier-p3.md)** and **[Interactive Explorer](docs/examples/explorer.md)**
+- **[Codebase Map & Interactive Module DAG](wiki/src/content/docs/guide/codebase-map.mdx)** and **[Conventions & Rosetta Stone](wiki/src/content/docs/guide/conventions.mdx)** (`d = -Q`, `starGraph n` vs `pathGraph n`, `Nat.fib`)
+- **[Searchable Theorem-to-Lean Index](wiki/src/content/docs/literature/theorem-index.mdx)** and **[Path Graphs Companion (`arXiv:2611.17014v2`)](wiki/src/content/docs/literature/path-graphs-2611-17014.mdx)**
+- **[Interactive 23-Graph Cohomology Atlas](wiki/src/content/docs/examples/graph-atlas.mdx)** (all 18 graphs on ≤ 4 vertices + `P_5, P_6, S_4, C_5`, House)
+- **[Worked Dixmier & Gysin on `P_3`](wiki/src/content/docs/examples/worked-dixmier-p3.mdx)** and **[Touch-First Interactive Explorer](wiki/src/content/docs/examples/explorer.mdx)**
 
 ## Repository Layout
 
@@ -56,8 +57,8 @@ Experimental/               # Workbench directory (empty; reserved for future re
     ├── DiffMatrix.lean     # Differential matrices D_p, weight blocks, bridge & Betti formula
     └── RREF.lean           # Computable RREF (ℚ / ZMod p), certs, Poincaré poly, Dixmier θ_X
 Audit.lean                  # Transitive axiom & import audit run by `lake test`
-docs/                       # MkDocs Material wiki (guides, literature, atlas, JS explorer)
-mkdocs.yml                  # GitHub Pages site configuration
+scripts/sync_wiki_data.py   # Syncs Lean module/LOC stats into wiki/src/data/repoStats.json
+wiki/                       # Astro Starlight monograph wiki (React, KaTeX, mobile & Duo UX)
 ```
 
 ## Module Status (16/16 top-level modules verified)
@@ -105,8 +106,9 @@ lake lint
 Preview the wiki locally:
 
 ```sh
-pip install mkdocs-material pymdown-extensions
-mkdocs serve
+cd wiki
+npm install
+npm run dev
 ```
 
 ## Dependencies
@@ -118,8 +120,8 @@ mkdocs serve
 
 ## Contributing & Upstreaming
 
-See [CONTRIBUTING.md](CONTRIBUTING.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), and
-[docs/ROADMAP.md](docs/ROADMAP.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md), [Architecture](wiki/src/content/docs/guide/architecture.mdx), and
+[Roadmap & Master Plan](wiki/src/content/docs/guide/roadmap.mdx).
 
 ## License
 

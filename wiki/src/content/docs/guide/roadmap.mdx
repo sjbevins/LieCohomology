@@ -1,0 +1,47 @@
+---
+title: Roadmap & Master Plan
+description: Complete Phase 0–5 formalization roadmap, verified 16/16 baseline status, and proposed Mathlib PR slicing.
+---
+
+All **16/16 top-level baseline modules** (**40 modules**, **1,187 declarations**) are verified with zero `sorry` on branch `ai-formalization` (`main` preserves the original tutor-mode scaffolds). Below is the complete verified status plus our **Phases 0–5 attack plan** for everything remaining in the literature and computational atlas.
+
+## Verified Baseline (16/16 Top-Level Modules)
+
+| Module (`LieCohomology/`) | Status | Core milestones |
+|---|---|---|
+| `ForMathlib/Algebra/Lie/Cohomology/Basic.lean` | ✅ Verified | `removeTwo`, `cochain`, `interiorProduct`, `lieDeriv`, `ceDifferential` |
+| `ForMathlib/Algebra/Lie/Cohomology/LowDegree.lean` | ✅ Verified | Equivalences with `oneCochain`, `twoCochain`, `d₁₂`, `d₂₃` |
+| `ForMathlib/Algebra/Lie/Cohomology/CartanMagic.lean` | ✅ Verified | Cartan magic formula, $d^2 = 0$, `ceCochainComplex`, `ceCohomology`, `pullbackHom` |
+| `ForMathlib/Algebra/Lie/Cohomology/Dixmier.lean` | ✅ Verified | Codim-1 splitting, short exact sequence, connecting map $\mathcal{L}_X$ |
+| `ForMathlib/Algebra/Lie/Cohomology/Gysin.lean` | ✅ Verified | 1D central ideal splitting, short exact sequence of complexes |
+| `ForMathlib/Algebra/Lie/Cohomology/CupProduct.lean` | ✅ Verified | `cupProduct` via `domCoprod`, graded Leibniz, comm, assoc |
+| `ForMathlib/LinearAlgebra/Matrix/RankCert.lean` | ✅ Verified | `Matrix.rank_eq_of_cert` (zero-extra-axiom rank certificate) |
+| `DaniMainkar/Basic.lean` | ✅ Verified | `OrderedEdge`, `DaniMainkar R G`, 2-step nilpotency, basis, `isoEquiv`, `lift` |
+| `DaniMainkar/Grading.lean` | ✅ Verified | Weight grading `weightCochain`, preservation under $d$ |
+| `DaniMainkar/ExactSeqs.lean` | ✅ Verified | Vertex-deletion (Dixmier) and edge-deletion (Gysin) specializations |
+| `DaniMainkar/Examples.lean` | ✅ Verified | $P_n, K_n, C_n, P_3, K_3, C_4$ |
+| `DaniMainkar/Essential.lean` | ✅ Verified | Essential cohomology $\mathcal{H}^\bullet(G)$, ABGGLP Thm. 20, Euler char |
+| `DaniMainkar/Literature.lean` (11 submodules) | ✅ Verified | $b_0, b_1, b_2$, duality, symplectic, rigidity, stars $S_n$ (`[CharZero k₀]`), Tirao bound |
+| `DaniMainkar/PathGraphs.lean` (12 submodules) | ✅ Verified | `arXiv:2611.17014v2` Sections 3–6 (10 theorems over any `[Field k]`) |
+| `Compute/DiffMatrix.lean` | ✅ Verified | `ceDiffMatrix`, weight-blocked `dmDiffMatrix`, `finrank_cohomology_eq` |
+| `Compute/RREF.lean` | ✅ Verified | Computable RREF ($\mathbb{Q}$ / `ZMod p`), certificates, Dixmier $\theta_X$ |
+
+## Master Attack Plan (Phases 0–5)
+
+| Phase | Track | Deliverables |
+|---|---|---|
+| **Phase 0** *(Active)* | **Academic Monograph Wiki Overhaul** | Astro Starlight rebuild with Warm Paper / OLED Slate themes, KaTeX, mobile & iPhone Duo foldable UX, searchable Atlas & Theorem Index, live Explorer, auto-synced `repoStats.json`. |
+| **Phase 1** *(Wave 6)* | **`arXiv:2611.17014v2` Algebraic/Real + `ForMathlib/` Core** | Cor. 4.4 (vanishing order), Prop. 5.1 (Arocha), rational GFs in `PowerSeries`, Thm. 5.5 (Binet radical formula), Thm. 6.1 asymptotic & Rem. 6.2; **plus** Gysin cup connecting map $\delta([\beta]) = -[\beta \smile \omega]$, bundled cohomology ring, Künneth theorem, and Hall's theorem SDR $\iff |E(C)| \le |V(C)|$. |
+| **Phase 2** *(Wave 7)* | **Kernel-Verified 23-Graph Atlas + ABGGLP (2025)** | Support-weight block `RankCert` proofs for all 23 Atlas graphs (unlocking "Lean-Verified" badges on every Atlas row), the 23-subgraph **$b_3(G)$ theorem**, full star essential Betti $\beta_p(S_n)$, and GGI solvable graph Lie algebras $\mathcal{L}(G, \Sigma)$. |
+| **Phase 3** *(Wave 8)* | **General Lie Cohomology + Cycles / Classical Families** | General unimodular Poincaré duality, general Tirao (2000) bound for arbitrary 2-step nilpotent Lie algebras, Dixmier (1955) vanishing/lower bounds, **Cycles $C_n$** (peeling to $P_{n-1}$), complete graphs $K_n$ (low-degree + Sigg 1996 roadmap), and AGGHK (2026) independence-polynomial bounds. |
+| **Phase 4** *(Wave 9)* | **Hypergraphs & $L_\infty$-Algebras (`Aldi–Bevins 2024`)** | Finite simple hypergraphs, 2-step nilpotent $L_\infty$-algebras, $L_\infty$ CE complex, hypergraph rigidity, SDR symplectic theorem (Thm. 13), low-degree $b_i(H)$ ($i \le N$), plus a hypergraph mode in the Explorer. |
+| **Phase 5** *(Wave 10)* | **Saddle-Point Asymptotics (`2611.17014v2` Thm. 6.4)** | Reusable Cauchy-integral + saddle-point / Laplace asymptotics library in Lean 4 proving $b_{n+k}(P_n) \sim \sqrt{\frac{5+3\sqrt{5}}{40\pi n}}(1+\sqrt{5})^n$. |
+| **Flexible** | **New Unpublished Results** | Dedicated verified Lean namespace + monograph chapters as soon as statements are ready. |
+
+## Proposed Mathlib PR Slicing
+
+1. **PR 1:** `Mathlib/Algebra/Lie/Cohomology/Basic.lean` + `LowDegree.lean`.
+2. **PR 2:** `Mathlib/Algebra/Lie/Cohomology/CartanMagic.lean`.
+3. **PR 3:** `Mathlib/Algebra/Lie/Cohomology/Dixmier.lean` + `Gysin.lean`.
+4. **PR 4:** `Mathlib/Algebra/Lie/Cohomology/CupProduct.lean`.
+5. **Standalone Utility PR:** `Mathlib/LinearAlgebra/Matrix/RankCert.lean`.
