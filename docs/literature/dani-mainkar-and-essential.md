@@ -12,8 +12,9 @@ This page synthesizes the modern graph-theoretic literature leading directly to
 - **Mainkar (2015):** Over \(\mathbb{R}\) (and any field of characteristic \(0\)), two finite
   simple graphs are isomorphic **if and only if** their Dani–Mainkar Lie algebras are isomorphic:
   \(G \cong H \iff \mathcal{L}(G) \cong \mathcal{L}(H)\).
-- **In Lean:** `DaniMainkar/Basic.lean` (`DaniMainkar`, `isoEquiv`, `lift`) and
-  `DaniMainkar/Literature.lean` (`iso_iff_lieEquiv`).
+- **In Lean:** `LieCohomology/DaniMainkar/Basic.lean` (`DaniMainkar`, `isoEquiv`, `lift`) and
+  `LieCohomology/DaniMainkar/Literature/Rigidity.lean` (`iso_iff_lieEquiv`, re-exported by
+  `Literature.lean`; holds over any `[Field k]`).
 
 ## Pouseele–Tirao (2009) — Symplectic Criterion & \(b_2(G)\)
 
@@ -72,7 +73,7 @@ This page synthesizes the modern graph-theoretic literature leading directly to
     \(\beta_n(S_n) = \binom{n}{\lfloor n/2 \rfloor} - 1\).
   - Reduction of GGI solvable graph Lie algebras \(\mathcal{L}(G, \Sigma)\) to Dani–Mainkar
     cohomology.
-- **In Lean:** `Experimental/DaniMainkar/Essential.lean` (`supportCochain`, `essentialCohomology`,
+- **In Lean:** `LieCohomology/DaniMainkar/Essential.lean` (`supportCochain`, `essentialCohomology`,
   `bettiNumber_eq_sum_essential`, `poincarePoly_eq_sum_essential`).
 
 ## AGGHK (2026a, 2026b) — Independence Polynomials & Lower Bounds

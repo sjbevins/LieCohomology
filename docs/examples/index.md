@@ -1,7 +1,7 @@
 # Examples & Computational Atlas
 
 This section provides concrete, fully verified calculations across Dani–Mainkar Lie algebras —
-designed to be read side by side with the Lean 4 scaffolds and the interactive explorer.
+designed to be read side by side with the verified Lean 4 library and the interactive explorer.
 
 - **[Graph Cohomology Atlas](graph-atlas.md)** — Complete exact table for all 18 non-isomorphic
   graphs on \(\le 4\) vertices, plus \(P_5, P_6, S_4, C_5\) (22 graphs total).

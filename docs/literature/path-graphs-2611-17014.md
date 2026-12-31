@@ -2,8 +2,11 @@
 
 This page is a structured navigation guide to **Aldi, Bevins, Chatzitheodoridis, Da Silva, Frias,
 and Mejía Gómez**, *Poincaré polynomials of nilmanifolds associated with path graphs*,
-[`arXiv:2611.17014v2`](https://arxiv.org/abs/2611.17014) (updated Dec 5, 2026), and its Lean
-formalization scaffold in `Experimental/DaniMainkar/PathGraphs.lean`.
+[`arXiv:2611.17014v2`](https://arxiv.org/abs/2611.17014) (updated Dec 5, 2026), and its verified
+Lean 4 formalization in `LieCohomology/DaniMainkar/PathGraphs.lean` (backed by 12 submodules under
+`PathGraphs/`: `Defs`, `Exterior`, `Diff`, `TopSplit`, `Bridge`, `Operators`, `EssDixmier`,
+`OperatorRelations`, `OpDInjective`, `EssRecursion`, `EssPoly`, and `TotalPoly`). All formalized
+theorems hold over an arbitrary `[Field k]` (no `[CharZero k]` hypothesis required).
 
 ## 1. Strategy Overview
 
@@ -75,8 +78,10 @@ for \(n, k \ge 3\), with initial values \(p_{1,1} = 1\), \(r_{2,2} = 1\), \(t_{2
 | **5** | 0 | 0 | 0 | 5 | 17 | 22 | 15 | 5 | 1 | 0 | 0 |
 | **6** | 0 | 0 | 0 | 1 | 8 | 37 | 56 | 44 | 22 | 6 | 1 |
 
-**Lean:** `DaniMainkar.pathPQRT` and `DaniMainkar.pathEssBettiRec` are already fully computable
-in `Experimental/DaniMainkar/PathGraphs.lean` and match every entry of Table 5!
+**Lean:** `DaniMainkar.pathPQRT` and `DaniMainkar.pathEssBettiRec` are fully computable in
+`LieCohomology/DaniMainkar/PathGraphs/Defs.lean` (re-exported by `PathGraphs.lean`) and match
+every entry of Table 5! Theorem 3.10 is proved in `EssRecursion.lean` as
+`DaniMainkar.pathEssBetti_eq_rec`.
 
 ## 5. Essential & Total Poincaré Polynomials (§4–§5)
 

@@ -28,8 +28,8 @@ via `.github/workflows/pages.yml`:
 ## Repository Layout
 
 ```text
-LieCohomology/              # Verified 0-sorry library (15/16 modules promoted)
-Experimental/               # Active workbench for remaining modules (`sorry` allowed)
+LieCohomology/              # Verified 0-sorry library (16/16 top-level modules, 40 modules)
+Experimental/               # Workbench directory (empty; reserved for future research)
 ├── ForMathlib/
 │   ├── Algebra/Lie/Cohomology/
 │   │   ├── Basic.lean      # cochain, interiorProduct, lieDeriv, ceDifferential
@@ -49,7 +49,9 @@ Experimental/               # Active workbench for remaining modules (`sorry` al
 │   ├── Literature.lean     # Hub re-exporting 11 submodules under Literature/
 │   ├── Literature/         # Common, LowDegreeWt, LowDegree, PoincareDuality, Symplectic,
 │   │                       # RigidityDeriv, Rigidity, BooleanLattice, StarBool, StarGraphs, TiraoBound
-│   └── PathGraphs.lean     # Computable recursions & theorems for path graphs (arXiv:2611.17014v2)
+│   └── PathGraphs.lean     # Hub re-exporting 12 submodules under PathGraphs/ (arXiv:2611.17014v2)
+│   └── PathGraphs/         # Defs, Exterior, Diff, TopSplit, Bridge, Operators, EssDixmier,
+│                           # OperatorRelations, OpDInjective, EssRecursion, EssPoly, TotalPoly
 └── Compute/
     ├── DiffMatrix.lean     # Differential matrices D_p, weight blocks, bridge & Betti formula
     └── RREF.lean           # Computable RREF (ℚ / ZMod p), certs, Poincaré poly, Dixmier θ_X
@@ -58,7 +60,13 @@ docs/                       # MkDocs Material wiki (guides, literature, atlas, J
 mkdocs.yml                  # GitHub Pages site configuration
 ```
 
-## Module Status (16 modules)
+## Module Status (16/16 top-level modules verified)
+
+On branch `ai-formalization`, all **16/16 top-level modules** (40 modules, 1,187 verified
+declarations, standard axioms only) are promoted and verified with zero `sorry` under
+`LieCohomology/`. Branch `main` preserves the original tutor-mode scaffold baseline.
+`Experimental/` is currently empty of `.lean` files and remains reserved for future work (such as
+Theorem 6.4 saddle-point asymptotics from `arXiv:2611.17014v2`).
 
 | Module | Scope | Status |
 |---|---|---|
@@ -75,7 +83,7 @@ mkdocs.yml                  # GitHub Pages site configuration
 | `DaniMainkar/Examples.lean` | `P_n`, `K_n`, `C_n`, `P_3`, `K_3`, `C_4` | Verified |
 | `DaniMainkar/Essential.lean` | Essential cohomology & ABGGLP decomposition | Verified |
 | `DaniMainkar/Literature.lean` | Classical results (1954–2025) & stars `S_n` (11 submodules) | Verified |
-| `DaniMainkar/PathGraphs.lean` | `arXiv:2611.17014v2` (computable recs + thms) | Defs ready / proof scaffold |
+| `DaniMainkar/PathGraphs.lean` | `arXiv:2611.17014v2` Sections 3–6 (12 submodules, any `[Field k]`) | Verified |
 | `Compute/DiffMatrix.lean` | Differential matrices & Betti bridge | Verified |
 | `Compute/RREF.lean` | Computable RREF & `#eval` helpers | Verified |
 
@@ -90,8 +98,8 @@ Fetch prebuilt Mathlib artifacts (**never** build Mathlib from source):
 lake exe cache get
 lake build --wfail
 lake test
+lake exe mk_all --check --lib LieCohomology
 lake lint
-lake build Experimental
 ```
 
 Preview the wiki locally:

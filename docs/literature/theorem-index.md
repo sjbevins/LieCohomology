@@ -1,10 +1,9 @@
 # Theorem-to-Lean Cross-Reference Index
 
-This master index maps every literature theorem formalized (or scaffolded) in `LieCohomology` to
-its exact Lean module and declaration name. On branch `ai-formalization`, 15 of 16 top-level modules
-are verified (0 `sorry`, strict Mathlib standards) in `LieCohomology/`; only
-`DaniMainkar/PathGraphs.lean` remains in `Experimental/` as a tutor-mode scaffold (`sorry` with
-`-- Hint:` comments).
+This master index maps every literature theorem formalized in `LieCohomology` to its exact Lean
+module and declaration name. On branch `ai-formalization`, all **16/16 top-level modules** (**40
+modules**, **1,187 declarations**, standard axioms only) are verified with zero `sorry`
+under `LieCohomology/` (`main` preserves the original tutor-mode scaffolds).
 
 ## General Lie Algebra Cohomology (`ForMathlib/`)
 
@@ -56,16 +55,22 @@ assumption.
 
 ## Path Graphs (`arXiv:2611.17014v2`, 2026)
 
-| Theorem # | Statement | Module (`Experimental/DaniMainkar/PathGraphs.lean`) | Status |
-|---|---|---|---|
-| Thm. 3.10 | Coupled \((p, q, r, t)\) recursion for \(\beta_k(P_n)\) | `pathPQRT`, `pathEssBettiRec` (**computable!**), `pathEssBetti_eq_rec` | Def ready / proof scaffold |
-| Lem. 4.1 | Scalar recursion for \(\beta_{n, k}\) (\(n, k \ge 4\)) | `pathEssBetti_rec_scalar` | Scaffold |
-| Lem. 4.2 | Recursion for \(\beta(P_n, x)\) | `pathEssPolyRec` (def), `pathEssPoincarePoly_rec` | Def ready / proof scaffold |
-| Thm. 4.3 | Explicit \(\beta_{n+1}(x)\) via \(\Theta_\ell(x)\) | `thetaPoly` (def), `pathEssPoincarePoly_explicit` | Def ready / proof scaffold |
-| Lem. 5.2 | Convolution \(b_n = \beta_n + \sum \beta_{n-j} b_{j-1}\) | `pathPoincarePoly_convolution` | Scaffold |
-| Lem. 5.3 | \(b_{n+2} = (1+x^2)b_{n+1} + x(1+x)^2 b_n\) | `pathPolyRec` (def), `pathPoincarePoly_rec` | Def ready / proof scaffold |
-| Thm. 5.4 | Explicit \(b_{n+1}(x)\) via \(\Psi_\ell(x)\) | `psiPoly` (def), `pathPoincarePoly_explicit` | Def ready / proof scaffold |
-| Prop. 5.6 | Unimodality: \(b_{n, p-1} < b_{n, p}\) for \(1 \le p \le n-1\) | `pathBetti_unimodal` | Scaffold |
-| Thm. 6.1 | \(b(P_n, 1) = 2^{n-1} F_{n+2}\) | `pathTotalBetti_eq_fib` | Scaffold |
-| Cor. 6.3 | \(b(G, 1) \ge 2^{\operatorname{diam} G} F_{\operatorname{diam} G + 3}\) | `totalBetti_ge_diam_fib` | Scaffold |
-| Thm. 6.4 | Saddle-point asymptotics for \(b_{n+k}(P_n)\) | *Planned future module (needs complex analysis)* | Planned |
+All 10 formalized theorems below hold over an arbitrary field `k` (no `[CharZero k]` needed) and
+are re-exported from the hub module `LieCohomology/DaniMainkar/PathGraphs.lean` (backed by 12
+submodules under `LieCohomology/DaniMainkar/PathGraphs/`: `Defs`, `Exterior`, `Diff`, `TopSplit`,
+`Bridge`, `Operators`, `EssDixmier`, `OperatorRelations`, `OpDInjective`, `EssRecursion`,
+`EssPoly`, and `TotalPoly`).
+
+| Theorem # | Statement | Submodule (`PathGraphs/...`) | Declaration | Status |
+|---|---|---|---|---|
+| Thm. 3.10 | Coupled \((p, q, r, t)\) recursion for \(\beta_k(P_n)\) | `Defs.lean`, `EssRecursion.lean` | `pathPQRT`, `pathEssBettiRec`, `pathEssBetti_eq_rec` | Verified |
+| Lem. 4.1 | Scalar recursion for \(\beta_{n, k}\) (\(n, k \ge 4\)) | `EssPoly.lean` | `pathEssBetti_rec_scalar` | Verified |
+| Lem. 4.2 | Recursion for \(\beta(P_n, x)\) | `Defs.lean`, `EssPoly.lean` | `pathEssPolyRec`, `pathEssPoincarePoly_rec` | Verified |
+| Thm. 4.3 | Explicit \(\beta_{n+1}(x)\) via \(\Theta_\ell(x)\) | `Defs.lean`, `EssPoly.lean` | `thetaPoly`, `pathEssPoincarePoly_explicit` | Verified |
+| Lem. 5.2 | Convolution \(b_n = \beta_n + \sum \beta_{n-j} b_{j-1}\) | `TotalPoly.lean` | `pathPoincarePoly_convolution` | Verified |
+| Lem. 5.3 | \(b_{n+2} = (1+x^2)b_{n+1} + x(1+x)^2 b_n\) | `Defs.lean`, `TotalPoly.lean` | `pathPolyRec`, `pathPoincarePoly_rec` | Verified |
+| Thm. 5.4 | Explicit \(b_{n+1}(x)\) via \(\Psi_\ell(x)\) | `Defs.lean`, `TotalPoly.lean` | `psiPoly`, `pathPoincarePoly_explicit` | Verified |
+| Prop. 5.6 | Unimodality: \(b_{n, p-1} < b_{n, p}\) for \(1 \le p \le n-1\) | `TotalPoly.lean` | `pathBetti_unimodal` | Verified |
+| Thm. 6.1 | \(b(P_n, 1) = 2^{n-1} F_{n+2}\) | `TotalPoly.lean` | `pathTotalBetti_eq_fib` | Verified |
+| Cor. 6.3 | \(b(G, 1) \ge 2^{\operatorname{diam} G} F_{\operatorname{diam} G + 3}\) | `TotalPoly.lean` | `totalBetti_ge_diam_fib` | Verified |
+| Thm. 6.4 | Saddle-point asymptotics for \(b_{n+k}(P_n)\) | *Future module (needs complex analysis)* | — | Future |

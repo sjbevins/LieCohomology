@@ -49,9 +49,9 @@ exact!
 
 ## 4. Check Against `pathPQRT` & Lean
 
-In `Experimental/DaniMainkar/PathGraphs.lean`:
+In `LieCohomology/DaniMainkar/PathGraphs/Defs.lean` (re-exported by `PathGraphs.lean`):
 
 - `pathPQRT 2 2 = (0, 0, 1, 1)` \(\implies \beta_2(P_2) = 2\).
 - `pathPQRT 2 3 = (0, 1, 0, 0)` \(\implies \beta_3(P_2) = 1\).
-- In `Experimental/DaniMainkar/Examples.lean`: `DaniMainkar.pathGraphAlg ℚ 2` (or
+- In `LieCohomology/DaniMainkar/Examples.lean`: `DaniMainkar.pathGraphAlg ℚ 2` (or
   `DaniMainkar ℚ (SimpleGraph.pathGraph 2)`).

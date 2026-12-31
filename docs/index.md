@@ -9,8 +9,8 @@ built on Mathlib `master` (`v4.38.0-rc2`).
 
 -   **Codebase Guide**
 
-    Navigate all 16 Lean modules, understand the 1-to-1 promotion workflow from `Experimental/` to
-    `LieCohomology/`, and translate effortlessly between Mathlib and the literature.
+    Navigate all 16 top-level Lean modules (40 modules total), explore the `Literature/` and `PathGraphs/`
+    submodules, and translate effortlessly between Mathlib and the literature.
 
     [:octicons-arrow-right-24: Codebase Map](guide/codebase-map.md) ·
     [:octicons-arrow-right-24: Getting Started](guide/getting-started.md) ·
@@ -51,7 +51,7 @@ built on Mathlib `master` (`v4.38.0-rc2`).
 2. **Literature-first Dani–Mainkar library (`DaniMainkar/`):** 2-step nilpotent Lie algebras
    \(\mathcal{L}(G)\), weight bigrading, essential cohomology \(\mathcal{H}^\bullet(G)\) and
    induced-subgraph decomposition (ABGGLP 2025), classical bounds and star graphs, and the full
-   formalization scaffold for path graphs (`arXiv:2611.17014v2`).
+   formalization of path graphs (`arXiv:2611.17014v2`, Sections 3–6) over any field `k`.
 3. **Dual-layer computation (`Compute/`):** fast `#eval` Gauss–Jordan RREF over \(\mathbb{Q}\) and
    \(\mathbb{F}_p\) paired with zero-extra-axiom kernel-checked rank certificates \(D = LR\),
    \(UDV = I_r\) (no `native_decide`).
@@ -71,6 +71,8 @@ See [Conventions & Rosetta Stone](guide/conventions.md) for the full dictionary.
 
 ## Current Status
 
-All **16** modules under `Experimental/` are scaffolded in tutor mode (statements type-checked on
-Lean `v4.38.0-rc2` / Mathlib `7faef73f`, proofs left as `sorry` with `-- Hint:` guides). Ready to
-promote 1-to-1 into `LieCohomology/` as proofs are completed.
+On branch `ai-formalization`, all **16/16 top-level modules** (**40 modules**, **1,187
+declarations**, standard axioms only) are verified with zero `sorry` under `LieCohomology/` on
+Lean `v4.38.0-rc2` / Mathlib `7faef73f`. The `Experimental/` workbench is currently empty of
+`.lean` files (reserved for future research such as Theorem 6.4 saddle-point asymptotics). Branch
+`main` preserves the original tutor-mode scaffold baseline.

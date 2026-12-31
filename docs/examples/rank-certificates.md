@@ -2,7 +2,7 @@
 
 Because `Matrix.rank`, `Module.finrank`, and `HomologicalComplex.homology` are `noncomputable` in
 Mathlib, `LieCohomology` avoids `native_decide` and avoids running Gaussian elimination inside
-Lean's kernel. Instead, `Experimental/ForMathlib/LinearAlgebra/Matrix/RankCert.lean` provides:
+Lean's kernel. Instead, `LieCohomology/ForMathlib/LinearAlgebra/Matrix/RankCert.lean` provides:
 
 ```lean
 theorem Matrix.rank_eq_of_cert {m n k : Type*} [Fintype m] [Fintype n] [Field k]
@@ -61,11 +61,10 @@ example : (!![(-1 : ℚ), 0; 0, 0; 0, -1] : Matrix (Fin 3) (Fin 2) ℚ).rank = 2
   · ext i j; fin_cases i <;> fin_cases j <;> norm_num [D, U, Matrix.mul_apply, Fin.sum_univ_three]
 ```
 
-*(Template illustrating usage once `Matrix.rank_eq_of_cert` is proved and promoted to
-`LieCohomology/`.)*
+*(Ready to paste into any file importing `RankCert`, using only standard Lean axioms.)*
 
 ## How This Scales
 
-For larger graphs, `Experimental/Compute/RREF.lean` (`computeRankCert`) runs fast `#eval`
+For larger graphs, `LieCohomology/Compute/RREF.lean` (`computeRankCert`) runs fast `#eval`
 Gauss–Jordan elimination over \(\mathbb{Q}\) or \(\mathbb{F}_p\) outside the kernel to generate
 `(r, L, R, U, V)`, which you then paste into a Lean theorem checked solely by `rank_eq_of_cert`!

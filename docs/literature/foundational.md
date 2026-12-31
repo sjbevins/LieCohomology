@@ -26,7 +26,7 @@ used throughout `LieCohomology`.
   \cdots \to H^{p-1}(\mathfrak{h}, M) \xrightarrow{\mathcal{L}_X} H^{p-1}(\mathfrak{h}, M)
   \to H^p(\mathfrak{g}, M) \to H^p(\mathfrak{h}, M) \xrightarrow{\mathcal{L}_X} H^p(\mathfrak{h}, M) \to \cdots
   \]
-- **In Lean:** `Experimental/ForMathlib/Algebra/Lie/Cohomology/Dixmier.lean`
+- **In Lean:** `LieCohomology/ForMathlib/Algebra/Lie/Cohomology/Dixmier.lean`
   (`dixmierShortExact`, `dixmier_connecting_eq_lieDeriv`). Note that our formulation works for any
   `CommRing R`, any codimension-1 ideal `I`, and any `LieModule R L M` — not just nilpotent
   algebras with trivial coefficients!
@@ -60,7 +60,8 @@ used throughout `LieCohomology`.
   \qquad b(S_n, 1) = 2 \binom{2n + 1}{n}.
   \]
 - **In Lean:** `DaniMainkar.bettiNumber_starGraph` and `DaniMainkar.totalBetti_starGraph` in
-  `Experimental/DaniMainkar/Literature.lean`.
+  `LieCohomology/DaniMainkar/Literature/StarGraphs.lean` (re-exported by `Literature.lean`;
+  requires `[CharZero k₀]`).
 
 ## Tirao (2000) — Refined Toral Rank Conjecture Bound
 
@@ -73,6 +74,8 @@ used throughout `LieCohomology`.
 - **For Dani–Mainkar algebras:** When \(G\) has no isolated vertices, \(\mathfrak{z} = E\) has
   dimension \(|E|\) and \(\operatorname{codim} \mathfrak{z} = |V|\). (In general, isolated vertices
   are also central, so \(\dim \mathfrak{z} = |E| + \#\text{isolated}\).)
-- **In Lean:** `DaniMainkar.totalBetti_ge_tirao` in `Experimental/DaniMainkar/Literature.lean`.
+- **In Lean:** `DaniMainkar.totalBetti_ge_tirao` in
+  `LieCohomology/DaniMainkar/Literature/TiraoBound.lean` (re-exported by `Literature.lean`; holds
+  over any `[Field k]`).
   As `arXiv:2611.17014v2` Remark 6.2 shows, path graphs already beat Tirao's bound by an
   **exponential** factor \(\bigl(\frac{1 + \sqrt{5}}{2^{3/2}}\bigr)^n \approx 1.14^n\)!
