@@ -23,7 +23,10 @@ public import LieCohomology.DaniMainkar.ExactSeqs
 public import LieCohomology.DaniMainkar.Examples
 public import LieCohomology.DaniMainkar.Grading
 public import LieCohomology.DaniMainkar.Literature
+public import LieCohomology.DaniMainkar.Literature.AGGHK
+public import LieCohomology.DaniMainkar.Literature.AGGHKBase
 public import LieCohomology.DaniMainkar.Literature.BooleanLattice
+public import LieCohomology.DaniMainkar.Literature.ClassicalFamilies
 public import LieCohomology.DaniMainkar.Literature.Common
 public import LieCohomology.DaniMainkar.Literature.DegreeThree
 public import LieCohomology.DaniMainkar.Literature.DegreeThreeCerts5P0
@@ -67,10 +70,13 @@ public import LieCohomology.ForMathlib.Algebra.Lie.Cohomology.CartanMagic
 public import LieCohomology.ForMathlib.Algebra.Lie.Cohomology.CohomologyRing
 public import LieCohomology.ForMathlib.Algebra.Lie.Cohomology.CupProduct
 public import LieCohomology.ForMathlib.Algebra.Lie.Cohomology.Dixmier
+public import LieCohomology.ForMathlib.Algebra.Lie.Cohomology.DixmierBounds
 public import LieCohomology.ForMathlib.Algebra.Lie.Cohomology.Gysin
 public import LieCohomology.ForMathlib.Algebra.Lie.Cohomology.GysinCup
 public import LieCohomology.ForMathlib.Algebra.Lie.Cohomology.GysinShuffle
 public import LieCohomology.ForMathlib.Algebra.Lie.Cohomology.Kunneth
 public import LieCohomology.ForMathlib.Algebra.Lie.Cohomology.KunnethEngine
 public import LieCohomology.ForMathlib.Algebra.Lie.Cohomology.LowDegree
+public import LieCohomology.ForMathlib.Algebra.Lie.Cohomology.PoincareDuality
+public import LieCohomology.ForMathlib.Algebra.Lie.Cohomology.TiraoGeneral
 public import LieCohomology.ForMathlib.LinearAlgebra.Matrix.RankCert

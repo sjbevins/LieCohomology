@@ -153,5 +153,88 @@ This page synthesizes the modern graph-theoretic literature leading directly to 
 
 ## AGGHK (2026a, 2026b) — Independence Polynomials & Lower Bounds
 
-- **References:** *Ars Combin.* **169** (2026), 3–18; *JPAA* **230**(7) (2026), 108169.
-- Relates 2-step nilpotent Lie/hypergraph cohomology and the independence number/polynomial of graphs and hypergraphs. *(Scheduled in Phase 3.)*
+- **References:** M. Aldi, T. Gabrielsen, D. Grandini, J. Harris, K. Kelley, *Ars Combin.* **169** (2026), 3–18; *JPAA* **230**(7) (2026), 108169 ([`arXiv:2504.19836`](https://arxiv.org/abs/2504.19836)).
+
+<TheoremBox
+  kind="Theorem"
+  title="Basic Cohomology & Independence Polynomial of 2-Step Algebras"
+  citation="AGGHK 2026b"
+  status="verified"
+  hypothesis="any Field k"
+  leanDecl="basicCohomology, basicBetti, lieIndepPoly, basicBetti_lower_bound_twoStep"
+  leanFile="DaniMainkar/Literature/AGGHKBase.lean"
+>
+  Let $H^p_{\mathrm{basic}}(L) \subseteq H^p(L, k)$ be the image of $\Lambda^p(L/[L,L])^*$ under pullback along the abelianization quotient, and set $I(L, x) = \sum_{p=0}^{\dim L} b_p^{\mathrm{basic}}(L)\, x^p$. Then $I(L, 1) \le \sum_p \dim_k H^p(L, k)$, and for every 2-step nilpotent $L$ with $m = \dim(L/[L,L])$ and $z = \dim[L,L]$,
+
+  $$
+  \binom{m}{p} \le b_p^{\mathrm{basic}}(L) + \begin{cases} 0 & p < 2, \\ z \binom{m}{p-2} & p \ge 2. \end{cases}
+  $$
+</TheoremBox>
+
+<TheoremBox
+  kind="Theorem"
+  title="Graph Independence Polynomial Equality"
+  citation="AGGHK 2026b"
+  status="verified"
+  hypothesis="any Field k"
+  leanDecl="basicBetti_daniMainkar_eq_card_indepSet, lieIndepPoly_daniMainkar_eq, graphIndepPoly_eval_one_le_poincarePoly"
+  leanFile="DaniMainkar/Literature/AGGHK.lean"
+>
+  For every finite simple graph $G$ and every field $k$, $b_p^{\mathrm{basic}}(\mathcal{L}(G))$ equals the number $s_p(G)$ of independent sets of size $p$ in $G$, so
+
+  $$
+  I(\mathcal{L}(G), x) = I(G, x),
+  \qquad
+  I(G, 1) \le b(G, 1).
+  $$
+</TheoremBox>
+
+## Classical Families: Cycles $C_n$ and Complete Graphs $K_n$
+
+<TheoremBox
+  kind="Theorem"
+  title="Cycles Cₙ — Peeling Squeeze, Low-Degree & Symplectic Structure"
+  citation="Classical Families"
+  status="verified"
+  hypothesis="any Field k"
+  leanDecl="bettiNumber_cycleGraph_ge_pathGraph, bettiNumber_cycleGraph_le_gysin_pathGraph, totalBetti_cycleGraph_bounds, bettiNumber_cycleGraph_two, hasSymplecticForm_cycleGraph"
+  leanFile="DaniMainkar/Literature/ClassicalFamilies.lean"
+>
+  Deleting the last vertex of $C_{n+3}$ gives $P_{n+2}$, while deleting the wrap-around edge gives $P_{n+3}$, yielding the Gysin edge-peeling bounds and two-sided Fibonacci squeeze:
+
+  $$
+  b_p(P_{n+2}) \le b_p(C_{n+3}),
+  \qquad
+  b_{p+1}(C_{n+3}) \le b_{p+1}(P_{n+3}) + b_p(P_{n+3}),
+  $$
+  $$
+  2^{n+1} F_{n+4} \le b(C_{n+3}, 1) \le 2^{n+3} F_{n+5}.
+  $$
+
+  In addition, $b_0(C_n) = 1$, $b_1(C_n) = n$, $2b_2(C_n) = n(n+3)$ for $n \ge 4$, $\mathcal{L}(C_n)$ is symplectic for all $n \ge 3$, and `poincarePoly_cycleGraph_ess_decomp` isolates $\beta(C_n, x)$ from its forest of proper induced subgraphs.
+</TheoremBox>
+
+<TheoremBox
+  kind="Theorem"
+  title="Complete Graphs Kₙ (Free 2-Step Nilpotent Lie Algebras)"
+  citation="Classical Families; ABGGLP 2025; Sigg 1996"
+  status="verified"
+  hypothesis="any Field k (b₃: CharZero k)"
+  leanDecl="completeGraph_finrank, bettiNumber_completeGraph_two, bettiNumber_completeGraph_three, hasSymplecticForm_completeGraph_iff, lieIndepPoly_completeGraph"
+  leanFile="DaniMainkar/Literature/ClassicalFamilies.lean"
+>
+  For the free 2-step nilpotent Lie algebra $\mathcal{L}(K_n)$ of dimension $n + \binom{n}{2}$:
+
+  $$
+  b_0(K_n) = 1,\quad
+  b_1(K_n) = n,\quad
+  3b_2(K_n) = n(n-1)(n+1),
+  $$
+  $$
+  \mathcal{L}(K_n) \text{ symplectic} \iff n = 0 \lor n = 3,
+  \qquad
+  I(\mathcal{L}(K_n), x) = 1 + nx.
+  $$
+
+  In characteristic $0$, `bettiNumber_completeGraph_three` wraps `bettiNumber_three_top` with exact $\beta_3(K_4) = 14$.
+</TheoremBox>

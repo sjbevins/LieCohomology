@@ -1,20 +1,20 @@
 {
   "topLevelModules": 16,
-  "totalModules": 75,
-  "libraryFiles": 74,
-  "verifiedDeclarations": 1889,
-  "totalLoc": 43361,
+  "totalModules": 81,
+  "libraryFiles": 80,
+  "verifiedDeclarations": 1962,
+  "totalLoc": 47646,
   "sorryCount": 0,
   "experimentalFiles": 0,
   "leanVersion": "v4.38.0-rc2",
   "mathlibRev": "7faef73f",
   "branch": "ai-formalization",
-  "commit": "wave7",
+  "commit": "wave8",
   "ciStatus": "passing",
   "groups": {
     "ForMathlib": {
-      "count": 13,
-      "loc": 8642,
+      "count": 16,
+      "loc": 10831,
       "files": [
         {
           "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/AltFinrank.lean",
@@ -59,6 +59,13 @@
           "decls": 38
         },
         {
+          "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/DixmierBounds.lean",
+          "rel": "ForMathlib/Algebra/Lie/Cohomology/DixmierBounds.lean",
+          "name": "DixmierBounds",
+          "loc": 462,
+          "decls": 8
+        },
+        {
           "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/Gysin.lean",
           "rel": "ForMathlib/Algebra/Lie/Cohomology/Gysin.lean",
           "name": "Gysin",
@@ -101,6 +108,20 @@
           "decls": 5
         },
         {
+          "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/PoincareDuality.lean",
+          "rel": "ForMathlib/Algebra/Lie/Cohomology/PoincareDuality.lean",
+          "name": "PoincareDuality",
+          "loc": 781,
+          "decls": 16
+        },
+        {
+          "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/TiraoGeneral.lean",
+          "rel": "ForMathlib/Algebra/Lie/Cohomology/TiraoGeneral.lean",
+          "name": "TiraoGeneral",
+          "loc": 946,
+          "decls": 25
+        },
+        {
           "path": "LieCohomology/ForMathlib/LinearAlgebra/Matrix/RankCert.lean",
           "rel": "ForMathlib/LinearAlgebra/Matrix/RankCert.lean",
           "name": "RankCert",
@@ -111,7 +132,7 @@
     },
     "DaniMainkar": {
       "count": 7,
-      "loc": 4502,
+      "loc": 4510,
       "files": [
         {
           "path": "LieCohomology/DaniMainkar/Basic.lean",
@@ -152,7 +173,7 @@
           "path": "LieCohomology/DaniMainkar/Literature.lean",
           "rel": "DaniMainkar/Literature.lean",
           "name": "Literature",
-          "loc": 54,
+          "loc": 62,
           "decls": 0
         },
         {
@@ -165,15 +186,36 @@
       ]
     },
     "DaniMainkar/Literature": {
-      "count": 23,
-      "loc": 13491,
+      "count": 26,
+      "loc": 15573,
       "files": [
+        {
+          "path": "LieCohomology/DaniMainkar/Literature/AGGHK.lean",
+          "rel": "DaniMainkar/Literature/AGGHK.lean",
+          "name": "AGGHK",
+          "loc": 666,
+          "decls": 13
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/Literature/AGGHKBase.lean",
+          "rel": "DaniMainkar/Literature/AGGHKBase.lean",
+          "name": "AGGHKBase",
+          "loc": 636,
+          "decls": 19
+        },
         {
           "path": "LieCohomology/DaniMainkar/Literature/BooleanLattice.lean",
           "rel": "DaniMainkar/Literature/BooleanLattice.lean",
           "name": "BooleanLattice",
           "loc": 726,
           "decls": 11
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/Literature/ClassicalFamilies.lean",
+          "rel": "DaniMainkar/Literature/ClassicalFamilies.lean",
+          "name": "ClassicalFamilies",
+          "loc": 780,
+          "decls": 23
         },
         {
           "path": "LieCohomology/DaniMainkar/Literature/Common.lean",
@@ -717,11 +759,32 @@
       "decls": 13
     },
     {
+      "path": "LieCohomology/DaniMainkar/Literature/AGGHK.lean",
+      "rel": "DaniMainkar/Literature/AGGHK.lean",
+      "name": "AGGHK",
+      "loc": 666,
+      "decls": 13
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/Literature/AGGHKBase.lean",
+      "rel": "DaniMainkar/Literature/AGGHKBase.lean",
+      "name": "AGGHKBase",
+      "loc": 636,
+      "decls": 19
+    },
+    {
       "path": "LieCohomology/DaniMainkar/Literature/BooleanLattice.lean",
       "rel": "DaniMainkar/Literature/BooleanLattice.lean",
       "name": "BooleanLattice",
       "loc": 726,
       "decls": 11
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/Literature/ClassicalFamilies.lean",
+      "rel": "DaniMainkar/Literature/ClassicalFamilies.lean",
+      "name": "ClassicalFamilies",
+      "loc": 780,
+      "decls": 23
     },
     {
       "path": "LieCohomology/DaniMainkar/Literature/Common.lean",
@@ -881,7 +944,7 @@
       "path": "LieCohomology/DaniMainkar/Literature.lean",
       "rel": "DaniMainkar/Literature.lean",
       "name": "Literature",
-      "loc": 54,
+      "loc": 62,
       "decls": 0
     },
     {
@@ -1032,6 +1095,13 @@
       "decls": 38
     },
     {
+      "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/DixmierBounds.lean",
+      "rel": "ForMathlib/Algebra/Lie/Cohomology/DixmierBounds.lean",
+      "name": "DixmierBounds",
+      "loc": 462,
+      "decls": 8
+    },
+    {
       "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/Gysin.lean",
       "rel": "ForMathlib/Algebra/Lie/Cohomology/Gysin.lean",
       "name": "Gysin",
@@ -1072,6 +1142,20 @@
       "name": "LowDegree",
       "loc": 198,
       "decls": 5
+    },
+    {
+      "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/PoincareDuality.lean",
+      "rel": "ForMathlib/Algebra/Lie/Cohomology/PoincareDuality.lean",
+      "name": "PoincareDuality",
+      "loc": 781,
+      "decls": 16
+    },
+    {
+      "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/TiraoGeneral.lean",
+      "rel": "ForMathlib/Algebra/Lie/Cohomology/TiraoGeneral.lean",
+      "name": "TiraoGeneral",
+      "loc": 946,
+      "decls": 25
     },
     {
       "path": "LieCohomology/ForMathlib/LinearAlgebra/Matrix/RankCert.lean",

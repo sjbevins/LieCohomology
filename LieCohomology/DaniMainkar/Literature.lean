@@ -28,6 +28,9 @@ public import LieCohomology.DaniMainkar.Literature.DegreeThreeCerts5P0
 public import LieCohomology.DaniMainkar.Literature.DegreeThreeCerts5P1
 public import LieCohomology.DaniMainkar.Literature.DegreeThreeTable
 public import LieCohomology.DaniMainkar.Literature.DegreeThree
+public import LieCohomology.DaniMainkar.Literature.AGGHKBase
+public import LieCohomology.DaniMainkar.Literature.AGGHK
+public import LieCohomology.DaniMainkar.Literature.ClassicalFamilies
 
 /-!
 # Classical literature results for Dani–Mainkar Lie algebras
@@ -51,4 +54,9 @@ Hub module re-exporting all classical Dani–Mainkar literature submodules:
   `DegreeThreeCerts5P1`, `DegreeThreeTable`): ABGGLP (2025) Theorem 5 / Table 1 vanishing
   `essentialBetti_three_eq_zero_of_six_le`, 23-graph formula `bettiNumber_three_eq_sum_23`, and
   exact complete-graph formula `bettiNumber_three_top` (correcting the `26 → 14` typo for `K₄`).
+* `AGGHK`: basic cohomology, independence polynomials (`lieIndepPoly`, `lieIndepNum`),
+  `basicBetti_lower_bound_twoStep`, and exact graph equivalence
+  `basicBetti_daniMainkar_eq_card_indepSet` (AGGHK 2026b, `arXiv:2504.19836`).
+* `ClassicalFamilies`: cycle graphs `C_n` (deletion isos, Gysin Fibonacci squeeze, `b_2`,
+  symplectic) and complete graphs `K_n` (`b_0`–`b_3`, symplectic classification, independence poly).
 -/
