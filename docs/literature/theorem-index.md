@@ -1,10 +1,10 @@
 # Theorem-to-Lean Cross-Reference Index
 
 This master index maps every literature theorem formalized (or scaffolded) in `LieCohomology` to
-its exact Lean module and declaration name. On branch `ai-formalization`, 14 of 16 modules are
-verified (0 `sorry`, strict Mathlib standards) in `LieCohomology/`; only
-`DaniMainkar/Literature.lean` and `DaniMainkar/PathGraphs.lean` remain in `Experimental/` as
-tutor-mode scaffolds (`sorry` with `-- Hint:` comments).
+its exact Lean module and declaration name. On branch `ai-formalization`, 15 of 16 top-level modules
+are verified (0 `sorry`, strict Mathlib standards) in `LieCohomology/`; only
+`DaniMainkar/PathGraphs.lean` remains in `Experimental/` as a tutor-mode scaffold (`sorry` with
+`-- Hint:` comments).
 
 ## General Lie Algebra Cohomology (`ForMathlib/`)
 
@@ -23,17 +23,25 @@ tutor-mode scaffolds (`sorry` with `-- Hint:` comments).
 | Paper / Source | Theorem # | Statement | Module | Declaration | Status |
 |---|---|---|---|---|---|
 | Dani–Mainkar (2005) | §1 | \(\mathcal{L}(G)\), 2-step nilpotency | `LieCohomology/DaniMainkar/Basic.lean` | `DaniMainkar`, `lowerCentralSeries_two_eq_bot`, `isNilpotent` | Verified |
-| Mainkar (2015); Aldi–Bevins (2024) | Thm. | \(G \cong H \iff \mathcal{L}(G) \cong \mathcal{L}(H)\) | `Experimental/DaniMainkar/Literature.lean` | `iso_iff_lieEquiv` | Scaffold |
-| Nomizu (1954); Aldi–Bevins (2024) | Prop. 20 | \(b_0(G) = 1\) | `Experimental/DaniMainkar/Literature.lean` | `bettiNumber_zero` | Scaffold |
-| Pouseele–Tirao (2009); ABGGLP (2025) | Thm. 26 | \(b_1(G) = \lvert V \rvert\) | `Experimental/DaniMainkar/Literature.lean` | `bettiNumber_one` | Scaffold |
-| Pouseele–Tirao (2009); ABGGLP (2025) | Thm. 26 | \(2 b_2 + 2 t_3 = \lvert V \rvert(\lvert V \rvert - 1) + \sum \deg^2\) | `Experimental/DaniMainkar/Literature.lean` | `bettiNumber_two` | Scaffold |
-| Pouseele–Tirao (2009); Aldi–Bevins (2024) | Thm. 13 | Symplectic \(\iff\) even dim & SDR | `Experimental/DaniMainkar/Literature.lean` | `hasSymplecticForm_iff` | Scaffold |
-| Classical (unimodular) | — | \(b_p(G) = b_{d-p}(G)\) | `Experimental/DaniMainkar/Literature.lean` | `bettiNumber_poincare_duality` | Scaffold |
-| Classical (abelian) | — | \(b_p(n K_1) = \binom{n}{p}\) | `Experimental/DaniMainkar/Literature.lean` | `bettiNumber_bot` | Scaffold |
-| ACJ (1997); ABGGLP (2025) | §4 | \(b_p(S_n) = \binom{n+1}{\lceil p/2 \rceil}\binom{n}{\lfloor p/2 \rfloor}\) | `Experimental/DaniMainkar/Literature.lean` | `bettiNumber_starGraph` | Scaffold |
-| ABGGLP (2025) | Cor. | \(b(S_n, 1) = 2 \binom{2n+1}{n}\) | `Experimental/DaniMainkar/Literature.lean` | `totalBetti_starGraph` | Scaffold |
-| ABGGLP (2025) | Lem. | \(\beta_n(S_n) = \binom{n}{\lfloor n/2 \rfloor} - 1\) | `Experimental/DaniMainkar/Literature.lean` | `essentialBetti_starGraph_diag` | Scaffold |
-| Tirao (2000) | Thm. | \(b(G, 1) \ge 2^{\lvert E \rvert + \lfloor (\lvert V \rvert + 1)/2 \rfloor}\) | `Experimental/DaniMainkar/Literature.lean` | `totalBetti_ge_tirao` | Scaffold |
+| Mainkar (2015); Aldi–Bevins (2024) | Thm. | \(G \cong H \iff \mathcal{L}(G) \cong \mathcal{L}(H)\) (any field `k`) | `LieCohomology/DaniMainkar/Literature/Rigidity.lean` | `iso_iff_lieEquiv` | Verified |
+| Nomizu (1954); Aldi–Bevins (2024) | Prop. 20 | \(b_0(G) = 1\) | `LieCohomology/DaniMainkar/Literature/LowDegree.lean` | `bettiNumber_zero` | Verified |
+| Pouseele–Tirao (2009); ABGGLP (2025) | Thm. 26 | \(b_1(G) = \lvert V \rvert\) | `LieCohomology/DaniMainkar/Literature/LowDegree.lean` | `bettiNumber_one` | Verified |
+| Pouseele–Tirao (2009); ABGGLP (2025) | Thm. 26 | \(2 b_2 + 2 t_3 = \lvert V \rvert(\lvert V \rvert - 1) + \sum \deg^2\) | `LieCohomology/DaniMainkar/Literature/LowDegree.lean` | `bettiNumber_two` | Verified |
+| Pouseele–Tirao (2009); Aldi–Bevins (2024) | Thm. 13 | Symplectic \(\iff\) even dim & SDR | `LieCohomology/DaniMainkar/Literature/Symplectic.lean` | `hasSymplecticForm_iff` | Verified |
+| Classical (unimodular) | — | \(b_p(G) = b_{d-p}(G)\) | `LieCohomology/DaniMainkar/Literature/PoincareDuality.lean` | `bettiNumber_poincare_duality` | Verified |
+| Classical (abelian) | — | \(b_p(n K_1) = \binom{n}{p}\) | `LieCohomology/DaniMainkar/Literature/LowDegree.lean` | `bettiNumber_bot` | Verified |
+| ACJ (1997); ABGGLP (2025) | §4 | \(b_p(S_n) = \binom{n+1}{\lceil p/2 \rceil}\binom{n}{\lfloor p/2 \rfloor}\) (`[CharZero k₀]`) | `LieCohomology/DaniMainkar/Literature/StarGraphs.lean` | `bettiNumber_starGraph` | Verified |
+| ABGGLP (2025) | Cor. | \(b(S_n, 1) = 2 \binom{2n+1}{n}\) (`[CharZero k₀]`) | `LieCohomology/DaniMainkar/Literature/StarGraphs.lean` | `totalBetti_starGraph` | Verified |
+| ABGGLP (2025) | Lem. | \(\beta_n(S_n) = \binom{n}{\lfloor n/2 \rfloor} - 1\) (`[CharZero k₀]`) | `LieCohomology/DaniMainkar/Literature/StarGraphs.lean` | `essentialBetti_starGraph_diag` | Verified |
+| Tirao (2000) | Thm. | \(b(G, 1) \ge 2^{\lvert E \rvert + \lfloor (\lvert V \rvert + 1)/2 \rfloor}\) (any field `k`) | `LieCohomology/DaniMainkar/Literature/TiraoBound.lean` | `totalBetti_ge_tirao` | Verified |
+
+All 11 classical theorems are re-exported from the hub module `LieCohomology/DaniMainkar/Literature.lean`
+(backed by 11 modular submodules under `LieCohomology/DaniMainkar/Literature/`: `Common`,
+`LowDegreeWt`, `LowDegree`, `PoincareDuality`, `Symplectic`, `RigidityDeriv`, `Rigidity`,
+`BooleanLattice`, `StarBool`, `StarGraphs`, and `TiraoBound`). The three star-graph theorems
+require `[CharZero k₀]` (via the Boolean-lattice `sl₂` rank proof), whereas `iso_iff_lieEquiv`
+and `totalBetti_ge_tirao` are strengthened to hold over every field `k` with no characteristic-zero
+assumption.
 
 ## Essential Cohomology (ABGGLP 2025, `arXiv:2402.14188`)
 

@@ -28,7 +28,7 @@ via `.github/workflows/pages.yml`:
 ## Repository Layout
 
 ```text
-LieCohomology/              # Verified 0-sorry library (14/16 modules promoted)
+LieCohomology/              # Verified 0-sorry library (15/16 modules promoted)
 Experimental/               # Active workbench for remaining modules (`sorry` allowed)
 ├── ForMathlib/
 │   ├── Algebra/Lie/Cohomology/
@@ -46,7 +46,9 @@ Experimental/               # Active workbench for remaining modules (`sorry` al
 │   ├── ExactSeqs.lean      # Vertex-deletion (Dixmier) and edge-deletion (Gysin) specializations
 │   ├── Examples.lean       # P_n, K_n, C_n, and small concrete graphs (P_3, K_3, C_4)
 │   ├── Essential.lean      # Essential cohomology H•(G), induced-subgraph decomposition (ABGGLP 2025)
-│   ├── Literature.lean     # b_0/b_1/b_2, duality, symplectic, rigidity, stars S_n, Tirao bound
+│   ├── Literature.lean     # Hub re-exporting 11 submodules under Literature/
+│   ├── Literature/         # Common, LowDegreeWt, LowDegree, PoincareDuality, Symplectic,
+│   │                       # RigidityDeriv, Rigidity, BooleanLattice, StarBool, StarGraphs, TiraoBound
 │   └── PathGraphs.lean     # Computable recursions & theorems for path graphs (arXiv:2611.17014v2)
 └── Compute/
     ├── DiffMatrix.lean     # Differential matrices D_p, weight blocks, bridge & Betti formula
@@ -72,7 +74,7 @@ mkdocs.yml                  # GitHub Pages site configuration
 | `DaniMainkar/ExactSeqs.lean` | Vertex & edge deletion | Verified |
 | `DaniMainkar/Examples.lean` | `P_n`, `K_n`, `C_n`, `P_3`, `K_3`, `C_4` | Verified |
 | `DaniMainkar/Essential.lean` | Essential cohomology & ABGGLP decomposition | Verified |
-| `DaniMainkar/Literature.lean` | Classical results (1954–2025) & stars `S_n` | Experimental scaffold |
+| `DaniMainkar/Literature.lean` | Classical results (1954–2025) & stars `S_n` (11 submodules) | Verified |
 | `DaniMainkar/PathGraphs.lean` | `arXiv:2611.17014v2` (computable recs + thms) | Defs ready / proof scaffold |
 | `Compute/DiffMatrix.lean` | Differential matrices & Betti bridge | Verified |
 | `Compute/RREF.lean` | Computable RREF & `#eval` helpers | Verified |
