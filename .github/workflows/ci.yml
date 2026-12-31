@@ -39,10 +39,10 @@ jobs:
           test: true
           lint: true
 
-      - name: Replay the verified library through Lean's kernel
-        run: lake env leanchecker LieCohomology
-        env:
-          LEAN_NUM_THREADS: "1"
+      # `lean-action` above already runs `mk_all --check`, `lake build --wfail`,
+      # `lake test` (Audit.lean transitive axiom audit), and `lake lint`.
+      # Lean v4.38.0-rc2's bundled `leanchecker` requires `--from-export` from `leanexport`,
+      # which dumps the entire transitive Mathlib closure (>1 GB JSON).
 
   experimental:
     name: Check Experimental workbench
