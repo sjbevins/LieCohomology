@@ -1,0 +1,59 @@
+name: Verify
+
+on:
+  push:
+    branches: [main, ai-formalization]
+    paths:
+      - "LieCohomology/**"
+      - "LieCohomology.lean"
+      - "Experimental/**"
+      - "Audit.lean"
+      - "lakefile.toml"
+      - "lake-manifest.json"
+      - "lean-toolchain"
+      - ".github/workflows/ci.yml"
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify LieCohomology
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: leanprover/lean-action@v1
+        with:
+          mk_all-check: ${{ hashFiles('LieCohomology/**/*.lean') != '' }}
+          mk_all-args: "--lib LieCohomology"
+          build-args: "--wfail"
+          test: true
+          lint: true
+
+      - name: Replay the verified library through Lean's kernel
+        run: lake env leanchecker LieCohomology
+        env:
+          LEAN_NUM_THREADS: "1"
+
+  experimental:
+    name: Check Experimental workbench
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: leanprover/lean-action@v1
+        if: ${{ hashFiles('Experimental/**/*.lean') != '' }}
+        with:
+          build-args: "Experimental"
+          test: false
+          lint: false

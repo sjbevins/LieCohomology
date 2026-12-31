@@ -1,0 +1,116 @@
+# LieCohomology
+
+[![Verify](https://github.com/sjbevins/LieCohomology/actions/workflows/ci.yml/badge.svg)](https://github.com/sjbevins/LieCohomology/actions/workflows/ci.yml)
+[![Wiki](https://img.shields.io/badge/Wiki-GitHub_Pages-indigo)](https://sjbevins.github.io/LieCohomology/)
+![Lean v4.38.0-rc2](https://img.shields.io/badge/Lean-v4.38.0--rc2-blue)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
+
+Lean 4 formalization of **Chevalley–Eilenberg Lie algebra cohomology**, the **Dixmier and Gysin
+exact sequences**, **Dani–Mainkar 2-step nilpotent Lie algebras** attached to finite simple graphs,
+classical and recent literature results (including essential cohomology and
+[`arXiv:2611.17014v2`](https://arxiv.org/abs/2611.17014) on path graphs), and a dual-layer
+computational engine (`#eval` exploration over `ℚ`/`ZMod p` paired with zero-extra-axiom
+kernel-checked rank certificates), built on Mathlib `master` (`v4.38.0-rc2`).
+
+General results live under `ForMathlib/` at the exact paths they would occupy upstream in Mathlib.
+
+## Documentation & Interactive Wiki
+
+The full **MkDocs Material wiki** lives under `docs/` (`mkdocs.yml`) and deploys automatically to
+GitHub Pages at **[sjbevins.github.io/LieCohomology](https://sjbevins.github.io/LieCohomology/)**
+via `.github/workflows/pages.yml`:
+
+- **[Codebase Map & Module DAG](docs/guide/codebase-map.md)** and **[Conventions & Rosetta Stone](docs/guide/conventions.md)** (`d = -Q`, `starGraph n` vs `pathGraph n`, `Nat.fib`)
+- **[Theorem-to-Lean Index](docs/literature/theorem-index.md)** and **[Path Graphs Companion (`arXiv:2611.17014v2`)](docs/literature/path-graphs-2611-17014.md)**
+- **[Graph Cohomology Atlas](docs/examples/graph-atlas.md)** (all 18 graphs on ≤ 4 vertices + `P_5, P_6, S_4, C_5`, House)
+- **[Worked Dixmier & Gysin on `P_3`](docs/examples/worked-dixmier-p3.md)** and **[Interactive Explorer](docs/examples/explorer.md)**
+
+## Repository Layout
+
+```text
+LieCohomology/              # Verified 0-sorry library (created with its first promoted file)
+Experimental/               # Active workbench mirroring LieCohomology/ 1-to-1 (`sorry` allowed)
+├── ForMathlib/
+│   ├── Algebra/Lie/Cohomology/
+│   │   ├── Basic.lean      # cochain, interiorProduct, lieDeriv, ceDifferential
+│   │   ├── LowDegree.lean  # Comparison with Mathlib.Algebra.Lie.Cochain (d₁₂, d₂₃)
+│   │   ├── CartanMagic.lean# Cartan magic formula, d² = 0, CochainComplex, cohomology, pullback
+│   │   ├── Dixmier.lean    # Codimension-1 ideal short/long exact sequence (δ = L_X)
+│   │   ├── Gysin.lean      # 1D central ideal short/long exact sequence
+│   │   └── CupProduct.lean # Cup product via domCoprod, graded Leibniz, comm, assoc
+│   └── LinearAlgebra/Matrix/
+│       └── RankCert.lean   # Matrix.rank_eq_of_cert (zero-extra-axiom rank certificate)
+├── DaniMainkar/
+│   ├── Basic.lean          # OrderedEdge, DaniMainkar R G, LieRing/Algebra, basis, isoEquiv, lift
+│   ├── Grading.lean        # Weight grading on DaniMainkar and weight-graded cochains C^{p,w}
+│   ├── ExactSeqs.lean      # Vertex-deletion (Dixmier) and edge-deletion (Gysin) specializations
+│   ├── Examples.lean       # P_n, K_n, C_n, and small concrete graphs (P_3, K_3, C_4)
+│   ├── Essential.lean      # Essential cohomology H•(G), induced-subgraph decomposition (ABGGLP 2025)
+│   ├── Literature.lean     # b_0/b_1/b_2, duality, symplectic, rigidity, stars S_n, Tirao bound
+│   └── PathGraphs.lean     # Computable recursions & theorems for path graphs (arXiv:2611.17014v2)
+└── Compute/
+    ├── DiffMatrix.lean     # Differential matrices D_p, weight blocks, bridge & Betti formula
+    └── RREF.lean           # Computable RREF (ℚ / ZMod p), certs, Poincaré poly, Dixmier θ_X
+Audit.lean                  # Transitive axiom & import audit run by `lake test`
+docs/                       # MkDocs Material wiki (guides, literature, atlas, JS explorer)
+mkdocs.yml                  # GitHub Pages site configuration
+```
+
+## Module Status (16 modules)
+
+| Module | Scope | Status |
+|---|---|---|
+| `ForMathlib/Algebra/Lie/Cohomology/Basic.lean` | Cochains, `ι_x`, `L_x`, `d_n` | Experimental scaffold |
+| `ForMathlib/Algebra/Lie/Cohomology/LowDegree.lean` | Comparison with `d₁₂`, `d₂₃` | Experimental scaffold |
+| `ForMathlib/Algebra/Lie/Cohomology/CartanMagic.lean` | Cartan magic, `d² = 0`, `ceCohomology` | Experimental scaffold |
+| `ForMathlib/Algebra/Lie/Cohomology/Dixmier.lean` | Codim-1 Dixmier LES (`δ = L_X`) | Experimental scaffold |
+| `ForMathlib/Algebra/Lie/Cohomology/Gysin.lean` | 1D central Gysin LES | Experimental scaffold |
+| `ForMathlib/Algebra/Lie/Cohomology/CupProduct.lean` | Cup product via `domCoprod` | Experimental scaffold |
+| `ForMathlib/LinearAlgebra/Matrix/RankCert.lean` | `Matrix.rank_eq_of_cert` | Experimental scaffold |
+| `DaniMainkar/Basic.lean` | Definition, nilpotency, basis, `isoEquiv`, `lift` | Experimental scaffold |
+| `DaniMainkar/Grading.lean` | Weight bigrading `C^{p,w}` | Experimental scaffold |
+| `DaniMainkar/ExactSeqs.lean` | Vertex & edge deletion | Experimental scaffold |
+| `DaniMainkar/Examples.lean` | `P_n`, `K_n`, `C_n`, `P_3`, `K_3`, `C_4` | Experimental scaffold |
+| `DaniMainkar/Essential.lean` | Essential cohomology & ABGGLP decomposition | Experimental scaffold |
+| `DaniMainkar/Literature.lean` | Classical results (1954–2025) & stars `S_n` | Experimental scaffold |
+| `DaniMainkar/PathGraphs.lean` | `arXiv:2611.17014v2` (computable recs + thms) | Defs ready / proof scaffold |
+| `Compute/DiffMatrix.lean` | Differential matrices & Betti bridge | Experimental scaffold |
+| `Compute/RREF.lean` | Computable RREF & `#eval` helpers | Experimental scaffold |
+
+Status progression: **Experimental scaffold** → **Verified** (promoted 1-to-1 into
+`LieCohomology/`) → **Upstreamed** (merged into Mathlib).
+
+## Quick Start
+
+Fetch prebuilt Mathlib artifacts (**never** build Mathlib from source):
+
+```sh
+lake exe cache get
+lake build --wfail
+lake test
+lake lint
+lake build Experimental
+```
+
+Preview the wiki locally:
+
+```sh
+pip install mkdocs-material pymdown-extensions
+mkdocs serve
+```
+
+## Dependencies
+
+| | Version |
+|---|---|
+| Lean | `v4.38.0-rc2` (`lean-toolchain`) |
+| Mathlib | `7faef73fd8548ff4cb7144a89b8efa8794b1faff` (pinned in `lakefile.toml` / `lake-manifest.json`) |
+
+## Contributing & Upstreaming
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), and
+[docs/ROADMAP.md](docs/ROADMAP.md).
+
+## License
+
+Licensed under the [Apache License, Version 2.0](LICENSE) (matching Mathlib).

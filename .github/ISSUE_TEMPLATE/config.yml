@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Mathlib4 repository
+    url: https://github.com/leanprover-community/mathlib4
+    about: Upstream destination for modules under ForMathlib/

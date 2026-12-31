@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: LieCohomology
+message: If you use this formalization in your research, please cite it using these metadata.
+type: software
+authors:
+  - alias: sjbevins
+repository-code: https://github.com/sjbevins/LieCohomology
+license: Apache-2.0
+keywords:
+  - lean4
+  - mathlib
+  - lie-algebra-cohomology
+  - chevalley-eilenberg
+  - dixmier-exact-sequence
+  - gysin-exact-sequence
+  - dani-mainkar
+  - nilpotent-lie-algebras

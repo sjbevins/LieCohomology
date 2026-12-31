@@ -1,0 +1,44 @@
+{
+  // Ctrl+Shift+B runs the default build task; Command Palette -> "Tasks: Run Task" for the others.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "lake build --wfail",
+      "detail": "Verified library; any warning (sorry, lint, missing module) fails",
+      "type": "shell",
+      "command": "lake build --wfail",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "lake test",
+      "detail": "Axiom and import audit of the verified library",
+      "type": "shell",
+      "command": "lake test",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "lake lint",
+      "detail": "Mathlib environment linters on the verified library",
+      "type": "shell",
+      "command": "lake lint",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "lake build Experimental",
+      "detail": "Tutor scaffolds and drafts (sorry allowed)",
+      "type": "shell",
+      "command": "lake build Experimental",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "lake env lean (current file)",
+      "type": "shell",
+      "command": "lake env lean \"${relativeFile}\"",
+      "problemMatcher": []
+    }
+  ]
+}

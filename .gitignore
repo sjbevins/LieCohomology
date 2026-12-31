@@ -1,0 +1,24 @@
+# Lake build products and dependencies (reproducible from lakefile.toml + lake-manifest.json)
+/.lake/
+
+# Operating-system and editor metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+
+# Machine-local AI-tool state (each computer configures its own)
+/.beam/
+/.mcp.json
+/.claude/settings.local.json
+
+# Python byproducts (each computer keeps its own environment)
+__pycache__/
+*.pyc
+.venv/
+
+# Personal scratch space
+/scratch/
+
+# Papers and collaboration material stay out of the repository (licences, confidentiality).
+*.pdf

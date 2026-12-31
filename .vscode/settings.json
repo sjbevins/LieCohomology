@@ -1,0 +1,56 @@
+{
+  // --- Never trigger large downloads or rebuilds without asking. ---
+  "lean4.alwaysAskBeforeInstallingLeanVersions": true,
+  "lean4.automaticallyBuildDependencies": false,
+
+  // --- Infoview: goals and hypotheses on the right. ---
+  "lean4.infoview.autoOpen": true,
+  "lean4.infoview.autoOpenShowsGoal": true,
+  "lean4.infoview.showExpectedType": true,
+  "lean4.infoview.emphasizeFirstGoal": true,
+  "lean4.infoview.showGoalNames": true,
+  "lean4.infoview.allErrorsOnLine": true,
+  "lean4.infoview.messageOrder": "Sort by proximity to text cursor",
+
+  // --- Editing feedback. ---
+  "lean4.input.enabled": true,
+  "lean4.input.leader": "\\",
+  "lean4.showUnsolvedGoalsDecoration": true,
+  "lean4.goalsAccomplishedDecorationKind": "Double Checkmark",
+  "lean4.foldProofsByDefault": false,
+
+  "[lean4]": {
+    // JetBrains Mono first; DejaVu Sans Mono / Consolas supply fallback glyphs.
+    "editor.fontFamily": "'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace",
+    // Ligatures can disguise ASCII operators such as `<;>`, `<|>` and `:=` in proofs.
+    "editor.fontLigatures": false,
+    // Mathlib line-length limit.
+    "editor.rulers": [100],
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true,
+    // Lean has no formatter; Unicode math is intentional, so don't flag it.
+    "editor.formatOnSave": false,
+    "editor.unicodeHighlight.ambiguousCharacters": false
+  },
+
+  // --- File format, as in Mathlib: UTF-8 and LF on every platform. ---
+  "files.encoding": "utf8",
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.trimFinalNewlines": true,
+  "files.trimTrailingWhitespace": true,
+  // Dependency sources and toolchains are read-only in the editor (as in Mathlib).
+  "files.readonlyInclude": {
+    "**/.elan/**": true,
+    "**/.lake/**": true
+  },
+
+  // --- Performance: don't watch or index build products. ---
+  "files.watcherExclude": {
+    "**/.lake/**": true
+  },
+  "search.exclude": {
+    "**/.lake/build/**": true,
+    "**/.lake/packages/*/.lake/**": true
+  }
+}

@@ -1,0 +1,28 @@
+name: Formalization task
+description: Propose a theorem, module, calculation, or upstream Mathlib PR slice
+title: "[Formalize] "
+labels: ["formalization"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Mathematical statement / goal
+      description: Describe the theorem, definition, or calculation (LaTeX welcome).
+    validations:
+      required: true
+  - type: input
+    id: module
+    attributes:
+      label: Target module path
+      placeholder: e.g. ForMathlib/Algebra/Lie/Cohomology/Dixmier.lean
+  - type: textarea
+    id: references
+    attributes:
+      label: References / Mathlib anchors
+      description: Cite papers, existing Mathlib declarations, or related issues/PRs.
+  - type: checkboxes
+    id: upstream
+    attributes:
+      label: Upstreaming
+      options:
+        - label: Candidate for upstreaming to Mathlib (`ForMathlib/`)

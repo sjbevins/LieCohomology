@@ -1,0 +1,38 @@
+name = "LieCohomology"
+version = "0.1.0"
+reservoir = false  # private research code: never index on Reservoir
+defaultTargets = ["LieCohomology"]
+testDriver = "Audit"  # `lake test`: transitive axiom audit (Audit.lean)
+lintDriver = "batteries/runLinter"  # `lake lint`: Mathlib's environment linters
+lintDriverArgs = ["LieCohomology"]
+
+# Lake's artifact cache (outputs are hard-linked, so other workspaces on the same revisions reuse
+# them).
+enableArtifactCache = true
+restoreAllArtifacts = true
+
+# The same elaboration options Mathlib builds with.
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+maxSynthPendingDepth = 3
+
+# Latest Mathlib master (v4.38.0-rc2, 2026-12-30).
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "7faef73fd8548ff4cb7144a89b8efa8794b1faff"
+
+# Verified mathematics: no `sorry`, no new axioms, Mathlib style.
+# Checked by `lake build --wfail` and `lake test`.
+[[lean_lib]]
+name = "LieCohomology"
+leanOptions = { weak.linter.mathlibStandardSet = true }
+
+# Work in progress (`sorry` allowed); never imported by `LieCohomology`.
+[[lean_lib]]
+name = "Experimental"
+globs = ["Experimental.+"]
+
+[[lean_lib]]
+name = "Audit"
