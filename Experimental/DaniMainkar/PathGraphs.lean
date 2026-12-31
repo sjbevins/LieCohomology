@@ -6,7 +6,7 @@ module
 
 public import Experimental.DaniMainkar.Essential
 public import Experimental.DaniMainkar.ExactSeqs
-public import Experimental.DaniMainkar.Examples
+public import LieCohomology.DaniMainkar.Examples
 public import Mathlib.Combinatorics.SimpleGraph.Diam
 public import Mathlib.Data.Nat.Fib.Basic
 

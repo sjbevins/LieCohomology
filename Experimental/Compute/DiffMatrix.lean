@@ -6,7 +6,7 @@ module
 
 public import Experimental.DaniMainkar.Grading
 public import Experimental.ForMathlib.Algebra.Lie.Cohomology.CartanMagic
-public import Experimental.ForMathlib.LinearAlgebra.Matrix.RankCert
+public import LieCohomology.ForMathlib.LinearAlgebra.Matrix.RankCert
 public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Data.Finset.Sort
 public import Mathlib.Data.Fintype.Prod

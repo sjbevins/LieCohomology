@@ -1,3 +1,6 @@
-module
+module -- shake: keep-all -- deprecated_module: ignore
 
--- Root of the verified library. `lake exe mk_all --lib LieCohomology` writes its imports.
+public import LieCohomology.Compute.RREF
+public import LieCohomology.DaniMainkar.Basic
+public import LieCohomology.DaniMainkar.Examples
+public import LieCohomology.ForMathlib.LinearAlgebra.Matrix.RankCert

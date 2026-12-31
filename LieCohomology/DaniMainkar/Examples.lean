@@ -1,10 +1,11 @@
 /-
 Copyright (c) 2026 LieCohomology Authors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Samuel Bevins, LieCohomology Authors
 -/
 module
 
-public import Experimental.DaniMainkar.Basic
+public import LieCohomology.DaniMainkar.Basic
 public import Mathlib.Combinatorics.SimpleGraph.CycleGraph
 public import Mathlib.Combinatorics.SimpleGraph.Hasse
 

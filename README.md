@@ -66,16 +66,16 @@ mkdocs.yml                  # GitHub Pages site configuration
 | `ForMathlib/Algebra/Lie/Cohomology/Dixmier.lean` | Codim-1 Dixmier LES (`δ = L_X`) | Experimental scaffold |
 | `ForMathlib/Algebra/Lie/Cohomology/Gysin.lean` | 1D central Gysin LES | Experimental scaffold |
 | `ForMathlib/Algebra/Lie/Cohomology/CupProduct.lean` | Cup product via `domCoprod` | Experimental scaffold |
-| `ForMathlib/LinearAlgebra/Matrix/RankCert.lean` | `Matrix.rank_eq_of_cert` | Experimental scaffold |
-| `DaniMainkar/Basic.lean` | Definition, nilpotency, basis, `isoEquiv`, `lift` | Experimental scaffold |
+| `ForMathlib/LinearAlgebra/Matrix/RankCert.lean` | `Matrix.rank_eq_of_cert` | Verified |
+| `DaniMainkar/Basic.lean` | Definition, nilpotency, basis, `isoEquiv`, `lift` | Verified |
 | `DaniMainkar/Grading.lean` | Weight bigrading `C^{p,w}` | Experimental scaffold |
 | `DaniMainkar/ExactSeqs.lean` | Vertex & edge deletion | Experimental scaffold |
-| `DaniMainkar/Examples.lean` | `P_n`, `K_n`, `C_n`, `P_3`, `K_3`, `C_4` | Experimental scaffold |
+| `DaniMainkar/Examples.lean` | `P_n`, `K_n`, `C_n`, `P_3`, `K_3`, `C_4` | Verified |
 | `DaniMainkar/Essential.lean` | Essential cohomology & ABGGLP decomposition | Experimental scaffold |
 | `DaniMainkar/Literature.lean` | Classical results (1954–2025) & stars `S_n` | Experimental scaffold |
 | `DaniMainkar/PathGraphs.lean` | `arXiv:2611.17014v2` (computable recs + thms) | Defs ready / proof scaffold |
 | `Compute/DiffMatrix.lean` | Differential matrices & Betti bridge | Experimental scaffold |
-| `Compute/RREF.lean` | Computable RREF & `#eval` helpers | Experimental scaffold |
+| `Compute/RREF.lean` | Computable RREF & `#eval` helpers | Verified |
 
 Status progression: **Experimental scaffold** → **Verified** (promoted 1-to-1 into
 `LieCohomology/`) → **Upstreamed** (merged into Mathlib).
