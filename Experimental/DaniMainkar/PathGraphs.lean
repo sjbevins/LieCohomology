@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Experimental.DaniMainkar.Essential
-public import Experimental.DaniMainkar.ExactSeqs
+public import LieCohomology.DaniMainkar.Essential
+public import LieCohomology.DaniMainkar.ExactSeqs
 public import LieCohomology.DaniMainkar.Examples
 public import Mathlib.Combinatorics.SimpleGraph.Diam
 public import Mathlib.Data.Nat.Fib.Basic

@@ -1,8 +1,12 @@
 module -- shake: keep-all -- deprecated_module: ignore
 
+public import LieCohomology.Compute.DiffMatrix
 public import LieCohomology.Compute.RREF
 public import LieCohomology.DaniMainkar.Basic
+public import LieCohomology.DaniMainkar.Essential
+public import LieCohomology.DaniMainkar.ExactSeqs
 public import LieCohomology.DaniMainkar.Examples
+public import LieCohomology.DaniMainkar.Grading
 public import LieCohomology.ForMathlib.Algebra.Lie.Cohomology.Basic
 public import LieCohomology.ForMathlib.Algebra.Lie.Cohomology.CartanMagic
 public import LieCohomology.ForMathlib.Algebra.Lie.Cohomology.CupProduct

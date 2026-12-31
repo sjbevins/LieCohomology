@@ -1,48 +1,50 @@
 # Theorem-to-Lean Cross-Reference Index
 
 This master index maps every literature theorem formalized (or scaffolded) in `LieCohomology` to
-its exact Lean module and declaration name. All scaffolds currently live in `Experimental/` in tutor
-mode (`sorry` with `-- Hint:` comments).
+its exact Lean module and declaration name. On branch `ai-formalization`, 14 of 16 modules are
+verified (0 `sorry`, strict Mathlib standards) in `LieCohomology/`; only
+`DaniMainkar/Literature.lean` and `DaniMainkar/PathGraphs.lean` remain in `Experimental/` as
+tutor-mode scaffolds (`sorry` with `-- Hint:` comments).
 
 ## General Lie Algebra Cohomology (`ForMathlib/`)
 
-| Paper / Source | Statement | Module (`Experimental/...`) | Declaration | Status |
+| Paper / Source | Statement | Module (`LieCohomology/...`) | Declaration | Status |
 |---|---|---|---|---|
-| Cartan–Eilenberg (1956) | General cochains \(C^n(L, M)\) & \(d_n\) | `ForMathlib/Algebra/Lie/Cohomology/Basic.lean` | `cochain`, `ceDifferential` | Scaffold |
-| Mathlib `Algebra.Lie.Cochain` | Compatibility with `d₁₂`, `d₂₃` | `ForMathlib/Algebra/Lie/Cohomology/LowDegree.lean` | `cochainTwoEquiv_ceDifferential_one`, `ceDifferential_two_eq_d₂₃` | Scaffold |
-| Cartan (1950) | \(\iota_x d + d \iota_x = \mathcal{L}_x\) | `ForMathlib/Algebra/Lie/Cohomology/CartanMagic.lean` | `interiorProduct_ceDifferential_zero`, `interiorProduct_ceDifferential_succ` | Scaffold |
-| Cartan–Eilenberg (1956) | \(d_{n+1} \circ d_n = 0\) & \(H^n(L, M)\) | `ForMathlib/Algebra/Lie/Cohomology/CartanMagic.lean` | `ceDifferential_comp_ceDifferential`, `ceCohomology` | Scaffold |
-| Dixmier (1955) | Codim-1 ideal LES, \(\delta = \mathcal{L}_X\) | `ForMathlib/Algebra/Lie/Cohomology/Dixmier.lean` | `dixmierShortExact`, `dixmier_connecting_eq_lieDeriv` | Scaffold |
-| Gysin / Hochschild–Serre | 1D central ideal LES | `ForMathlib/Algebra/Lie/Cohomology/Gysin.lean` | `gysinShortExact`, `interiorProduct_ceDifferential_of_central` | Scaffold |
-| Chevalley–Eilenberg (1948) | Cup product, graded Leibniz, comm, assoc | `ForMathlib/Algebra/Lie/Cohomology/CupProduct.lean` | `cupProduct`, `ceDifferential_cupProduct`, `scalarCup_comm`, `scalarCup_assoc` | Scaffold |
+| Cartan–Eilenberg (1956) | General cochains \(C^n(L, M)\) & \(d_n\) | `ForMathlib/Algebra/Lie/Cohomology/Basic.lean` | `cochain`, `ceDifferential` | Verified |
+| Mathlib `Algebra.Lie.Cochain` | Compatibility with `d₁₂`, `d₂₃` | `ForMathlib/Algebra/Lie/Cohomology/LowDegree.lean` | `cochainTwoEquiv_ceDifferential_one`, `ceDifferential_two_eq_d₂₃` | Verified |
+| Cartan (1950) | \(\iota_x d + d \iota_x = \mathcal{L}_x\) | `ForMathlib/Algebra/Lie/Cohomology/CartanMagic.lean` | `interiorProduct_ceDifferential_zero`, `interiorProduct_ceDifferential_succ` | Verified |
+| Cartan–Eilenberg (1956) | \(d_{n+1} \circ d_n = 0\) & \(H^n(L, M)\) | `ForMathlib/Algebra/Lie/Cohomology/CartanMagic.lean` | `ceDifferential_comp_ceDifferential`, `ceCohomology` | Verified |
+| Dixmier (1955) | Codim-1 ideal LES, \(\delta = \mathcal{L}_X\) | `ForMathlib/Algebra/Lie/Cohomology/Dixmier.lean` | `dixmierShortExact`, `dixmier_connecting_eq_lieDeriv` | Verified |
+| Gysin / Hochschild–Serre | 1D central ideal LES | `ForMathlib/Algebra/Lie/Cohomology/Gysin.lean` | `gysinShortExact`, `interiorProduct_ceDifferential_of_central` | Verified |
+| Chevalley–Eilenberg (1948) | Cup product, graded Leibniz, comm, assoc | `ForMathlib/Algebra/Lie/Cohomology/CupProduct.lean` | `cupProduct`, `ceDifferential_cupProduct`, `scalarCup_comm`, `scalarCup_assoc` | Verified |
 
 ## Dani–Mainkar Foundation & Classical Literature
 
-| Paper / Source | Theorem # | Statement | Module (`Experimental/...`) | Declaration | Status |
+| Paper / Source | Theorem # | Statement | Module | Declaration | Status |
 |---|---|---|---|---|---|
-| Dani–Mainkar (2005) | §1 | \(\mathcal{L}(G)\), 2-step nilpotency | `DaniMainkar/Basic.lean` | `DaniMainkar`, `lowerCentralSeries_two_eq_bot`, `isNilpotent` | Scaffold |
-| Mainkar (2015); Aldi–Bevins (2024) | Thm. | \(G \cong H \iff \mathcal{L}(G) \cong \mathcal{L}(H)\) | `DaniMainkar/Literature.lean` | `iso_iff_lieEquiv` | Scaffold |
-| Nomizu (1954); Aldi–Bevins (2024) | Prop. 20 | \(b_0(G) = 1\) | `DaniMainkar/Literature.lean` | `bettiNumber_zero` | Scaffold |
-| Pouseele–Tirao (2009); ABGGLP (2025) | Thm. 26 | \(b_1(G) = \lvert V \rvert\) | `DaniMainkar/Literature.lean` | `bettiNumber_one` | Scaffold |
-| Pouseele–Tirao (2009); ABGGLP (2025) | Thm. 26 | \(2 b_2 + 2 t_3 = \lvert V \rvert(\lvert V \rvert - 1) + \sum \deg^2\) | `DaniMainkar/Literature.lean` | `bettiNumber_two` | Scaffold |
-| Pouseele–Tirao (2009); Aldi–Bevins (2024) | Thm. 13 | Symplectic \(\iff\) even dim & SDR | `DaniMainkar/Literature.lean` | `hasSymplecticForm_iff` | Scaffold |
-| Classical (unimodular) | — | \(b_p(G) = b_{d-p}(G)\) | `DaniMainkar/Literature.lean` | `bettiNumber_poincare_duality` | Scaffold |
-| Classical (abelian) | — | \(b_p(n K_1) = \binom{n}{p}\) | `DaniMainkar/Literature.lean` | `bettiNumber_bot` | Scaffold |
-| ACJ (1997); ABGGLP (2025) | §4 | \(b_p(S_n) = \binom{n+1}{\lceil p/2 \rceil}\binom{n}{\lfloor p/2 \rfloor}\) | `DaniMainkar/Literature.lean` | `bettiNumber_starGraph` | Scaffold |
-| ABGGLP (2025) | Cor. | \(b(S_n, 1) = 2 \binom{2n+1}{n}\) | `DaniMainkar/Literature.lean` | `totalBetti_starGraph` | Scaffold |
-| ABGGLP (2025) | Lem. | \(\beta_n(S_n) = \binom{n}{\lfloor n/2 \rfloor} - 1\) | `DaniMainkar/Literature.lean` | `essentialBetti_starGraph_diag` | Scaffold |
-| Tirao (2000) | Thm. | \(b(G, 1) \ge 2^{\lvert E \rvert + \lfloor (\lvert V \rvert + 1)/2 \rfloor}\) | `DaniMainkar/Literature.lean` | `totalBetti_ge_tirao` | Scaffold |
+| Dani–Mainkar (2005) | §1 | \(\mathcal{L}(G)\), 2-step nilpotency | `LieCohomology/DaniMainkar/Basic.lean` | `DaniMainkar`, `lowerCentralSeries_two_eq_bot`, `isNilpotent` | Verified |
+| Mainkar (2015); Aldi–Bevins (2024) | Thm. | \(G \cong H \iff \mathcal{L}(G) \cong \mathcal{L}(H)\) | `Experimental/DaniMainkar/Literature.lean` | `iso_iff_lieEquiv` | Scaffold |
+| Nomizu (1954); Aldi–Bevins (2024) | Prop. 20 | \(b_0(G) = 1\) | `Experimental/DaniMainkar/Literature.lean` | `bettiNumber_zero` | Scaffold |
+| Pouseele–Tirao (2009); ABGGLP (2025) | Thm. 26 | \(b_1(G) = \lvert V \rvert\) | `Experimental/DaniMainkar/Literature.lean` | `bettiNumber_one` | Scaffold |
+| Pouseele–Tirao (2009); ABGGLP (2025) | Thm. 26 | \(2 b_2 + 2 t_3 = \lvert V \rvert(\lvert V \rvert - 1) + \sum \deg^2\) | `Experimental/DaniMainkar/Literature.lean` | `bettiNumber_two` | Scaffold |
+| Pouseele–Tirao (2009); Aldi–Bevins (2024) | Thm. 13 | Symplectic \(\iff\) even dim & SDR | `Experimental/DaniMainkar/Literature.lean` | `hasSymplecticForm_iff` | Scaffold |
+| Classical (unimodular) | — | \(b_p(G) = b_{d-p}(G)\) | `Experimental/DaniMainkar/Literature.lean` | `bettiNumber_poincare_duality` | Scaffold |
+| Classical (abelian) | — | \(b_p(n K_1) = \binom{n}{p}\) | `Experimental/DaniMainkar/Literature.lean` | `bettiNumber_bot` | Scaffold |
+| ACJ (1997); ABGGLP (2025) | §4 | \(b_p(S_n) = \binom{n+1}{\lceil p/2 \rceil}\binom{n}{\lfloor p/2 \rfloor}\) | `Experimental/DaniMainkar/Literature.lean` | `bettiNumber_starGraph` | Scaffold |
+| ABGGLP (2025) | Cor. | \(b(S_n, 1) = 2 \binom{2n+1}{n}\) | `Experimental/DaniMainkar/Literature.lean` | `totalBetti_starGraph` | Scaffold |
+| ABGGLP (2025) | Lem. | \(\beta_n(S_n) = \binom{n}{\lfloor n/2 \rfloor} - 1\) | `Experimental/DaniMainkar/Literature.lean` | `essentialBetti_starGraph_diag` | Scaffold |
+| Tirao (2000) | Thm. | \(b(G, 1) \ge 2^{\lvert E \rvert + \lfloor (\lvert V \rvert + 1)/2 \rfloor}\) | `Experimental/DaniMainkar/Literature.lean` | `totalBetti_ge_tirao` | Scaffold |
 
 ## Essential Cohomology (ABGGLP 2025, `arXiv:2402.14188`)
 
-| Theorem # | Statement | Module (`Experimental/...`) | Declaration | Status |
+| Theorem # | Statement | Module (`LieCohomology/...`) | Declaration | Status |
 |---|---|---|---|---|
-| Def. 15 | \(\mathcal{C}^\bullet(G, S)\), \(\mathcal{H}^p(G)\), \(\beta_p(G)\) | `DaniMainkar/Essential.lean` | `supportCochain`, `essentialCohomology`, `essentialBetti` | Scaffold |
-| Thm. 20 | \(b_p(G) = \sum_S \beta_p(G[S])\) | `DaniMainkar/Essential.lean` | `bettiNumber_eq_sum_essential` | Scaffold |
-| `2611.17014` Eq. (3) | \(b(G, x) = \sum_S \beta(G[S], x)\) | `DaniMainkar/Essential.lean` | `poincarePoly_eq_sum_essential` | Scaffold |
-| `2611.17014` Eq. (2) | \(\beta(G_1 + G_2, x) = \beta(G_1, x)\beta(G_2, x)\) | `DaniMainkar/Essential.lean` | `essentialPoincarePoly_sum` | Scaffold |
-| `2611.17014` Rem. 2.4 | \(b(G, -1) = 0\), \(\beta(G, -1) = (-1)^{\lvert V \rvert}\) | `DaniMainkar/Essential.lean` | `poincarePoly_eval_neg_one`, `essentialPoincarePoly_eval_neg_one` | Scaffold |
-| `2611.17014` Rem. 2.7 | \(b_p(G[S]) \le b_p(G)\) | `DaniMainkar/Essential.lean` | `bettiNumber_mono_of_induce` | Scaffold |
+| Def. 15 | \(\mathcal{C}^\bullet(G, S)\), \(\mathcal{H}^p(G)\), \(\beta_p(G)\) | `DaniMainkar/Essential.lean` | `supportCochain`, `essentialCohomology`, `essentialBetti` | Verified |
+| Thm. 20 | \(b_p(G) = \sum_S \beta_p(G[S])\) | `DaniMainkar/Essential.lean` | `bettiNumber_eq_sum_essential` | Verified |
+| `2611.17014` Eq. (3) | \(b(G, x) = \sum_S \beta(G[S], x)\) | `DaniMainkar/Essential.lean` | `poincarePoly_eq_sum_essential` | Verified |
+| `2611.17014` Eq. (2) | \(\beta(G_1 + G_2, x) = \beta(G_1, x)\beta(G_2, x)\) | `DaniMainkar/Essential.lean` | `essentialPoincarePoly_sum` | Verified |
+| `2611.17014` Rem. 2.4 | \(b(G, -1) = 0\), \(\beta(G, -1) = (-1)^{\lvert V \rvert}\) | `DaniMainkar/Essential.lean` | `poincarePoly_eval_neg_one`, `essentialPoincarePoly_eval_neg_one` | Verified |
+| `2611.17014` Rem. 2.7 | \(b_p(G[S]) \le b_p(G)\) | `DaniMainkar/Essential.lean` | `bettiNumber_mono_of_induce` | Verified |
 
 ## Path Graphs (`arXiv:2611.17014v2`, 2026)
 
