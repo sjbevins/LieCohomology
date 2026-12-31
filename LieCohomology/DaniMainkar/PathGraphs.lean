@@ -19,6 +19,7 @@ public import LieCohomology.DaniMainkar.PathGraphs.EssPoly
 public import LieCohomology.DaniMainkar.PathGraphs.TotalPoly
 public import LieCohomology.DaniMainkar.PathGraphs.Arocha
 public import LieCohomology.DaniMainkar.PathGraphs.Asymptotics
+public import LieCohomology.DaniMainkar.PathGraphs.SaddlePoint
 
 /-!
 # Poincaré polynomials of Dani–Mainkar nilmanifolds for path graphs
@@ -46,4 +47,9 @@ Dani–Mainkar nilmanifolds associated to path graphs*) over an arbitrary field 
   (`pathPoincarePoly_rec`), Theorem 5.4 (`pathPoincarePoly_explicit`), Proposition 5.6
   (`pathBetti_unimodal`), Theorem 6.1 (`pathTotalBetti_eq_fib`), and Corollary 6.3
   (`totalBetti_ge_diam_fib`).
+* `Arocha`: independent-set counts and Arocha's composition formula (Proposition 5.1).
+* `Asymptotics`: Corollary 4.4 (vanishing order), Theorems 4.3 & 5.4 generating functions,
+  Theorem 5.5 (Binet formula), Theorem 6.1 asymptotic, and Remark 6.2 (Tirao gap).
+* `SaddlePoint`: Theorem 6.4 (`pathBetti_fourier_integral`, `pathBetti_saddlePoint_scaled`,
+  `pathBetti_saddlePoint_asymptotic`) via rotated real Fourier–Laplace dominated convergence.
 -/

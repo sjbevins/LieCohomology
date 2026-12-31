@@ -62,6 +62,7 @@ public import LieCohomology.DaniMainkar.PathGraphs.Exterior
 public import LieCohomology.DaniMainkar.PathGraphs.OpDInjective
 public import LieCohomology.DaniMainkar.PathGraphs.OperatorRelations
 public import LieCohomology.DaniMainkar.PathGraphs.Operators
+public import LieCohomology.DaniMainkar.PathGraphs.SaddlePoint
 public import LieCohomology.DaniMainkar.PathGraphs.TopSplit
 public import LieCohomology.DaniMainkar.PathGraphs.TotalPoly
 public import LieCohomology.ForMathlib.Algebra.Lie.Cohomology.AltFinrank

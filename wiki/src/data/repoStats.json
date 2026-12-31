@@ -1,15 +1,15 @@
 {
   "topLevelModules": 16,
-  "totalModules": 99,
-  "libraryFiles": 98,
-  "verifiedDeclarations": 2692,
-  "totalLoc": 58776,
+  "totalModules": 100,
+  "libraryFiles": 99,
+  "verifiedDeclarations": 2711,
+  "totalLoc": 59706,
   "sorryCount": 0,
   "experimentalFiles": 0,
   "leanVersion": "v4.38.0-rc2",
   "mathlibRev": "7faef73f",
   "branch": "ai-formalization",
-  "commit": "wave9",
+  "commit": "wave10",
   "ciStatus": "passing",
   "groups": {
     "ForMathlib": {
@@ -132,7 +132,7 @@
     },
     "DaniMainkar": {
       "count": 7,
-      "loc": 4510,
+      "loc": 4516,
       "files": [
         {
           "path": "LieCohomology/DaniMainkar/Basic.lean",
@@ -180,7 +180,7 @@
           "path": "LieCohomology/DaniMainkar/PathGraphs.lean",
           "rel": "DaniMainkar/PathGraphs.lean",
           "name": "PathGraphs",
-          "loc": 49,
+          "loc": 55,
           "decls": 0
         }
       ]
@@ -374,8 +374,8 @@
       ]
     },
     "DaniMainkar/PathGraphs": {
-      "count": 14,
-      "loc": 9812,
+      "count": 15,
+      "loc": 10735,
       "files": [
         {
           "path": "LieCohomology/DaniMainkar/PathGraphs/Arocha.lean",
@@ -460,6 +460,13 @@
           "name": "Operators",
           "loc": 673,
           "decls": 42
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/PathGraphs/SaddlePoint.lean",
+          "rel": "DaniMainkar/PathGraphs/SaddlePoint.lean",
+          "name": "SaddlePoint",
+          "loc": 923,
+          "decls": 36
         },
         {
           "path": "LieCohomology/DaniMainkar/PathGraphs/TopSplit.lean",
@@ -1164,6 +1171,13 @@
       "decls": 42
     },
     {
+      "path": "LieCohomology/DaniMainkar/PathGraphs/SaddlePoint.lean",
+      "rel": "DaniMainkar/PathGraphs/SaddlePoint.lean",
+      "name": "SaddlePoint",
+      "loc": 923,
+      "decls": 36
+    },
+    {
       "path": "LieCohomology/DaniMainkar/PathGraphs/TopSplit.lean",
       "rel": "DaniMainkar/PathGraphs/TopSplit.lean",
       "name": "TopSplit",
@@ -1181,7 +1195,7 @@
       "path": "LieCohomology/DaniMainkar/PathGraphs.lean",
       "rel": "DaniMainkar/PathGraphs.lean",
       "name": "PathGraphs",
-      "loc": 49,
+      "loc": 55,
       "decls": 0
     },
     {

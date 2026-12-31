@@ -894,7 +894,7 @@ export const THEOREMS: TheoremEntry[] = [
     leanFile: 'Hypergraph/LowDegree.lean',
   },
 
-  // ---------- Upcoming Roadmap (Phase 5) ----------
+  // ---------- Future Follow-Up ----------
   {
     id: 'plan-sigg',
     paper: 'Kostant (1961); Sigg (1996)',
@@ -907,14 +907,15 @@ export const THEOREMS: TheoremEntry[] = [
     phase: 'Follow-up',
   },
   {
-    id: 'plan-thm64',
+    id: 'path-thm64',
     paper: 'arXiv:2611.17014v2',
     number: 'Thm. 6.4',
     title: 'Saddle-point asymptotics for b_{n+k}(Pₙ)',
     latexStatement: 'b_{n+k}(P_n) \\sim \\sqrt{\\frac{5 + 3\\sqrt{5}}{40\\pi n}}\\, (1 + \\sqrt{5})^n',
-    category: 'Upcoming Roadmap',
-    status: 'planned',
-    fieldHypothesis: 'Complex analysis',
-    phase: 'Phase 5',
+    category: 'Path Graphs (arXiv:2611.17014v2)',
+    status: 'verified',
+    fieldHypothesis: 'any Field k',
+    leanDecl: 'pathBetti_saddlePoint_asymptotic',
+    leanFile: 'DaniMainkar/PathGraphs/SaddlePoint.lean',
   },
 ];

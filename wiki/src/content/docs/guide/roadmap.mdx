@@ -3,7 +3,7 @@ title: Roadmap & Master Plan
 description: Complete Phase 0–5 formalization roadmap, verified 16/16 baseline status, and proposed Mathlib PR slicing.
 ---
 
-All **16/16 top-level baseline modules** plus **Phases 1–4 (Waves 6–9)** (**99 modules**, **2,692 declarations**) are verified with zero `sorry` on branch `ai-formalization` (`main` preserves the original tutor-mode scaffolds). Below is the complete verified status plus our **Phases 0–5 attack plan**.
+All **16/16 top-level baseline modules** plus **Phases 1–5 (Waves 6–10)** (**100 modules**, **2,711 declarations**) are verified with zero `sorry` on branch `ai-formalization` (`main` preserves the original tutor-mode scaffolds). Below is the complete verified status plus our **Phases 0–5 attack plan**.
 
 ## Verified Baseline (16/16 Top-Level Modules)
 
@@ -22,7 +22,7 @@ All **16/16 top-level baseline modules** plus **Phases 1–4 (Waves 6–9)** (**
 | `DaniMainkar/Examples.lean` | ✅ Verified | $P_n, K_n, C_n, P_3, K_3, C_4$ |
 | `DaniMainkar/Essential.lean` | ✅ Verified | Essential cohomology $\mathcal{H}^\bullet(G)$, ABGGLP Thm. 20, Euler char |
 | `DaniMainkar/Literature.lean` (11 submodules) | ✅ Verified | $b_0, b_1, b_2$, duality, symplectic, rigidity, stars $S_n$ (`[CharZero k₀]`), Tirao bound |
-| `DaniMainkar/PathGraphs.lean` (12 submodules) | ✅ Verified | `arXiv:2611.17014v2` Sections 3–6 (10 theorems over any `[Field k]`) |
+| `DaniMainkar/PathGraphs.lean` (15 submodules) | ✅ Verified | Complete `arXiv:2611.17014v2` Sections 3–6 (17 theorems, incl. Thm. 6.4, over any `[Field k]`) |
 | `Compute/DiffMatrix.lean` | ✅ Verified | `ceDiffMatrix`, weight-blocked `dmDiffMatrix`, `finrank_cohomology_eq` |
 | `Compute/RREF.lean` | ✅ Verified | Computable RREF ($\mathbb{Q}$ / `ZMod p`), certificates, Dixmier $\theta_X$ |
 
@@ -35,7 +35,7 @@ All **16/16 top-level baseline modules** plus **Phases 1–4 (Waves 6–9)** (**
 | **Phase 2** *(Wave 7)* | ✅ Complete | **Kernel-Verified 23-Graph Atlas + ABGGLP (2025)** | Support-weight block `RankCert` proofs for all 23 Atlas graphs (unlocking "Lean 4 ✓" badges on every Atlas row), disjoint-union Künneth `poincarePoly_sumGraph`, full star essential Betti $\beta_p(S_n)$, the 23-subgraph **$b_3(G)$ theorem** (`bettiNumber_three_eq_sum_23`, fixing ABGGLP's line-911 typo $\beta_3(K_4): 26 \to 14$), and GGI solvable graph Lie algebras $\mathcal{L}(G, \Sigma)$ (`ceCohomologyGgiIsoSumGraph`, fixing eq. (48)'s index typo). |
 | **Phase 3** *(Wave 8)* | ✅ Complete | **General Lie Cohomology + Cycles / Classical Families** | General unimodular Poincaré duality (`PoincareDuality.lean`), Dixmier (1955) Thm. 1 lower bounds (`DixmierBounds.lean`), general Tirao (2000) bound for arbitrary 2-step nilpotent Lie algebras (`TiraoGeneral.lean`), AGGHK (2026b) basic cohomology & graph independence polynomial equality (`AGGHKBase.lean`, `AGGHK.lean`), and **Cycles $C_n$** & **Complete graphs $K_n$** (`ClassicalFamilies.lean`). |
 | **Phase 4** *(Wave 9)* | ✅ Complete | **Hypergraphs & $L_\infty$-Algebras (`Aldi–Bevins 2024`)** | **18 `Hypergraph` modules** (hub + 17 submodules, 10,345 LOC): simple hypergraphs, 2-step nilpotent $L_\infty$-algebras, Maurer–Cartan algebra & Graph Bridge, Thm. 7 rigidity, Thm. 13 SDR symplectic theorem & Ex. 9, Lem. 13 deleted-vertex sequence, Thm. 16 finite-dimensionality, Props. 20/25/27, corrected Prop. 28 (Erratum #3), Ex. 21/22/29, companion monograph page, and Explorer Hypergraph Mode. |
-| **Phase 5** *(Wave 10)* | **Saddle-Point Asymptotics (`2611.17014v2` Thm. 6.4)** | Reusable Cauchy-integral + saddle-point / Laplace asymptotics library in Lean 4 proving $b_{n+k}(P_n) \sim \sqrt{\frac{5+3\sqrt{5}}{40\pi n}}(1+\sqrt{5})^n$. |
+| **Phase 5** *(Wave 10)* | ✅ Complete | **Saddle-Point Asymptotics (`2611.17014v2` Thm. 6.4)** | Rotated real Fourier–Laplace dominated-convergence proof in `PathGraphs/SaddlePoint.lean` proving $b_{n+k}(P_n) \sim \sqrt{\frac{5+3\sqrt{5}}{40\pi n}}(1+\sqrt{5})^n$ over any `[Field k]` (zero branch cuts, zero contour deformation). |
 | **Flexible** | **New Unpublished Results** | Dedicated verified Lean namespace + monograph chapters as soon as statements are ready. |
 
 ## Proposed Mathlib PR Slicing

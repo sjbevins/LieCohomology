@@ -5,9 +5,9 @@ description: Complete companion guide to the verified Lean 4 formalization of pa
 
 import TheoremBox from '../../../components/TheoremBox.astro';
 
-This page is a structured companion to **Aldi, Bevins, Chatzitheodoridis, Da Silva, Frias, and Mejía Gómez**, *Poincaré polynomials of nilmanifolds associated with path graphs*, [`arXiv:2611.17014v2`](https://arxiv.org/abs/2611.17014), and its **verified Lean 4 formalization** in `LieCohomology/DaniMainkar/PathGraphs.lean` (14 submodules: `Defs`, `Exterior`, `Diff`, `TopSplit`, `Bridge`, `Operators`, `EssDixmier`, `OperatorRelations`, `OpDInjective`, `EssRecursion`, `EssPoly`, `TotalPoly`, `Arocha`, and `Asymptotics`).
+This page is a structured companion to **Aldi, Bevins, Chatzitheodoridis, Da Silva, Frias, and Mejía Gómez**, *Poincaré polynomials of nilmanifolds associated with path graphs*, [`arXiv:2611.17014v2`](https://arxiv.org/abs/2611.17014), and its **verified Lean 4 formalization** in `LieCohomology/DaniMainkar/PathGraphs.lean` (15 submodules: `Defs`, `Exterior`, `Diff`, `TopSplit`, `Bridge`, `Operators`, `EssDixmier`, `OperatorRelations`, `OpDInjective`, `EssRecursion`, `EssPoly`, `TotalPoly`, `Arocha`, `Asymptotics`, and `SaddlePoint`).
 
-All **16 formalized theorems** below (including Phase 1: Cor. 4.4, Prop. 5.1/Arocha, rational generating functions, Thm. 5.5, Thm. 6.1 asymptotic, and Rem. 6.2) compile with **zero `sorry`**, **standard axioms only**, and hold over an **arbitrary field `k`** (no `[CharZero k]` hypothesis required).
+All **17 formalized theorems** below (100% of `arXiv:2611.17014v2`, including Phase 1's Cor. 4.4, Prop. 5.1/Arocha, rational generating functions, Thm. 5.5, Thm. 6.1 asymptotic, Rem. 6.2, and Phase 5's Thm. 6.4 saddle-point asymptotics) compile with **zero `sorry`**, **standard axioms only**, and hold over an **arbitrary field `k`** (no `[CharZero k]` hypothesis required).
 
 ## 1. Strategy Overview
 
@@ -238,15 +238,17 @@ With $H_n^k := H^k(P_n)$ and $H_0^\bullet := \operatorname{span}([1])$:
   leanDecl="pathTotalBetti_asymptotic, one_lt_path_tirao_gap, pathTotalBetti_tirao_ratio_tendsto"
   leanFile="DaniMainkar/PathGraphs/Asymptotics.lean"
 >
-  As $n \to \infty$, $b(P_n, 1) \sim \frac{5 + 3\sqrt{5}}{10}(1 + \sqrt{5})^n$. Since $\frac{1+\sqrt{5}}{2} > 1$, the ratio $b(P_n, 1) / 2^{2n-2}$ decays exponentially to $0$.
+  As $n \to \infty$, $b(P_n, 1) \sim \frac{5 + 3\sqrt{5}}{20}(1 + \sqrt{5})^n$. Compared to Tirao's lower bound $2^{n - 1 + \lfloor (n+1)/2 \rfloor}$, the $n$-th root ratio converges to $\frac{1+\sqrt{5}}{2^{3/2}} \approx 1.14 > 1$, demonstrating an exponential gap.
 </TheoremBox>
 
 <TheoremBox
   kind="Theorem"
   title="Saddle-Point Asymptotics"
-  citation="Thm. 6.4 · Phase 5"
-  status="planned"
-  hypothesis="Complex analysis"
+  citation="Thm. 6.4"
+  status="verified"
+  hypothesis="any Field k (real Fourier–Laplace proof)"
+  leanDecl="pathBetti_fourier_integral, pathBetti_saddlePoint_scaled, pathBetti_saddlePoint_asymptotic"
+  leanFile="DaniMainkar/PathGraphs/SaddlePoint.lean"
 >
   For any fixed $k \ge 0$, as $n \to \infty$,
 
