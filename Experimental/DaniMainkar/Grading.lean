@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import LieCohomology.DaniMainkar.Basic
-public import Experimental.ForMathlib.Algebra.Lie.Cohomology.Basic
+public import LieCohomology.ForMathlib.Algebra.Lie.Cohomology.Basic
 
 /-!
 # Weight grading on Dani–Mainkar cochains

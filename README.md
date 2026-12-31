@@ -60,9 +60,9 @@ mkdocs.yml                  # GitHub Pages site configuration
 
 | Module | Scope | Status |
 |---|---|---|
-| `ForMathlib/Algebra/Lie/Cohomology/Basic.lean` | Cochains, `ι_x`, `L_x`, `d_n` | Experimental scaffold |
-| `ForMathlib/Algebra/Lie/Cohomology/LowDegree.lean` | Comparison with `d₁₂`, `d₂₃` | Experimental scaffold |
-| `ForMathlib/Algebra/Lie/Cohomology/CartanMagic.lean` | Cartan magic, `d² = 0`, `ceCohomology` | Experimental scaffold |
+| `ForMathlib/Algebra/Lie/Cohomology/Basic.lean` | Cochains, `ι_x`, `L_x`, `d_n` | Verified |
+| `ForMathlib/Algebra/Lie/Cohomology/LowDegree.lean` | Comparison with `d₁₂`, `d₂₃` | Verified |
+| `ForMathlib/Algebra/Lie/Cohomology/CartanMagic.lean` | Cartan magic, `d² = 0`, `ceCohomology` | Verified |
 | `ForMathlib/Algebra/Lie/Cohomology/Dixmier.lean` | Codim-1 Dixmier LES (`δ = L_X`) | Experimental scaffold |
 | `ForMathlib/Algebra/Lie/Cohomology/Gysin.lean` | 1D central Gysin LES | Experimental scaffold |
 | `ForMathlib/Algebra/Lie/Cohomology/CupProduct.lean` | Cup product via `domCoprod` | Experimental scaffold |

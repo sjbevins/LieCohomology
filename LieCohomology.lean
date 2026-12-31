@@ -3,4 +3,7 @@ module -- shake: keep-all -- deprecated_module: ignore
 public import LieCohomology.Compute.RREF
 public import LieCohomology.DaniMainkar.Basic
 public import LieCohomology.DaniMainkar.Examples
+public import LieCohomology.ForMathlib.Algebra.Lie.Cohomology.Basic
+public import LieCohomology.ForMathlib.Algebra.Lie.Cohomology.CartanMagic
+public import LieCohomology.ForMathlib.Algebra.Lie.Cohomology.LowDegree
 public import LieCohomology.ForMathlib.LinearAlgebra.Matrix.RankCert

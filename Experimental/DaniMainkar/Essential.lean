@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 module
 
 public import Experimental.DaniMainkar.Grading
-public import Experimental.ForMathlib.Algebra.Lie.Cohomology.CartanMagic
+public import LieCohomology.ForMathlib.Algebra.Lie.Cohomology.CartanMagic
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.Combinatorics.SimpleGraph.Sum
 public import Mathlib.LinearAlgebra.Dimension.Finrank

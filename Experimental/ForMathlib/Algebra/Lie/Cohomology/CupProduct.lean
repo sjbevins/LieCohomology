@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Experimental.ForMathlib.Algebra.Lie.Cohomology.CartanMagic
+public import LieCohomology.ForMathlib.Algebra.Lie.Cohomology.CartanMagic
 public import Mathlib.LinearAlgebra.Alternating.DomCoprod
 public import Mathlib.Logic.Equiv.Fin.Basic
 
