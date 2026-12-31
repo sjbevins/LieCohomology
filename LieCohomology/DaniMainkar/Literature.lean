@@ -10,6 +10,7 @@ public import LieCohomology.DaniMainkar.Literature.LowDegreeWt
 public import LieCohomology.DaniMainkar.Literature.LowDegree
 public import LieCohomology.DaniMainkar.Literature.PoincareDuality
 public import LieCohomology.DaniMainkar.Literature.Symplectic
+public import LieCohomology.DaniMainkar.Literature.SymplecticHall
 public import LieCohomology.DaniMainkar.Literature.RigidityDeriv
 public import LieCohomology.DaniMainkar.Literature.Rigidity
 public import LieCohomology.DaniMainkar.Literature.BooleanLattice

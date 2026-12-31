@@ -3,7 +3,7 @@ title: Roadmap & Master Plan
 description: Complete Phase 0–5 formalization roadmap, verified 16/16 baseline status, and proposed Mathlib PR slicing.
 ---
 
-All **16/16 top-level baseline modules** (**40 modules**, **1,187 declarations**) are verified with zero `sorry` on branch `ai-formalization` (`main` preserves the original tutor-mode scaffolds). Below is the complete verified status plus our **Phases 0–5 attack plan** for everything remaining in the literature and computational atlas.
+All **16/16 top-level baseline modules** plus **Phase 1 (Wave 6)** (**49 modules**, **1,353 declarations**) are verified with zero `sorry` on branch `ai-formalization` (`main` preserves the original tutor-mode scaffolds). Below is the complete verified status plus our **Phases 0–5 attack plan**.
 
 ## Verified Baseline (16/16 Top-Level Modules)
 
@@ -30,9 +30,9 @@ All **16/16 top-level baseline modules** (**40 modules**, **1,187 declarations**
 
 | Phase | Track | Deliverables |
 |---|---|---|
-| **Phase 0** *(Active)* | **Academic Monograph Wiki Overhaul** | Astro Starlight rebuild with Warm Paper / OLED Slate themes, KaTeX, mobile & iPhone Duo foldable UX, searchable Atlas & Theorem Index, live Explorer, auto-synced `repoStats.json`. |
-| **Phase 1** *(Wave 6)* | **`arXiv:2611.17014v2` Algebraic/Real + `ForMathlib/` Core** | Cor. 4.4 (vanishing order), Prop. 5.1 (Arocha), rational GFs in `PowerSeries`, Thm. 5.5 (Binet radical formula), Thm. 6.1 asymptotic & Rem. 6.2; **plus** Gysin cup connecting map $\delta([\beta]) = -[\beta \smile \omega]$, bundled cohomology ring, Künneth theorem, and Hall's theorem SDR $\iff |E(C)| \le |V(C)|$. |
-| **Phase 2** *(Wave 7)* | **Kernel-Verified 23-Graph Atlas + ABGGLP (2025)** | Support-weight block `RankCert` proofs for all 23 Atlas graphs (unlocking "Lean-Verified" badges on every Atlas row), the 23-subgraph **$b_3(G)$ theorem**, full star essential Betti $\beta_p(S_n)$, and GGI solvable graph Lie algebras $\mathcal{L}(G, \Sigma)$. |
+| **Phase 0** | ✅ Complete | **Academic Monograph Wiki Overhaul** | Astro Starlight rebuild with Warm Paper / OLED Slate themes, KaTeX, mobile & iPhone Duo foldable UX, searchable Atlas & Theorem Index, live Explorer, auto-synced `repoStats.json`. |
+| **Phase 1** *(Wave 6)* | ✅ Complete | **`arXiv:2611.17014v2` Algebraic/Real + `ForMathlib/` Core** | Cor. 4.4 (vanishing order), Prop. 5.1 (Arocha), rational GFs in `PowerSeries`, Thm. 5.5 (Binet radical formula), Thm. 6.1 asymptotic & Rem. 6.2; **plus** Gysin cup connecting map $\delta([\beta]) = -[\beta \smile \omega]$, bundled cohomology ring, Künneth theorem, and Hall's theorem SDR $\iff |E(C)| \le |V(C)|$. |
+| **Phase 2** *(Wave 7)* | 🔄 Next | **Kernel-Verified 23-Graph Atlas + ABGGLP (2025)** | Support-weight block `RankCert` proofs for all 23 Atlas graphs (unlocking "Lean-Verified" badges on every Atlas row), the 23-subgraph **$b_3(G)$ theorem**, full star essential Betti $\beta_p(S_n)$, and GGI solvable graph Lie algebras $\mathcal{L}(G, \Sigma)$. |
 | **Phase 3** *(Wave 8)* | **General Lie Cohomology + Cycles / Classical Families** | General unimodular Poincaré duality, general Tirao (2000) bound for arbitrary 2-step nilpotent Lie algebras, Dixmier (1955) vanishing/lower bounds, **Cycles $C_n$** (peeling to $P_{n-1}$), complete graphs $K_n$ (low-degree + Sigg 1996 roadmap), and AGGHK (2026) independence-polynomial bounds. |
 | **Phase 4** *(Wave 9)* | **Hypergraphs & $L_\infty$-Algebras (`Aldi–Bevins 2024`)** | Finite simple hypergraphs, 2-step nilpotent $L_\infty$-algebras, $L_\infty$ CE complex, hypergraph rigidity, SDR symplectic theorem (Thm. 13), low-degree $b_i(H)$ ($i \le N$), plus a hypergraph mode in the Explorer. |
 | **Phase 5** *(Wave 10)* | **Saddle-Point Asymptotics (`2611.17014v2` Thm. 6.4)** | Reusable Cauchy-integral + saddle-point / Laplace asymptotics library in Lean 4 proving $b_{n+k}(P_n) \sim \sqrt{\frac{5+3\sqrt{5}}{40\pi n}}(1+\sqrt{5})^n$. |

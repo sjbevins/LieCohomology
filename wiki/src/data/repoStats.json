@@ -1,21 +1,28 @@
 {
   "topLevelModules": 16,
-  "totalModules": 40,
-  "libraryFiles": 39,
-  "verifiedDeclarations": 1187,
-  "totalLoc": 26372,
+  "totalModules": 49,
+  "libraryFiles": 48,
+  "verifiedDeclarations": 1353,
+  "totalLoc": 31324,
   "sorryCount": 0,
   "experimentalFiles": 0,
   "leanVersion": "v4.38.0-rc2",
   "mathlibRev": "7faef73f",
   "branch": "ai-formalization",
-  "commit": "895775a",
+  "commit": "wave6",
   "ciStatus": "passing",
   "groups": {
     "ForMathlib": {
-      "count": 7,
-      "loc": 5184,
+      "count": 13,
+      "loc": 8642,
       "files": [
+        {
+          "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/AltFinrank.lean",
+          "rel": "ForMathlib/Algebra/Lie/Cohomology/AltFinrank.lean",
+          "name": "AltFinrank",
+          "loc": 367,
+          "decls": 4
+        },
         {
           "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/Basic.lean",
           "rel": "ForMathlib/Algebra/Lie/Cohomology/Basic.lean",
@@ -29,6 +36,13 @@
           "name": "CartanMagic",
           "loc": 510,
           "decls": 15
+        },
+        {
+          "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/CohomologyRing.lean",
+          "rel": "ForMathlib/Algebra/Lie/Cohomology/CohomologyRing.lean",
+          "name": "CohomologyRing",
+          "loc": 556,
+          "decls": 26
         },
         {
           "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/CupProduct.lean",
@@ -52,6 +66,34 @@
           "decls": 19
         },
         {
+          "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/GysinCup.lean",
+          "rel": "ForMathlib/Algebra/Lie/Cohomology/GysinCup.lean",
+          "name": "GysinCup",
+          "loc": 823,
+          "decls": 17
+        },
+        {
+          "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/GysinShuffle.lean",
+          "rel": "ForMathlib/Algebra/Lie/Cohomology/GysinShuffle.lean",
+          "name": "GysinShuffle",
+          "loc": 373,
+          "decls": 17
+        },
+        {
+          "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/Kunneth.lean",
+          "rel": "ForMathlib/Algebra/Lie/Cohomology/Kunneth.lean",
+          "name": "Kunneth",
+          "loc": 692,
+          "decls": 10
+        },
+        {
+          "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/KunnethEngine.lean",
+          "rel": "ForMathlib/Algebra/Lie/Cohomology/KunnethEngine.lean",
+          "name": "KunnethEngine",
+          "loc": 647,
+          "decls": 17
+        },
+        {
           "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/LowDegree.lean",
           "rel": "ForMathlib/Algebra/Lie/Cohomology/LowDegree.lean",
           "name": "LowDegree",
@@ -69,7 +111,7 @@
     },
     "DaniMainkar": {
       "count": 7,
-      "loc": 4479,
+      "loc": 4482,
       "files": [
         {
           "path": "LieCohomology/DaniMainkar/Basic.lean",
@@ -110,21 +152,21 @@
           "path": "LieCohomology/DaniMainkar/Literature.lean",
           "rel": "DaniMainkar/Literature.lean",
           "name": "Literature",
-          "loc": 33,
+          "loc": 34,
           "decls": 0
         },
         {
           "path": "LieCohomology/DaniMainkar/PathGraphs.lean",
           "rel": "DaniMainkar/PathGraphs.lean",
           "name": "PathGraphs",
-          "loc": 47,
+          "loc": 49,
           "decls": 0
         }
       ]
     },
     "DaniMainkar/Literature": {
-      "count": 11,
-      "loc": 7044,
+      "count": 12,
+      "loc": 7328,
       "files": [
         {
           "path": "LieCohomology/DaniMainkar/Literature/BooleanLattice.lean",
@@ -197,6 +239,13 @@
           "decls": 6
         },
         {
+          "path": "LieCohomology/DaniMainkar/Literature/SymplecticHall.lean",
+          "rel": "DaniMainkar/Literature/SymplecticHall.lean",
+          "name": "SymplecticHall",
+          "loc": 284,
+          "decls": 5
+        },
+        {
           "path": "LieCohomology/DaniMainkar/Literature/TiraoBound.lean",
           "rel": "DaniMainkar/Literature/TiraoBound.lean",
           "name": "TiraoBound",
@@ -206,9 +255,23 @@
       ]
     },
     "DaniMainkar/PathGraphs": {
-      "count": 12,
-      "loc": 8614,
+      "count": 14,
+      "loc": 9812,
       "files": [
+        {
+          "path": "LieCohomology/DaniMainkar/PathGraphs/Arocha.lean",
+          "rel": "DaniMainkar/PathGraphs/Arocha.lean",
+          "name": "Arocha",
+          "loc": 564,
+          "decls": 7
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/PathGraphs/Asymptotics.lean",
+          "rel": "DaniMainkar/PathGraphs/Asymptotics.lean",
+          "name": "Asymptotics",
+          "loc": 634,
+          "decls": 17
+        },
         {
           "path": "LieCohomology/DaniMainkar/PathGraphs/Bridge.lean",
           "rel": "DaniMainkar/PathGraphs/Bridge.lean",
@@ -437,6 +500,13 @@
       "decls": 6
     },
     {
+      "path": "LieCohomology/DaniMainkar/Literature/SymplecticHall.lean",
+      "rel": "DaniMainkar/Literature/SymplecticHall.lean",
+      "name": "SymplecticHall",
+      "loc": 284,
+      "decls": 5
+    },
+    {
       "path": "LieCohomology/DaniMainkar/Literature/TiraoBound.lean",
       "rel": "DaniMainkar/Literature/TiraoBound.lean",
       "name": "TiraoBound",
@@ -447,8 +517,22 @@
       "path": "LieCohomology/DaniMainkar/Literature.lean",
       "rel": "DaniMainkar/Literature.lean",
       "name": "Literature",
-      "loc": 33,
+      "loc": 34,
       "decls": 0
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/PathGraphs/Arocha.lean",
+      "rel": "DaniMainkar/PathGraphs/Arocha.lean",
+      "name": "Arocha",
+      "loc": 564,
+      "decls": 7
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/PathGraphs/Asymptotics.lean",
+      "rel": "DaniMainkar/PathGraphs/Asymptotics.lean",
+      "name": "Asymptotics",
+      "loc": 634,
+      "decls": 17
     },
     {
       "path": "LieCohomology/DaniMainkar/PathGraphs/Bridge.lean",
@@ -538,8 +622,15 @@
       "path": "LieCohomology/DaniMainkar/PathGraphs.lean",
       "rel": "DaniMainkar/PathGraphs.lean",
       "name": "PathGraphs",
-      "loc": 47,
+      "loc": 49,
       "decls": 0
+    },
+    {
+      "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/AltFinrank.lean",
+      "rel": "ForMathlib/Algebra/Lie/Cohomology/AltFinrank.lean",
+      "name": "AltFinrank",
+      "loc": 367,
+      "decls": 4
     },
     {
       "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/Basic.lean",
@@ -554,6 +645,13 @@
       "name": "CartanMagic",
       "loc": 510,
       "decls": 15
+    },
+    {
+      "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/CohomologyRing.lean",
+      "rel": "ForMathlib/Algebra/Lie/Cohomology/CohomologyRing.lean",
+      "name": "CohomologyRing",
+      "loc": 556,
+      "decls": 26
     },
     {
       "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/CupProduct.lean",
@@ -575,6 +673,34 @@
       "name": "Gysin",
       "loc": 641,
       "decls": 19
+    },
+    {
+      "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/GysinCup.lean",
+      "rel": "ForMathlib/Algebra/Lie/Cohomology/GysinCup.lean",
+      "name": "GysinCup",
+      "loc": 823,
+      "decls": 17
+    },
+    {
+      "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/GysinShuffle.lean",
+      "rel": "ForMathlib/Algebra/Lie/Cohomology/GysinShuffle.lean",
+      "name": "GysinShuffle",
+      "loc": 373,
+      "decls": 17
+    },
+    {
+      "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/Kunneth.lean",
+      "rel": "ForMathlib/Algebra/Lie/Cohomology/Kunneth.lean",
+      "name": "Kunneth",
+      "loc": 692,
+      "decls": 10
+    },
+    {
+      "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/KunnethEngine.lean",
+      "rel": "ForMathlib/Algebra/Lie/Cohomology/KunnethEngine.lean",
+      "name": "KunnethEngine",
+      "loc": 647,
+      "decls": 17
     },
     {
       "path": "LieCohomology/ForMathlib/Algebra/Lie/Cohomology/LowDegree.lean",

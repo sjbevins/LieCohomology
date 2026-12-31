@@ -17,6 +17,8 @@ public import LieCohomology.DaniMainkar.PathGraphs.OpDInjective
 public import LieCohomology.DaniMainkar.PathGraphs.EssRecursion
 public import LieCohomology.DaniMainkar.PathGraphs.EssPoly
 public import LieCohomology.DaniMainkar.PathGraphs.TotalPoly
+public import LieCohomology.DaniMainkar.PathGraphs.Arocha
+public import LieCohomology.DaniMainkar.PathGraphs.Asymptotics
 
 /-!
 # Poincaré polynomials of Dani–Mainkar nilmanifolds for path graphs
