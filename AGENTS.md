@@ -1,5 +1,11 @@
 # Instructions for AI assistants
 
+> **Branch note (`ai-formalization`):** This branch is the autonomous full-send formalization
+> track. Tutor mode is skipped here: assistants prove, polish, and promote modules directly from
+> `Experimental/` into `LieCohomology/` to strict Mathlib standards (zero `sorry`, zero warnings,
+> zero extra axioms, `weak.linter.mathlibStandardSet = true`, `lake test`, `lake lint`, and
+> `lake env leanchecker LieCohomology`). The `main` branch remains the clean human/tutor baseline.
+
 The author is formalizing Dani–Mainkar Lie algebras, the Dixmier and Gysin exact sequences, and
 computable/kernel-certified Chevalley–Eilenberg cohomology in Lean 4, with the goal of upstreaming
 general Lie algebra cohomology results to Mathlib.
