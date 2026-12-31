@@ -78,6 +78,9 @@ export default function GraphAtlas({ baseUrl = '/LieCohomology' }: Props) {
   const exploreHref = (id: string) =>
     `${baseUrl.replace(/\/$/, '')}/examples/explorer/?preset=${encodeURIComponent(id)}`;
 
+  const leanHref = (g: AtlasGraphEntry) =>
+    `https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/${g.leanFile}`;
+
   const canExplore = (g: AtlasGraphEntry) =>
     g.n >= 2 && (g.tags.includes('path') || g.tags.includes('star') || g.tags.includes('cycle') || g.tags.includes('complete') || ['2P2', 'Paw', 'Diamond', 'House'].includes(g.id));
 
@@ -158,6 +161,18 @@ export default function GraphAtlas({ baseUrl = '/LieCohomology' }: Props) {
                     {g.diam !== null && (
                       <span className="mono-badge mono-badge-muted">diam {g.diam}</span>
                     )}
+                    {g.leanVerified && (
+                      <a
+                        href={leanHref(g)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mono-badge mono-badge-verified"
+                        title={`${g.leanDecl} in ${g.leanFile}`}
+                        style={{ textDecoration: 'none' }}
+                      >
+                        Lean 4 ✓
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>
@@ -210,6 +225,7 @@ export default function GraphAtlas({ baseUrl = '/LieCohomology' }: Props) {
                 <th>b(G,1)</th>
                 <th>Betti numbers b₀…b_d</th>
                 <th>Essential β₀…β_d</th>
+                <th>Lean 4</th>
                 <th></th>
               </tr>
             </thead>
@@ -248,6 +264,20 @@ export default function GraphAtlas({ baseUrl = '/LieCohomology' }: Props) {
                   </td>
                   <td style={{ fontFamily: 'var(--mono-font-code)', fontSize: '0.74rem' }}>
                     {g.ess.join(', ')}
+                  </td>
+                  <td>
+                    {g.leanVerified && (
+                      <a
+                        href={leanHref(g)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mono-badge mono-badge-verified"
+                        title={`${g.leanDecl} in ${g.leanFile}`}
+                        style={{ textDecoration: 'none', whiteSpace: 'nowrap' }}
+                      >
+                        Lean 4 ✓
+                      </a>
+                    )}
                   </td>
                   <td>
                     {canExplore(g) && (

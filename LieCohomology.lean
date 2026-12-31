@@ -1,6 +1,21 @@
 module -- shake: keep-all -- deprecated_module: ignore
 
+public import LieCohomology.Compute.AtlasCerts.C5CertData
+public import LieCohomology.Compute.AtlasCerts.C5HouseEssCerts
+public import LieCohomology.Compute.AtlasCerts.C5HouseFull
+public import LieCohomology.Compute.AtlasCerts.Families
+public import LieCohomology.Compute.AtlasCerts.Helper
+public import LieCohomology.Compute.AtlasCerts.HouseCertData
+public import LieCohomology.Compute.AtlasCerts.K4Cert
+public import LieCohomology.Compute.AtlasCerts.K4CertData
+public import LieCohomology.Compute.AtlasCerts.SmallCertData
+public import LieCohomology.Compute.AtlasCerts.SmallCerts
 public import LieCohomology.Compute.DiffMatrix
+public import LieCohomology.Compute.GraphCert
+public import LieCohomology.Compute.GraphCertDiff
+public import LieCohomology.Compute.GraphCertEncoding
+public import LieCohomology.Compute.GraphCertSoundness
+public import LieCohomology.Compute.MultidegCert
 public import LieCohomology.Compute.RREF
 public import LieCohomology.DaniMainkar.Basic
 public import LieCohomology.DaniMainkar.Essential
@@ -10,12 +25,23 @@ public import LieCohomology.DaniMainkar.Grading
 public import LieCohomology.DaniMainkar.Literature
 public import LieCohomology.DaniMainkar.Literature.BooleanLattice
 public import LieCohomology.DaniMainkar.Literature.Common
+public import LieCohomology.DaniMainkar.Literature.DegreeThree
+public import LieCohomology.DaniMainkar.Literature.DegreeThreeCerts5P0
+public import LieCohomology.DaniMainkar.Literature.DegreeThreeCerts5P1
+public import LieCohomology.DaniMainkar.Literature.DegreeThreeCertsSmall
+public import LieCohomology.DaniMainkar.Literature.DegreeThreeData
+public import LieCohomology.DaniMainkar.Literature.DegreeThreeTable
+public import LieCohomology.DaniMainkar.Literature.DisjointUnion
+public import LieCohomology.DaniMainkar.Literature.GraphSolvable
+public import LieCohomology.DaniMainkar.Literature.GraphSolvableChain
+public import LieCohomology.DaniMainkar.Literature.GraphSolvableCohomology
 public import LieCohomology.DaniMainkar.Literature.LowDegree
 public import LieCohomology.DaniMainkar.Literature.LowDegreeWt
 public import LieCohomology.DaniMainkar.Literature.PoincareDuality
 public import LieCohomology.DaniMainkar.Literature.Rigidity
 public import LieCohomology.DaniMainkar.Literature.RigidityDeriv
 public import LieCohomology.DaniMainkar.Literature.StarBool
+public import LieCohomology.DaniMainkar.Literature.StarEssential
 public import LieCohomology.DaniMainkar.Literature.StarGraphs
 public import LieCohomology.DaniMainkar.Literature.Symplectic
 public import LieCohomology.DaniMainkar.Literature.SymplecticHall

@@ -101,7 +101,55 @@ This page synthesizes the modern graph-theoretic literature leading directly to 
   For every $n \ge 1$, $\beta_n(S_n) = \binom{n}{\lfloor n/2 \rfloor} - 1$.
 </TheoremBox>
 
-- **Scheduled (Phase 2):** explicit 23-subgraph formula for $b_3(G)$, general $\beta_p(S_n)$ for all $p$, and GGI solvable graph Lie algebras $\mathcal{L}(G, \Sigma)$.
+<TheoremBox
+  kind="Theorem"
+  title="Full Essential Betti Numbers of Star Graphs"
+  citation="ABGGLP 2025 §4"
+  status="verified"
+  hypothesis="CharZero k₀"
+  leanDecl="starEssFormula, essentialBetti_starGraph"
+  leanFile="DaniMainkar/Literature/StarEssential.lean"
+>
+  Complete closed form for every $\beta_p(S_n)$ across all $n$ and $p$, plus the diagonal specialization $\beta_n(S_n) = \binom{n}{\lfloor n/2 \rfloor} - 1$ (`essentialBetti_starGraph_diag` in `StarGraphs.lean`).
+</TheoremBox>
+
+<TheoremBox
+  kind="Theorem"
+  title="23-Subgraph Formula for b₃(G) & Exact b₃(Kₙ)"
+  citation="ABGGLP 2025 Thm. 5, Table 1 & Rem. 21"
+  status="verified"
+  hypothesis="CharZero k (vanishing: any Field k)"
+  leanDecl="essentialBetti_three_eq_zero_of_six_le, bettiNumber_three_eq_sum_23, bettiNumber_three_top"
+  leanFile="DaniMainkar/Literature/DegreeThree.lean"
+>
+  Over any field $k$, $\beta_3(G) = 0$ for all $|V(G)| \ge 6$. Over any characteristic-zero field, $b_3(G)$ is an exact weighted count of the 23 canonical induced subgraphs with $|V| \le 5$, yielding
+
+  $$
+  b_3(K_n) = \binom{n}{2} + 9\binom{n}{3} + 14\binom{n}{4} + 6\binom{n}{5}.
+  $$
+
+  **Erratum corrected:** ABGGLP (2025) line 911 prints `26` for $\beta_3(K_4)$; kernel-verified Lean certificates establish the exact value **$\beta_3(K_4) = 14$**.
+</TheoremBox>
+
+<TheoremBox
+  kind="Theorem"
+  title="GGI Solvable Graph Lie Algebras & Cohomology"
+  citation="ABGGLP 2025 Prop. 10 & Thm. (isothm)"
+  status="verified"
+  hypothesis="CharZero k₀"
+  leanDecl="GGISolvable, ggi_isSolvable, ceCohomologyGgiIsoSumGraph, finrank_ceCohomology_ggi"
+  leanFile="DaniMainkar/Literature/GraphSolvableCohomology.lean"
+>
+  The Grantcharov–Grantcharov–Iliev solvable extension $\mathcal{L}(G, \Sigma)$ admits an ascending codimension-1 ideal chain (`GraphSolvableChain.lean`), and its Chevalley–Eilenberg cohomology reduces via a Cartan-magic weight-space contracting homotopy to the residual graph plus an abelian torus:
+
+  $$
+  H^n(\mathcal{L}(G, \Sigma), k_0) \cong H^n(\mathcal{L}(\tilde G + |\Sigma| K_1), k_0),
+  \qquad
+  \dim H^n = \sum_{i=0}^n b_i(\tilde G)\binom{|\Sigma|}{n - i}.
+  $$
+
+  **Erratum corrected:** ABGGLP eq. (48) prints $\binom{|\Sigma|}{l}$ instead of the Künneth convolution factor $\binom{|\Sigma|}{n - l}$.
+</TheoremBox>
 
 ## AGGHK (2026a, 2026b) — Independence Polynomials & Lower Bounds
 

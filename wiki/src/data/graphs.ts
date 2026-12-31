@@ -50,6 +50,9 @@ export interface AtlasGraphEntry {
   ess: number[];
   presetId?: string;
   tags: string[];
+  leanVerified: boolean;
+  leanDecl: string;
+  leanFile: string;
 }
 
 function bigAbs(x: bigint): bigint {
@@ -404,6 +407,9 @@ export const ATLAS_GRAPHS: AtlasGraphEntry[] = [
     betti: [1, 1],
     ess: [0, 1],
     tags: ['path', 'complete', 'le4'],
+    leanVerified: true,
+    leanDecl: 'bettiNumber_k1',
+    leanFile: 'Compute/AtlasCerts/Families.lean',
   },
   {
     id: '2K1',
@@ -420,6 +426,9 @@ export const ATLAS_GRAPHS: AtlasGraphEntry[] = [
     betti: [1, 2, 1],
     ess: [0, 0, 1],
     tags: ['disconnected', 'le4'],
+    leanVerified: true,
+    leanDecl: 'bettiNumber_2k1',
+    leanFile: 'Compute/AtlasCerts/Families.lean',
   },
   {
     id: 'P2',
@@ -437,6 +446,9 @@ export const ATLAS_GRAPHS: AtlasGraphEntry[] = [
     betti: [1, 2, 2, 1],
     ess: [0, 0, 2, 1],
     tags: ['path', 'star', 'complete', 'le4'],
+    leanVerified: true,
+    leanDecl: 'bettiNumber_p2',
+    leanFile: 'Compute/AtlasCerts/Families.lean',
   },
   {
     id: '3K1',
@@ -453,6 +465,9 @@ export const ATLAS_GRAPHS: AtlasGraphEntry[] = [
     betti: [1, 3, 3, 1],
     ess: [0, 0, 0, 1],
     tags: ['disconnected', 'le4'],
+    leanVerified: true,
+    leanDecl: 'bettiNumber_3k1',
+    leanFile: 'Compute/AtlasCerts/Families.lean',
   },
   {
     id: 'P2+K1',
@@ -469,6 +484,9 @@ export const ATLAS_GRAPHS: AtlasGraphEntry[] = [
     betti: [1, 3, 4, 3, 1],
     ess: [0, 0, 0, 2, 1],
     tags: ['disconnected', 'le4'],
+    leanVerified: true,
+    leanDecl: 'bettiNumber_p2_k1',
+    leanFile: 'Compute/AtlasCerts/Families.lean',
   },
   {
     id: 'P3',
@@ -485,6 +503,9 @@ export const ATLAS_GRAPHS: AtlasGraphEntry[] = [
     betti: [1, 3, 6, 6, 3, 1],
     ess: [0, 0, 1, 4, 3, 1],
     tags: ['path', 'star', 'le4'],
+    leanVerified: true,
+    leanDecl: 'bettiNumber_p3',
+    leanFile: 'Compute/AtlasCerts/Families.lean',
   },
   {
     id: 'K3',
@@ -502,6 +523,9 @@ export const ATLAS_GRAPHS: AtlasGraphEntry[] = [
     betti: [1, 3, 8, 12, 8, 3, 1],
     ess: [0, 0, 2, 9, 8, 3, 1],
     tags: ['cycle', 'complete', 'le4'],
+    leanVerified: true,
+    leanDecl: 'bettiNumber_k3',
+    leanFile: 'Compute/AtlasCerts/SmallCerts.lean',
   },
   {
     id: '4K1',
@@ -518,6 +542,9 @@ export const ATLAS_GRAPHS: AtlasGraphEntry[] = [
     betti: [1, 4, 6, 4, 1],
     ess: [0, 0, 0, 0, 1],
     tags: ['disconnected', 'le4'],
+    leanVerified: true,
+    leanDecl: 'bettiNumber_4k1',
+    leanFile: 'Compute/AtlasCerts/Families.lean',
   },
   {
     id: 'P2+2K1',
@@ -534,6 +561,9 @@ export const ATLAS_GRAPHS: AtlasGraphEntry[] = [
     betti: [1, 4, 7, 7, 4, 1],
     ess: [0, 0, 0, 0, 2, 1],
     tags: ['disconnected', 'le4'],
+    leanVerified: true,
+    leanDecl: 'bettiNumber_p2_2k1',
+    leanFile: 'Compute/AtlasCerts/Families.lean',
   },
   {
     id: '2P2',
@@ -550,6 +580,9 @@ export const ATLAS_GRAPHS: AtlasGraphEntry[] = [
     betti: [1, 4, 8, 10, 8, 4, 1],
     ess: [0, 0, 0, 0, 4, 4, 1],
     tags: ['disconnected', 'le4'],
+    leanVerified: true,
+    leanDecl: 'bettiNumber_2p2',
+    leanFile: 'Compute/AtlasCerts/Families.lean',
   },
   {
     id: 'P3+K1',
@@ -566,6 +599,9 @@ export const ATLAS_GRAPHS: AtlasGraphEntry[] = [
     betti: [1, 4, 9, 12, 9, 4, 1],
     ess: [0, 0, 0, 1, 4, 3, 1],
     tags: ['disconnected', 'le4'],
+    leanVerified: true,
+    leanDecl: 'bettiNumber_p3_k1',
+    leanFile: 'Compute/AtlasCerts/Families.lean',
   },
   {
     id: 'P4',
@@ -582,6 +618,9 @@ export const ATLAS_GRAPHS: AtlasGraphEntry[] = [
     betti: [1, 4, 11, 16, 16, 11, 4, 1],
     ess: [0, 0, 0, 1, 8, 9, 4, 1],
     tags: ['path', 'le4'],
+    leanVerified: true,
+    leanDecl: 'bettiNumber_p4',
+    leanFile: 'Compute/AtlasCerts/Families.lean',
   },
   {
     id: 'S3',
@@ -599,6 +638,9 @@ export const ATLAS_GRAPHS: AtlasGraphEntry[] = [
     betti: [1, 4, 12, 18, 18, 12, 4, 1],
     ess: [0, 0, 0, 2, 9, 9, 4, 1],
     tags: ['star', 'le4'],
+    leanVerified: true,
+    leanDecl: 'bettiNumber_s3',
+    leanFile: 'Compute/AtlasCerts/Families.lean',
   },
   {
     id: 'K3+K1',
@@ -615,6 +657,9 @@ export const ATLAS_GRAPHS: AtlasGraphEntry[] = [
     betti: [1, 4, 11, 20, 20, 11, 4, 1],
     ess: [0, 0, 0, 2, 9, 8, 3, 1],
     tags: ['disconnected', 'le4'],
+    leanVerified: true,
+    leanDecl: 'bettiNumber_k3_k1',
+    leanFile: 'Compute/AtlasCerts/Families.lean',
   },
   {
     id: 'Paw',
@@ -631,6 +676,9 @@ export const ATLAS_GRAPHS: AtlasGraphEntry[] = [
     betti: [1, 4, 14, 26, 30, 26, 14, 4, 1],
     ess: [0, 0, 0, 3, 15, 21, 13, 4, 1],
     tags: ['other', 'le4'],
+    leanVerified: true,
+    leanDecl: 'bettiNumber_paw',
+    leanFile: 'Compute/AtlasCerts/SmallCerts.lean',
   },
   {
     id: 'C4',
@@ -648,6 +696,9 @@ export const ATLAS_GRAPHS: AtlasGraphEntry[] = [
     betti: [1, 4, 14, 25, 28, 25, 14, 4, 1],
     ess: [0, 0, 0, 5, 16, 21, 14, 4, 1],
     tags: ['cycle', 'le4'],
+    leanVerified: true,
+    leanDecl: 'bettiNumber_c4',
+    leanFile: 'Compute/AtlasCerts/SmallCerts.lean',
   },
   {
     id: 'Diamond',
@@ -665,6 +716,9 @@ export const ATLAS_GRAPHS: AtlasGraphEntry[] = [
     betti: [1, 4, 17, 39, 49, 49, 39, 17, 4, 1],
     ess: [0, 0, 0, 8, 27, 41, 37, 17, 4, 1],
     tags: ['other', 'le4'],
+    leanVerified: true,
+    leanDecl: 'bettiNumber_diamond',
+    leanFile: 'Compute/AtlasCerts/SmallCerts.lean',
   },
   {
     id: 'K4',
@@ -682,6 +736,9 @@ export const ATLAS_GRAPHS: AtlasGraphEntry[] = [
     betti: [1, 4, 20, 56, 84, 90, 84, 56, 20, 4, 1],
     ess: [0, 0, 0, 14, 52, 78, 80, 56, 20, 4, 1],
     tags: ['complete', 'le4'],
+    leanVerified: true,
+    leanDecl: 'bettiNumber_k4',
+    leanFile: 'Compute/AtlasCerts/K4Cert.lean',
   },
   {
     id: 'P5',
@@ -698,6 +755,9 @@ export const ATLAS_GRAPHS: AtlasGraphEntry[] = [
     betti: [1, 5, 17, 33, 48, 48, 33, 17, 5, 1],
     ess: [0, 0, 0, 0, 5, 17, 22, 15, 5, 1],
     tags: ['path', 'ge5'],
+    leanVerified: true,
+    leanDecl: 'bettiNumber_p5',
+    leanFile: 'Compute/AtlasCerts/Families.lean',
   },
   {
     id: 'S4',
@@ -714,6 +774,9 @@ export const ATLAS_GRAPHS: AtlasGraphEntry[] = [
     betti: [1, 5, 20, 40, 60, 60, 40, 20, 5, 1],
     ess: [0, 0, 0, 0, 5, 18, 24, 16, 5, 1],
     tags: ['star', 'ge5'],
+    leanVerified: true,
+    leanDecl: 'bettiNumber_s4',
+    leanFile: 'Compute/AtlasCerts/Families.lean',
   },
   {
     id: 'C5',
@@ -731,6 +794,9 @@ export const ATLAS_GRAPHS: AtlasGraphEntry[] = [
     betti: [1, 5, 20, 41, 70, 90, 70, 41, 20, 5, 1],
     ess: [0, 0, 0, 1, 10, 40, 50, 36, 20, 5, 1],
     tags: ['cycle', 'ge5'],
+    leanVerified: true,
+    leanDecl: 'bettiNumber_c5',
+    leanFile: 'Compute/AtlasCerts/C5HouseFull.lean',
   },
   {
     id: 'House',
@@ -747,6 +813,9 @@ export const ATLAS_GRAPHS: AtlasGraphEntry[] = [
     betti: [1, 5, 24, 59, 105, 156, 156, 105, 59, 24, 5, 1],
     ess: [0, 0, 0, 1, 14, 66, 107, 91, 56, 24, 5, 1],
     tags: ['other', 'ge5'],
+    leanVerified: true,
+    leanDecl: 'bettiNumber_house',
+    leanFile: 'Compute/AtlasCerts/C5HouseFull.lean',
   },
   {
     id: 'P6',
@@ -763,6 +832,9 @@ export const ATLAS_GRAPHS: AtlasGraphEntry[] = [
     betti: [1, 6, 24, 58, 107, 140, 140, 107, 58, 24, 6, 1],
     ess: [0, 0, 0, 0, 1, 8, 37, 56, 44, 22, 6, 1],
     tags: ['path', 'ge5'],
+    leanVerified: true,
+    leanDecl: 'bettiNumber_p6',
+    leanFile: 'Compute/AtlasCerts/Families.lean',
   },
 ];
 

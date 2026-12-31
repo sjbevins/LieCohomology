@@ -1,15 +1,15 @@
 {
   "topLevelModules": 16,
-  "totalModules": 49,
-  "libraryFiles": 48,
-  "verifiedDeclarations": 1353,
-  "totalLoc": 31324,
+  "totalModules": 75,
+  "libraryFiles": 74,
+  "verifiedDeclarations": 1889,
+  "totalLoc": 43361,
   "sorryCount": 0,
   "experimentalFiles": 0,
   "leanVersion": "v4.38.0-rc2",
   "mathlibRev": "7faef73f",
   "branch": "ai-formalization",
-  "commit": "wave6",
+  "commit": "wave7",
   "ciStatus": "passing",
   "groups": {
     "ForMathlib": {
@@ -111,7 +111,7 @@
     },
     "DaniMainkar": {
       "count": 7,
-      "loc": 4482,
+      "loc": 4502,
       "files": [
         {
           "path": "LieCohomology/DaniMainkar/Basic.lean",
@@ -152,7 +152,7 @@
           "path": "LieCohomology/DaniMainkar/Literature.lean",
           "rel": "DaniMainkar/Literature.lean",
           "name": "Literature",
-          "loc": 34,
+          "loc": 54,
           "decls": 0
         },
         {
@@ -165,8 +165,8 @@
       ]
     },
     "DaniMainkar/Literature": {
-      "count": 12,
-      "loc": 7328,
+      "count": 23,
+      "loc": 13491,
       "files": [
         {
           "path": "LieCohomology/DaniMainkar/Literature/BooleanLattice.lean",
@@ -181,6 +181,76 @@
           "name": "Common",
           "loc": 900,
           "decls": 29
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/Literature/DegreeThree.lean",
+          "rel": "DaniMainkar/Literature/DegreeThree.lean",
+          "name": "DegreeThree",
+          "loc": 929,
+          "decls": 30
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/Literature/DegreeThreeCerts5P0.lean",
+          "rel": "DaniMainkar/Literature/DegreeThreeCerts5P0.lean",
+          "name": "DegreeThreeCerts5P0",
+          "loc": 630,
+          "decls": 28
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/Literature/DegreeThreeCerts5P1.lean",
+          "rel": "DaniMainkar/Literature/DegreeThreeCerts5P1.lean",
+          "name": "DegreeThreeCerts5P1",
+          "loc": 569,
+          "decls": 6
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/Literature/DegreeThreeCertsSmall.lean",
+          "rel": "DaniMainkar/Literature/DegreeThreeCertsSmall.lean",
+          "name": "DegreeThreeCertsSmall",
+          "loc": 555,
+          "decls": 20
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/Literature/DegreeThreeData.lean",
+          "rel": "DaniMainkar/Literature/DegreeThreeData.lean",
+          "name": "DegreeThreeData",
+          "loc": 303,
+          "decls": 21
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/Literature/DegreeThreeTable.lean",
+          "rel": "DaniMainkar/Literature/DegreeThreeTable.lean",
+          "name": "DegreeThreeTable",
+          "loc": 641,
+          "decls": 30
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/Literature/DisjointUnion.lean",
+          "rel": "DaniMainkar/Literature/DisjointUnion.lean",
+          "name": "DisjointUnion",
+          "loc": 175,
+          "decls": 7
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/Literature/GraphSolvable.lean",
+          "rel": "DaniMainkar/Literature/GraphSolvable.lean",
+          "name": "GraphSolvable",
+          "loc": 456,
+          "decls": 17
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/Literature/GraphSolvableChain.lean",
+          "rel": "DaniMainkar/Literature/GraphSolvableChain.lean",
+          "name": "GraphSolvableChain",
+          "loc": 451,
+          "decls": 11
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/Literature/GraphSolvableCohomology.lean",
+          "rel": "DaniMainkar/Literature/GraphSolvableCohomology.lean",
+          "name": "GraphSolvableCohomology",
+          "loc": 998,
+          "decls": 47
         },
         {
           "path": "LieCohomology/DaniMainkar/Literature/LowDegree.lean",
@@ -223,6 +293,13 @@
           "name": "StarBool",
           "loc": 690,
           "decls": 32
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/Literature/StarEssential.lean",
+          "rel": "DaniMainkar/Literature/StarEssential.lean",
+          "name": "StarEssential",
+          "loc": 456,
+          "decls": 8
         },
         {
           "path": "LieCohomology/DaniMainkar/Literature/StarGraphs.lean",
@@ -359,15 +436,120 @@
       ]
     },
     "Compute": {
-      "count": 2,
-      "loc": 1010,
+      "count": 17,
+      "loc": 6838,
       "files": [
+        {
+          "path": "LieCohomology/Compute/AtlasCerts/C5CertData.lean",
+          "rel": "Compute/AtlasCerts/C5CertData.lean",
+          "name": "C5CertData",
+          "loc": 191,
+          "decls": 2
+        },
+        {
+          "path": "LieCohomology/Compute/AtlasCerts/C5HouseEssCerts.lean",
+          "rel": "Compute/AtlasCerts/C5HouseEssCerts.lean",
+          "name": "C5HouseEssCerts",
+          "loc": 168,
+          "decls": 16
+        },
+        {
+          "path": "LieCohomology/Compute/AtlasCerts/C5HouseFull.lean",
+          "rel": "Compute/AtlasCerts/C5HouseFull.lean",
+          "name": "C5HouseFull",
+          "loc": 587,
+          "decls": 21
+        },
+        {
+          "path": "LieCohomology/Compute/AtlasCerts/Families.lean",
+          "rel": "Compute/AtlasCerts/Families.lean",
+          "name": "Families",
+          "loc": 284,
+          "decls": 24
+        },
+        {
+          "path": "LieCohomology/Compute/AtlasCerts/Helper.lean",
+          "rel": "Compute/AtlasCerts/Helper.lean",
+          "name": "Helper",
+          "loc": 265,
+          "decls": 13
+        },
+        {
+          "path": "LieCohomology/Compute/AtlasCerts/HouseCertData.lean",
+          "rel": "Compute/AtlasCerts/HouseCertData.lean",
+          "name": "HouseCertData",
+          "loc": 694,
+          "decls": 8
+        },
+        {
+          "path": "LieCohomology/Compute/AtlasCerts/K4Cert.lean",
+          "rel": "Compute/AtlasCerts/K4Cert.lean",
+          "name": "K4Cert",
+          "loc": 94,
+          "decls": 6
+        },
+        {
+          "path": "LieCohomology/Compute/AtlasCerts/K4CertData.lean",
+          "rel": "Compute/AtlasCerts/K4CertData.lean",
+          "name": "K4CertData",
+          "loc": 483,
+          "decls": 4
+        },
+        {
+          "path": "LieCohomology/Compute/AtlasCerts/SmallCertData.lean",
+          "rel": "Compute/AtlasCerts/SmallCertData.lean",
+          "name": "SmallCertData",
+          "loc": 484,
+          "decls": 4
+        },
+        {
+          "path": "LieCohomology/Compute/AtlasCerts/SmallCerts.lean",
+          "rel": "Compute/AtlasCerts/SmallCerts.lean",
+          "name": "SmallCerts",
+          "loc": 249,
+          "decls": 20
+        },
         {
           "path": "LieCohomology/Compute/DiffMatrix.lean",
           "rel": "Compute/DiffMatrix.lean",
           "name": "DiffMatrix",
           "loc": 850,
           "decls": 21
+        },
+        {
+          "path": "LieCohomology/Compute/GraphCert.lean",
+          "rel": "Compute/GraphCert.lean",
+          "name": "GraphCert",
+          "loc": 219,
+          "decls": 15
+        },
+        {
+          "path": "LieCohomology/Compute/GraphCertDiff.lean",
+          "rel": "Compute/GraphCertDiff.lean",
+          "name": "GraphCertDiff",
+          "loc": 585,
+          "decls": 13
+        },
+        {
+          "path": "LieCohomology/Compute/GraphCertEncoding.lean",
+          "rel": "Compute/GraphCertEncoding.lean",
+          "name": "GraphCertEncoding",
+          "loc": 491,
+          "decls": 23
+        },
+        {
+          "path": "LieCohomology/Compute/GraphCertSoundness.lean",
+          "rel": "Compute/GraphCertSoundness.lean",
+          "name": "GraphCertSoundness",
+          "loc": 696,
+          "decls": 20
+        },
+        {
+          "path": "LieCohomology/Compute/MultidegCert.lean",
+          "rel": "Compute/MultidegCert.lean",
+          "name": "MultidegCert",
+          "loc": 338,
+          "decls": 15
         },
         {
           "path": "LieCohomology/Compute/RREF.lean",
@@ -381,11 +563,116 @@
   },
   "files": [
     {
+      "path": "LieCohomology/Compute/AtlasCerts/C5CertData.lean",
+      "rel": "Compute/AtlasCerts/C5CertData.lean",
+      "name": "C5CertData",
+      "loc": 191,
+      "decls": 2
+    },
+    {
+      "path": "LieCohomology/Compute/AtlasCerts/C5HouseEssCerts.lean",
+      "rel": "Compute/AtlasCerts/C5HouseEssCerts.lean",
+      "name": "C5HouseEssCerts",
+      "loc": 168,
+      "decls": 16
+    },
+    {
+      "path": "LieCohomology/Compute/AtlasCerts/C5HouseFull.lean",
+      "rel": "Compute/AtlasCerts/C5HouseFull.lean",
+      "name": "C5HouseFull",
+      "loc": 587,
+      "decls": 21
+    },
+    {
+      "path": "LieCohomology/Compute/AtlasCerts/Families.lean",
+      "rel": "Compute/AtlasCerts/Families.lean",
+      "name": "Families",
+      "loc": 284,
+      "decls": 24
+    },
+    {
+      "path": "LieCohomology/Compute/AtlasCerts/Helper.lean",
+      "rel": "Compute/AtlasCerts/Helper.lean",
+      "name": "Helper",
+      "loc": 265,
+      "decls": 13
+    },
+    {
+      "path": "LieCohomology/Compute/AtlasCerts/HouseCertData.lean",
+      "rel": "Compute/AtlasCerts/HouseCertData.lean",
+      "name": "HouseCertData",
+      "loc": 694,
+      "decls": 8
+    },
+    {
+      "path": "LieCohomology/Compute/AtlasCerts/K4Cert.lean",
+      "rel": "Compute/AtlasCerts/K4Cert.lean",
+      "name": "K4Cert",
+      "loc": 94,
+      "decls": 6
+    },
+    {
+      "path": "LieCohomology/Compute/AtlasCerts/K4CertData.lean",
+      "rel": "Compute/AtlasCerts/K4CertData.lean",
+      "name": "K4CertData",
+      "loc": 483,
+      "decls": 4
+    },
+    {
+      "path": "LieCohomology/Compute/AtlasCerts/SmallCertData.lean",
+      "rel": "Compute/AtlasCerts/SmallCertData.lean",
+      "name": "SmallCertData",
+      "loc": 484,
+      "decls": 4
+    },
+    {
+      "path": "LieCohomology/Compute/AtlasCerts/SmallCerts.lean",
+      "rel": "Compute/AtlasCerts/SmallCerts.lean",
+      "name": "SmallCerts",
+      "loc": 249,
+      "decls": 20
+    },
+    {
       "path": "LieCohomology/Compute/DiffMatrix.lean",
       "rel": "Compute/DiffMatrix.lean",
       "name": "DiffMatrix",
       "loc": 850,
       "decls": 21
+    },
+    {
+      "path": "LieCohomology/Compute/GraphCert.lean",
+      "rel": "Compute/GraphCert.lean",
+      "name": "GraphCert",
+      "loc": 219,
+      "decls": 15
+    },
+    {
+      "path": "LieCohomology/Compute/GraphCertDiff.lean",
+      "rel": "Compute/GraphCertDiff.lean",
+      "name": "GraphCertDiff",
+      "loc": 585,
+      "decls": 13
+    },
+    {
+      "path": "LieCohomology/Compute/GraphCertEncoding.lean",
+      "rel": "Compute/GraphCertEncoding.lean",
+      "name": "GraphCertEncoding",
+      "loc": 491,
+      "decls": 23
+    },
+    {
+      "path": "LieCohomology/Compute/GraphCertSoundness.lean",
+      "rel": "Compute/GraphCertSoundness.lean",
+      "name": "GraphCertSoundness",
+      "loc": 696,
+      "decls": 20
+    },
+    {
+      "path": "LieCohomology/Compute/MultidegCert.lean",
+      "rel": "Compute/MultidegCert.lean",
+      "name": "MultidegCert",
+      "loc": 338,
+      "decls": 15
     },
     {
       "path": "LieCohomology/Compute/RREF.lean",
@@ -444,6 +731,76 @@
       "decls": 29
     },
     {
+      "path": "LieCohomology/DaniMainkar/Literature/DegreeThree.lean",
+      "rel": "DaniMainkar/Literature/DegreeThree.lean",
+      "name": "DegreeThree",
+      "loc": 929,
+      "decls": 30
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/Literature/DegreeThreeCerts5P0.lean",
+      "rel": "DaniMainkar/Literature/DegreeThreeCerts5P0.lean",
+      "name": "DegreeThreeCerts5P0",
+      "loc": 630,
+      "decls": 28
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/Literature/DegreeThreeCerts5P1.lean",
+      "rel": "DaniMainkar/Literature/DegreeThreeCerts5P1.lean",
+      "name": "DegreeThreeCerts5P1",
+      "loc": 569,
+      "decls": 6
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/Literature/DegreeThreeCertsSmall.lean",
+      "rel": "DaniMainkar/Literature/DegreeThreeCertsSmall.lean",
+      "name": "DegreeThreeCertsSmall",
+      "loc": 555,
+      "decls": 20
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/Literature/DegreeThreeData.lean",
+      "rel": "DaniMainkar/Literature/DegreeThreeData.lean",
+      "name": "DegreeThreeData",
+      "loc": 303,
+      "decls": 21
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/Literature/DegreeThreeTable.lean",
+      "rel": "DaniMainkar/Literature/DegreeThreeTable.lean",
+      "name": "DegreeThreeTable",
+      "loc": 641,
+      "decls": 30
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/Literature/DisjointUnion.lean",
+      "rel": "DaniMainkar/Literature/DisjointUnion.lean",
+      "name": "DisjointUnion",
+      "loc": 175,
+      "decls": 7
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/Literature/GraphSolvable.lean",
+      "rel": "DaniMainkar/Literature/GraphSolvable.lean",
+      "name": "GraphSolvable",
+      "loc": 456,
+      "decls": 17
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/Literature/GraphSolvableChain.lean",
+      "rel": "DaniMainkar/Literature/GraphSolvableChain.lean",
+      "name": "GraphSolvableChain",
+      "loc": 451,
+      "decls": 11
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/Literature/GraphSolvableCohomology.lean",
+      "rel": "DaniMainkar/Literature/GraphSolvableCohomology.lean",
+      "name": "GraphSolvableCohomology",
+      "loc": 998,
+      "decls": 47
+    },
+    {
       "path": "LieCohomology/DaniMainkar/Literature/LowDegree.lean",
       "rel": "DaniMainkar/Literature/LowDegree.lean",
       "name": "LowDegree",
@@ -486,6 +843,13 @@
       "decls": 32
     },
     {
+      "path": "LieCohomology/DaniMainkar/Literature/StarEssential.lean",
+      "rel": "DaniMainkar/Literature/StarEssential.lean",
+      "name": "StarEssential",
+      "loc": 456,
+      "decls": 8
+    },
+    {
       "path": "LieCohomology/DaniMainkar/Literature/StarGraphs.lean",
       "rel": "DaniMainkar/Literature/StarGraphs.lean",
       "name": "StarGraphs",
@@ -517,7 +881,7 @@
       "path": "LieCohomology/DaniMainkar/Literature.lean",
       "rel": "DaniMainkar/Literature.lean",
       "name": "Literature",
-      "loc": 34,
+      "loc": 54,
       "decls": 0
     },
     {
