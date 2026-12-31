@@ -93,6 +93,7 @@ export default defineConfig({
             { label: 'Theorem-to-Lean Index', slug: 'literature/theorem-index' },
             { label: 'Foundational Papers (1954–2000)', slug: 'literature/foundational' },
             { label: 'Dani–Mainkar & Essential', slug: 'literature/dani-mainkar-and-essential' },
+            { label: 'Hypergraphs (Aldi–Bevins 2024)', slug: 'literature/hypergraphs-aldi-bevins' },
             { label: 'Path Graphs (arXiv:2611.17014v2)', slug: 'literature/path-graphs-2611-17014' },
           ],
         },

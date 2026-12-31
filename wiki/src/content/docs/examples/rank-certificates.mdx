@@ -18,7 +18,7 @@ The kernel only checks two finite matrix multiplications:
 1. **Upper bound (`D.rank ≤ r`):** `D = L * R` factors through `Fin r`.
 2. **Lower bound (`r ≤ D.rank`):** `U * D * V = 1` exhibits the $r \times r$ identity matrix as a product through `D`.
 
-## Example 1: Weight-2 Block of $P_3$ ($3 \times 2$, rank $2$)
+## Example 1: Weight-2 Block of P₃ (3 × 2, rank 2)
 
 From [Worked Example — Dixmier & Gysin on $P_3$](/LieCohomology/examples/worked-dixmier-p3/), using the Lean sign convention `d = -Q`:
 
@@ -28,7 +28,7 @@ $$
 
 Choose $r = 2$, $L = D$, $R = I_2$, $U = \begin{pmatrix} -1 & 0 & 0 \\ 0 & 0 & -1 \end{pmatrix}$, and $V = I_2$. Then $LR = D$ and $UDV = I_2$, certifying `D.rank = 2` using only `propext`, `Classical.choice`, and `Quot.sound`.
 
-## Example 2: Weight-5 Block of $P_3$ ($2 \times 3$, rank $2$)
+## Example 2: Weight-5 Block of P₃ (2 × 3, rank 2)
 
 $$
 D = \begin{pmatrix} -1 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix}.

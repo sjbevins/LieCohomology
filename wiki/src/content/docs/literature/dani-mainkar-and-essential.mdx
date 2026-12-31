@@ -29,7 +29,7 @@ This page synthesizes the modern graph-theoretic literature leading directly to 
   Strengthened from characteristic $0$ to **every field $k$** via the derivation-algebra twin-class block structure (`RigidityDeriv.lean`).
 </TheoremBox>
 
-## Pouseele–Tirao (2009) — Symplectic Criterion & $b_2(G)$
+## Pouseele–Tirao (2009) — Symplectic Criterion & b₂(G)
 
 <TheoremBox
   kind="Theorem"
@@ -59,11 +59,11 @@ This page synthesizes the modern graph-theoretic literature leading directly to 
   where $t_3(G)$ is the number of triangles ($K_3$ cliques) in $G$. Stated in multiplied-by-2 form to remain exact in `ℕ` over every field $k$.
 </TheoremBox>
 
-## Aldi–Bevins (2024) — Hypergraphs & 2-Step Nilpotent $L_\infty$-Algebras
+## Aldi–Bevins (2024) — Hypergraphs & 2-Step Nilpotent L∞-Algebras
 
 - **Reference:** *J. Pure Appl. Algebra* **228**(6) (2024), 107593 ([`arXiv:2212.13608`](https://arxiv.org/abs/2212.13608)).
 - **Formalized ($N = 2$ graph case):** rigidity (`iso_iff_lieEquiv`), SDR symplectic criterion (`hasSymplecticForm_iff`), $b_0(G) = 1$, $b_1(G) = |V|$, and $b_2(G)$ over any field $k$.
-- **Scheduled (Phase 4):** general finite simple hypergraphs, 2-step nilpotent $L_\infty$-algebras ($N \ge 3$), $L_\infty$ CE complex, hypergraph rigidity, SDR symplectic theorem, and low-degree $b_i(H)$ for $i \le N$.
+- **Formalized (Wave 9 — general simple hypergraphs):** finite simple hypergraphs (including $1$-edges), 2-step nilpotent $L_\infty$-algebras, Maurer–Cartan complex & Graph Bridge, $L_\infty$-rigidity (Thm. 7), SDR symplectic theorem (Thm. 13) + Example 9, deleted-vertex exact sequence (Lem. 13), finite-dimensionality (Thm. 16), Props. 20/25/27, **corrected Prop. 28 (Erratum #3)**, and Examples 21/22/29. See the full companion page [Hypergraphs & $L_\infty$-Algebras (Aldi–Bevins 2024)](/LieCohomology/literature/hypergraphs-aldi-bevins/).
 
 ## ABGGLP (2025) — Essential Cohomology & Induced-Subgraph Decomposition
 
@@ -189,7 +189,7 @@ This page synthesizes the modern graph-theoretic literature leading directly to 
   $$
 </TheoremBox>
 
-## Classical Families: Cycles $C_n$ and Complete Graphs $K_n$
+## Classical Families: Cycles Cₙ and Complete Graphs Kₙ
 
 <TheoremBox
   kind="Theorem"
@@ -207,6 +207,7 @@ This page synthesizes the modern graph-theoretic literature leading directly to 
   \qquad
   b_{p+1}(C_{n+3}) \le b_{p+1}(P_{n+3}) + b_p(P_{n+3}),
   $$
+
   $$
   2^{n+1} F_{n+4} \le b(C_{n+3}, 1) \le 2^{n+3} F_{n+5}.
   $$
@@ -230,6 +231,7 @@ This page synthesizes the modern graph-theoretic literature leading directly to 
   b_1(K_n) = n,\quad
   3b_2(K_n) = n(n-1)(n+1),
   $$
+
   $$
   \mathcal{L}(K_n) \text{ symplectic} \iff n = 0 \lor n = 3,
   \qquad

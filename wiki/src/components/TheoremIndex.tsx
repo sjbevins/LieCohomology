@@ -3,7 +3,6 @@ import katex from 'katex';
 import {
   THEOREMS,
   leanGithubUrl,
-  type TheoremCategory,
   type TheoremStatus,
 } from '../data/theorems';
 
@@ -15,19 +14,29 @@ function renderMath(tex: string): string {
   }
 }
 
-const CATEGORIES: ('All' | TheoremCategory)[] = [
+const CATEGORY_ORDER: string[] = [
   'All',
   'ForMathlib',
   'Classical & Dani–Mainkar',
   'Essential (ABGGLP 2025)',
   'Path Graphs (2611.17014v2)',
+  'Hypergraphs (Aldi–Bevins 2024)',
   'Upcoming Roadmap',
 ];
 
 export default function TheoremIndex() {
   const [query, setQuery] = useState('');
-  const [category, setCategory] = useState<'All' | TheoremCategory>('All');
+  const [category, setCategory] = useState<string>('All');
   const [status, setStatus] = useState<'all' | TheoremStatus>('all');
+
+  const categories = useMemo(() => {
+    const present = new Set<string>(THEOREMS.map((t) => t.category));
+    const ordered = CATEGORY_ORDER.filter((c) => c === 'All' || present.has(c));
+    for (const c of present) {
+      if (!ordered.includes(c)) ordered.push(c);
+    }
+    return ordered;
+  }, []);
 
   const verifiedCount = useMemo(
     () => THEOREMS.filter((t) => t.status === 'verified').length,
@@ -74,7 +83,7 @@ export default function TheoremIndex() {
           </select>
         </div>
         <div className="mono-pills" role="group" aria-label="Filter by category">
-          {CATEGORIES.map((cat) => (
+          {categories.map((cat) => (
             <button
               key={cat}
               type="button"
@@ -87,7 +96,7 @@ export default function TheoremIndex() {
         </div>
       </div>
 
-      <p style={{ fontFamily: 'var(--mono-font-ui)', fontSize: '0.8rem', color: 'var(--mono-ink-muted)', margin: '0 0 0.85rem' }}>
+      <p className="mono-toolbar-meta">
         Showing {filtered.length} entries ({filtered.filter((t) => t.status === 'verified').length} verified in Lean 4, zero <code>sorry</code>)
       </p>
 
@@ -98,7 +107,7 @@ export default function TheoremIndex() {
             className={`thm-card${t.status === 'planned' ? ' thm-card-planned' : ''}`}
           >
             <div className="thm-card-head">
-              <div style={{ minWidth: 0 }}>
+              <div className="thm-card-meta">
                 <div className="thm-card-paper">
                   {t.paper} · {t.number}
                 </div>
@@ -125,7 +134,7 @@ export default function TheoremIndex() {
                   href={leanGithubUrl(t.leanFile)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ fontFamily: 'var(--mono-font-code)', fontSize: '0.72rem' }}
+                  style={{ fontFamily: 'var(--mono-font-code)', fontSize: '0.73rem', fontWeight: 500 }}
                 >
                   {t.leanFile.split('/').pop()} ↗
                 </a>
@@ -135,11 +144,7 @@ export default function TheoremIndex() {
                 </span>
               )}
             </div>
-            {t.leanDecl && (
-              <div style={{ fontFamily: 'var(--mono-font-code)', fontSize: '0.68rem', color: 'var(--mono-ink-muted)', overflowWrap: 'anywhere' }}>
-                {t.leanDecl}
-              </div>
-            )}
+            {t.leanDecl && <div className="thm-card-decl">{t.leanDecl}</div>}
           </article>
         ))}
       </div>

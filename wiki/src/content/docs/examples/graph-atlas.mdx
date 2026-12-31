@@ -1,6 +1,7 @@
 ---
 title: Graph Cohomology Atlas
 description: Interactive searchable Atlas for all 18 graphs on ≤ 4 vertices plus P₅, S₄, C₅, House, and P₆.
+tableOfContents: false
 head:
   - tag: meta
     attrs:
@@ -10,7 +11,7 @@ head:
 
 import GraphAtlas from '../../../components/GraphAtlas.tsx';
 
-Complete exact cohomology invariants over $\mathbb{Q}$ for **all 18 non-isomorphic simple graphs on $\le 4$ vertices**, plus notable 5- and 6-vertex examples ($P_5, S_4, C_5$, House, $P_6$). Every entry was cross-verified by Python `Fraction` Gaussian elimination and our browser `BigInt` engine; Phase 2 upgrades all 23 entries with kernel-checked `Matrix.rank_eq_of_cert` Lean theorems.
+Complete exact cohomology invariants over $\mathbb{Q}$ for **all 18 non-isomorphic simple graphs on $\le 4$ vertices**, plus notable 5- and 6-vertex examples ($P_5, S_4, C_5$, House, $P_6$). Every entry is backed by kernel-checked `Matrix.rank_eq_of_cert` Lean 4 theorems and cross-verified by our browser `BigInt` engine.
 
 <GraphAtlas client:load />
 

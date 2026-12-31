@@ -82,7 +82,7 @@ const TIMELINE: TimelineEntry[] = [
   {
     year: '2024',
     authors: 'M. Aldi · S. Bevins',
-    note: 'Hypergraph 2-step nilpotent L∞-algebras; graph (N=2) case verified, N≥3 in Phase 4.',
+    note: 'Hypergraph 2-step nilpotent L∞-algebras; graph (N=2) case verified, N≥3 in Wave 9.',
     status: 'partial',
     badge: 'N=2 Verified',
   },
@@ -111,7 +111,7 @@ const TIMELINE: TimelineEntry[] = [
 
 export default function LiteratureTimeline() {
   return (
-    <div className="tl-wrap">
+    <div className="tl-wrap not-content">
       <div className="tl-grid">
         {TIMELINE.map((item) => (
           <div

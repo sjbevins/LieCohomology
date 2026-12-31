@@ -50,8 +50,8 @@ Under the exterior-algebra identification, **`ceDifferential = -Q`** on every de
 | Star $S_n = K_{1,n}$ | **$n + 1$** | **$n$** | `DaniMainkar.starGraph n` (`Fin (n + 1)`) | $S_n$ (`ACJ 1997`, `ABGGLP 2025`) |
 | Cycle $C_n$ | $n$ | $n$ | `SimpleGraph.cycleGraph n` (`Fin n`) | $C_n$ |
 | Complete $K_n$ | $n$ | $\binom{n}{2}$ | `(⊤ : SimpleGraph (Fin n))` | $K_n$ |
-| Disjoint union | $|V_1| + |V_2|$ | $|E_1| + |E_2|$ | `sumGraph G₁ G₂` on `Lex (V₁ ⊕ V₂)` | $G_1 + G_2$ |
-| Induced subgraph | $|S|$ | $|E(G[S])|$ | `G.induce (S : Set V)` | $G[S]$ |
+| Disjoint union | $\lvert V_1 \rvert + \lvert V_2 \rvert$ | $\lvert E_1 \rvert + \lvert E_2 \rvert$ | `sumGraph G₁ G₂` on `Lex (V₁ ⊕ V₂)` | $G_1 + G_2$ |
+| Induced subgraph | $\lvert S \rvert$ | $\lvert E(G[S]) \rvert$ | `G.induce (S : Set V)` | $G[S]$ |
 
 :::caution[Watch out for `S_n` vs `P_n`]
 In `ACJ 1997` and `ABGGLP 2025`, the star graph $S_n$ has **$n + 1$ vertices** (1 hub + $n$ leaves), so $S_2 \cong P_3$ (3 vertices, 2 edges, dimension 5) and $S_3$ has 4 vertices.

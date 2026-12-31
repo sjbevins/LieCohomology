@@ -82,7 +82,12 @@ export default function GraphAtlas({ baseUrl = '/LieCohomology' }: Props) {
     `https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/${g.leanFile}`;
 
   const canExplore = (g: AtlasGraphEntry) =>
-    g.n >= 2 && (g.tags.includes('path') || g.tags.includes('star') || g.tags.includes('cycle') || g.tags.includes('complete') || ['2P2', 'Paw', 'Diamond', 'House'].includes(g.id));
+    g.n >= 2 &&
+    (g.tags.includes('path') ||
+      g.tags.includes('star') ||
+      g.tags.includes('cycle') ||
+      g.tags.includes('complete') ||
+      ['2P2', 'Paw', 'Diamond', 'House'].includes(g.id));
 
   return (
     <div className="not-content">
@@ -138,7 +143,7 @@ export default function GraphAtlas({ baseUrl = '/LieCohomology' }: Props) {
         </div>
       </div>
 
-      <p style={{ fontFamily: 'var(--mono-font-ui)', fontSize: '0.8rem', color: 'var(--mono-ink-muted)', margin: '0 0 0.75rem' }}>
+      <p className="mono-toolbar-meta">
         Showing {filtered.length} of {ATLAS_GRAPHS.length} graphs · Exact rational arithmetic over ℚ
       </p>
 
@@ -148,13 +153,13 @@ export default function GraphAtlas({ baseUrl = '/LieCohomology' }: Props) {
             <article key={g.id} className="atlas-card">
               <div className="atlas-card-top">
                 <MiniGraph g={g} />
-                <div style={{ minWidth: 0, flex: 1 }}>
+                <div className="atlas-card-info">
                   <h3 className="atlas-card-title">{g.name}</h3>
                   <div className="atlas-card-meta">
                     |V|={g.n} · |E|={g.m}
                     {g.subtitle ? ` · ${g.subtitle}` : ''}
                   </div>
-                  <div style={{ marginTop: '0.3rem', display: 'flex', flexWrap: 'wrap', gap: '0.3rem' }}>
+                  <div className="atlas-card-badges">
                     <span className={`mono-badge ${g.symplectic ? 'mono-badge-verified' : 'mono-badge-muted'}`}>
                       {g.symplectic ? 'Symplectic' : 'Non-symp.'}
                     </span>
@@ -166,9 +171,8 @@ export default function GraphAtlas({ baseUrl = '/LieCohomology' }: Props) {
                         href={leanHref(g)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mono-badge mono-badge-verified"
+                        className="mono-badge mono-badge-verified mono-badge-link"
                         title={`${g.leanDecl} in ${g.leanFile}`}
-                        style={{ textDecoration: 'none' }}
                       >
                         Lean 4 ✓
                       </a>
@@ -194,11 +198,13 @@ export default function GraphAtlas({ baseUrl = '/LieCohomology' }: Props) {
                 </div>
               </div>
 
-              <div className="atlas-seq" title="Betti numbers">
-                b: [{g.betti.join(', ')}]
-              </div>
-              <div className="atlas-seq" title="Essential Betti numbers">
-                β: [{g.ess.join(', ')}]
+              <div className="atlas-seqs">
+                <div className="atlas-seq" title="Betti numbers">
+                  b: [{g.betti.join(', ')}]
+                </div>
+                <div className="atlas-seq" title="Essential Betti numbers">
+                  β: [{g.ess.join(', ')}]
+                </div>
               </div>
 
               {canExplore(g) && (
@@ -223,8 +229,8 @@ export default function GraphAtlas({ baseUrl = '/LieCohomology' }: Props) {
                 <th>Tirao</th>
                 <th>Fib</th>
                 <th>b(G,1)</th>
-                <th>Betti numbers b₀…b_d</th>
-                <th>Essential β₀…β_d</th>
+                <th>Betti b₀…b_d</th>
+                <th>Ess. β₀…β_d</th>
                 <th>Lean 4</th>
                 <th></th>
               </tr>
@@ -233,14 +239,12 @@ export default function GraphAtlas({ baseUrl = '/LieCohomology' }: Props) {
               {filtered.map((g) => (
                 <tr key={g.id}>
                   <td className="sticky-col">
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
+                    <div className="atlas-table-graph">
                       <MiniGraph g={g} />
                       <div>
                         <strong style={{ color: 'var(--mono-ink)' }}>{g.name}</strong>
                         {g.subtitle && (
-                          <div style={{ fontSize: '0.7rem', color: 'var(--mono-ink-muted)' }}>
-                            {g.subtitle}
-                          </div>
+                          <div className="atlas-table-sub">{g.subtitle}</div>
                         )}
                       </div>
                     </div>
@@ -259,21 +263,16 @@ export default function GraphAtlas({ baseUrl = '/LieCohomology' }: Props) {
                   <td>
                     <strong>{g.total}</strong>
                   </td>
-                  <td style={{ fontFamily: 'var(--mono-font-code)', fontSize: '0.74rem' }}>
-                    {g.betti.join(', ')}
-                  </td>
-                  <td style={{ fontFamily: 'var(--mono-font-code)', fontSize: '0.74rem' }}>
-                    {g.ess.join(', ')}
-                  </td>
+                  <td className="atlas-table-code">{g.betti.join(', ')}</td>
+                  <td className="atlas-table-code">{g.ess.join(', ')}</td>
                   <td>
                     {g.leanVerified && (
                       <a
                         href={leanHref(g)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mono-badge mono-badge-verified"
+                        className="mono-badge mono-badge-verified mono-badge-link"
                         title={`${g.leanDecl} in ${g.leanFile}`}
-                        style={{ textDecoration: 'none', whiteSpace: 'nowrap' }}
                       >
                         Lean 4 ✓
                       </a>

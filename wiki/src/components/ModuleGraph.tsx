@@ -127,7 +127,7 @@ const MODULES: ModuleNode[] = [
     tier: 'Major Suites',
     file: 'DaniMainkar/Literature.lean',
     deps: ['dm-essential'],
-    summary: '11 verified submodules covering classical results (1954–2025): b₀/b₁/b₂, duality, symplectic, rigidity, stars Sₙ, Tirao bound.',
+    summary: 'Classical results (1954–2026): b₀/b₁/b₂/b₃, duality, symplectic + Hall witness, rigidity, stars Sₙ, AGGHK, solvable graphs, Tirao bound.',
     keyDecls: 'bettiNumber_{zero,one,two}, hasSymplecticForm_iff, iso_iff_lieEquiv, bettiNumber_starGraph, totalBetti_ge_tirao',
     submodules: [
       'Common',
@@ -135,12 +135,19 @@ const MODULES: ModuleNode[] = [
       'LowDegree',
       'PoincareDuality',
       'Symplectic',
+      'SymplecticHall',
       'RigidityDeriv',
       'Rigidity',
       'BooleanLattice',
       'StarBool',
+      'StarEssential',
       'StarGraphs',
       'TiraoBound',
+      'AGGHK',
+      'ClassicalFamilies',
+      'DisjointUnion',
+      'DegreeThree',
+      'GraphSolvable',
     ],
   },
   {
@@ -149,7 +156,7 @@ const MODULES: ModuleNode[] = [
     tier: 'Major Suites',
     file: 'DaniMainkar/PathGraphs.lean',
     deps: ['dm-essential', 'dm-exact', 'dm-examples'],
-    summary: '12 verified submodules proving Sections 3–6 of arXiv:2611.17014v2 over any [Field k].',
+    summary: '14 verified submodules proving Sections 3–6 of arXiv:2611.17014v2 plus Arocha & asymptotics over any [Field k].',
     keyDecls: 'pathEssBetti_eq_rec, pathEssPoincarePoly_explicit, pathPoincarePoly_explicit, pathBetti_unimodal, pathTotalBetti_eq_fib, totalBetti_ge_diam_fib',
     submodules: [
       'Defs',
@@ -164,6 +171,8 @@ const MODULES: ModuleNode[] = [
       'EssRecursion',
       'EssPoly',
       'TotalPoly',
+      'Arocha',
+      'Asymptotics',
     ],
   },
   {
@@ -220,11 +229,13 @@ export default function ModuleGraph() {
 
   return (
     <div className="not-content">
-      <p style={{ fontFamily: 'var(--mono-font-ui)', fontSize: '0.82rem', color: 'var(--mono-ink-muted)', marginTop: 0 }}>
-        Tap any module to highlight its <span style={{ color: 'var(--mono-verified)', fontWeight: 600 }}>upstream dependencies</span> and{' '}
-        <span style={{ color: 'var(--mono-planned)', fontWeight: 600 }}>downstream dependents</span>.
-        All {repoStats.topLevelModules} top-level modules ({repoStats.totalModules} Lean modules,{' '}
-        {repoStats.verifiedDeclarations.toLocaleString()} verified declarations) compile with zero <code>sorry</code>.
+      <p className="mod-legend">
+        Tap any module to highlight its{' '}
+        <span className="mod-legend-up">upstream dependencies</span> and{' '}
+        <span className="mod-legend-down">downstream dependents</span>. All{' '}
+        {repoStats.topLevelModules} top-level modules ({repoStats.totalModules} Lean modules,{' '}
+        {repoStats.verifiedDeclarations.toLocaleString()} verified declarations) compile with zero{' '}
+        <code>sorry</code>.
       </p>
 
       <div className="mod-tiers">
@@ -258,11 +269,9 @@ export default function ModuleGraph() {
       </div>
 
       <div className="mod-detail">
-        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between', gap: '0.5rem' }}>
-          <h3 style={{ margin: 0, fontFamily: 'var(--mono-font-display)', fontSize: '1.2rem' }}>
-            {selected.label}.lean
-          </h3>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', alignItems: 'center' }}>
+        <div className="mod-detail-head">
+          <h3 className="mod-detail-title">{selected.label}.lean</h3>
+          <div className="mod-detail-meta">
             <span className="mono-badge mono-badge-muted">
               {locMap[selected.file] ?? '—'} LOC
             </span>
@@ -275,20 +284,18 @@ export default function ModuleGraph() {
               href={`${GH_BASE}${selected.file}`}
               target="_blank"
               rel="noopener noreferrer"
-              style={{ fontFamily: 'var(--mono-font-ui)', fontSize: '0.78rem', fontWeight: 600 }}
+              className="mono-thm-src"
             >
               Open on GitHub ↗
             </a>
           </div>
         </div>
-        <p style={{ fontFamily: 'var(--mono-font-prose)', fontSize: '0.96rem', margin: '0.5rem 0', color: 'var(--mono-ink-soft)' }}>
-          {selected.summary}
-        </p>
-        <div style={{ fontFamily: 'var(--mono-font-code)', fontSize: '0.74rem', color: 'var(--mono-ink-muted)', overflowWrap: 'anywhere' }}>
+        <p className="mod-detail-summary">{selected.summary}</p>
+        <div className="mod-detail-decls">
           <strong>Key decls:</strong> {selected.keyDecls}
         </div>
         {selected.submodules && (
-          <div style={{ marginTop: '0.55rem', display: 'flex', flexWrap: 'wrap', gap: '0.3rem' }}>
+          <div className="mod-detail-subs">
             {selected.submodules.map((sub) => (
               <span key={sub} className="mono-badge mono-badge-muted">
                 {sub}.lean

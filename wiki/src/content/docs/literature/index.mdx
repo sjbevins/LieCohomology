@@ -16,6 +16,7 @@ This section indexes the foundational and modern research literature formalized 
 - **[Theorem-to-Lean Index](/LieCohomology/literature/theorem-index/)** — searchable cross-reference mapping every verified and planned theorem to its Lean declaration and hypothesis.
 - **[Foundational Papers (1954–2000)](/LieCohomology/literature/foundational/)** — Nomizu, Dixmier, Kostant, Sigg, Arocha, Armstrong–Cairns–Jessup, and Tirao.
 - **[Dani–Mainkar & Essential Cohomology](/LieCohomology/literature/dani-mainkar-and-essential/)** — Dani–Mainkar (2005), Pouseele–Tirao (2009), Mainkar (2015), Aldi–Bevins (2024), ABGGLP (2025), and AGGHK (2026a/b).
+- **[Hypergraphs & $L_\infty$-Algebras (Aldi–Bevins 2024)](/LieCohomology/literature/hypergraphs-aldi-bevins/)** — 2-step nilpotent $L_\infty$-algebras, rigidity, SDR symplectic theorem & Example 9, deleted-vertex exact sequence, finite-dimensionality, corrected Prop. 28 (**Erratum #3**), and classical families.
 - **[Path Graphs Companion (`arXiv:2611.17014v2`)](/LieCohomology/literature/path-graphs-2611-17014/)** — operators, Dixmier decompositions, coupled recursion, explicit formulas, unimodality, Fibonacci total Betti numbers, diameter bound, and saddle-point asymptotics.
 
 ## Full Annotated Bibliography
@@ -32,7 +33,7 @@ This section indexes the foundational and modern research literature formalized 
 10. **H. Pouseele, P. Tirao (2009).** *Compact symplectic nilmanifolds associated with graphs.* JPAA 213(9), 1788–1794. Symplectic SDR criterion & $b_1, b_2$ formalized over any `[Field k]`.
 11. **P. Flajolet, R. Sedgewick (2009).** *Analytic Combinatorics.* Cambridge University Press. Theorem VIII.3 supplies the saddle-point method for `2611.17014v2` Thm. 6.4. *(Phase 5.)*
 12. **M. Mainkar (2015).** *Graphs and two-step nilpotent Lie algebras.* Groups Geom. Dyn. 9, 55–65. Rigidity formalized over any `[Field k]` in `Rigidity.lean`.
-13. **M. Aldi, S. Bevins (2024).** *2-step nilpotent $L_\infty$-algebras and hypergraphs.* JPAA 228(6), 107593 ([`arXiv:2212.13608`](https://arxiv.org/abs/2212.13608)). Graph ($N=2$) case formalized; hypergraphs ($N \ge 3$) in Phase 4.
+13. **M. Aldi, S. Bevins (2024).** *2-step nilpotent $L_\infty$-algebras and hypergraphs.* JPAA 228(6), 107593 ([`arXiv:2212.13608`](https://arxiv.org/abs/2212.13608)). Formalized in Wave 9 (`LieCohomology/Hypergraph/`, 17 submodules + hub, 10,345 LOC), including Erratum #3 on Prop. 28.
 14. **M. Aldi, A. Butler, J. Gardiner, D. Grandini, M. Lichtenwalner, K. Pan (2025).** *On the cohomology of Lie algebras associated with graphs.* JPAA 229(1), 107838 ([`arXiv:2402.14188`](https://arxiv.org/abs/2402.14188)). Def. 15, Thm. 20, $b_0/b_1/b_2$, and star diagonal formalized; $b_3$ and GGI in Phase 2.
 15. **M. Aldi, T. Gabrielsen, D. Grandini, J. Harris, K. Kelley (2026a, 2026b).** *An efficiently computable lower bound for the independence number of hypergraphs*, Ars Combin. 169, 3–18; *Independence polynomials of 2-step nilpotent Lie algebras*, JPAA 230(7), 108169. *(Phase 3.)*
 16. **M. Aldi, S. Bevins, E. Chatzitheodoridis, S. Da Silva, Q. Frias, T. Mejía Gómez (2026).** *Poincaré polynomials of nilmanifolds associated with path graphs.* [`arXiv:2611.17014v2`](https://arxiv.org/abs/2611.17014). Sections 3–6 (10 main theorems) formalized over any `[Field k]`.

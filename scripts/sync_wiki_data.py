@@ -35,6 +35,7 @@ def main() -> None:
         "DaniMainkar": [],
         "DaniMainkar/Literature": [],
         "DaniMainkar/PathGraphs": [],
+        "Hypergraph": [],
         "Compute": [],
     }
 
@@ -64,6 +65,8 @@ def main() -> None:
             groups["DaniMainkar/PathGraphs"].append(entry)
         elif rel.startswith("DaniMainkar/"):
             groups["DaniMainkar"].append(entry)
+        elif rel.startswith("Hypergraph/") or rel == "Hypergraph.lean":
+            groups["Hypergraph"].append(entry)
         elif rel.startswith("Compute/"):
             groups["Compute"].append(entry)
 
@@ -80,14 +83,14 @@ def main() -> None:
         "topLevelModules": top_level_modules,
         "totalModules": total_modules,
         "libraryFiles": len(files),
-        "verifiedDeclarations": 1962,
+        "verifiedDeclarations": 2692,
         "totalLoc": total_loc + root_loc,
         "sorryCount": sorry_count,
         "experimentalFiles": len(exp_lean),
         "leanVersion": "v4.38.0-rc2",
         "mathlibRev": "7faef73f",
         "branch": "ai-formalization",
-        "commit": "wave8",
+        "commit": "wave9",
         "ciStatus": "passing",
         "groups": {
             key: {

@@ -1,15 +1,15 @@
 {
   "topLevelModules": 16,
-  "totalModules": 81,
-  "libraryFiles": 80,
-  "verifiedDeclarations": 1962,
-  "totalLoc": 47646,
+  "totalModules": 99,
+  "libraryFiles": 98,
+  "verifiedDeclarations": 2692,
+  "totalLoc": 58776,
   "sorryCount": 0,
   "experimentalFiles": 0,
   "leanVersion": "v4.38.0-rc2",
   "mathlibRev": "7faef73f",
   "branch": "ai-formalization",
-  "commit": "wave8",
+  "commit": "wave9",
   "ciStatus": "passing",
   "groups": {
     "ForMathlib": {
@@ -187,13 +187,13 @@
     },
     "DaniMainkar/Literature": {
       "count": 26,
-      "loc": 15573,
+      "loc": 15576,
       "files": [
         {
           "path": "LieCohomology/DaniMainkar/Literature/AGGHK.lean",
           "rel": "DaniMainkar/Literature/AGGHK.lean",
           "name": "AGGHK",
-          "loc": 666,
+          "loc": 669,
           "decls": 13
         },
         {
@@ -474,6 +474,138 @@
           "name": "TotalPoly",
           "loc": 999,
           "decls": 26
+        }
+      ]
+    },
+    "Hypergraph": {
+      "count": 18,
+      "loc": 11109,
+      "files": [
+        {
+          "path": "LieCohomology/Hypergraph/Basic.lean",
+          "rel": "Hypergraph/Basic.lean",
+          "name": "Basic",
+          "loc": 930,
+          "decls": 65
+        },
+        {
+          "path": "LieCohomology/Hypergraph/Cohomology.lean",
+          "rel": "Hypergraph/Cohomology.lean",
+          "name": "Cohomology",
+          "loc": 847,
+          "decls": 38
+        },
+        {
+          "path": "LieCohomology/Hypergraph/ConeKernel.lean",
+          "rel": "Hypergraph/ConeKernel.lean",
+          "name": "ConeKernel",
+          "loc": 444,
+          "decls": 35
+        },
+        {
+          "path": "LieCohomology/Hypergraph/ConstTerm.lean",
+          "rel": "Hypergraph/ConstTerm.lean",
+          "name": "ConstTerm",
+          "loc": 373,
+          "decls": 30
+        },
+        {
+          "path": "LieCohomology/Hypergraph/ExactSeq.lean",
+          "rel": "Hypergraph/ExactSeq.lean",
+          "name": "ExactSeq",
+          "loc": 952,
+          "decls": 58
+        },
+        {
+          "path": "LieCohomology/Hypergraph/GradedCohom.lean",
+          "rel": "Hypergraph/GradedCohom.lean",
+          "name": "GradedCohom",
+          "loc": 95,
+          "decls": 5
+        },
+        {
+          "path": "LieCohomology/Hypergraph/GraphBridge.lean",
+          "rel": "Hypergraph/GraphBridge.lean",
+          "name": "GraphBridge",
+          "loc": 903,
+          "decls": 12
+        },
+        {
+          "path": "LieCohomology/Hypergraph/LowDegree.lean",
+          "rel": "Hypergraph/LowDegree.lean",
+          "name": "LowDegree",
+          "loc": 855,
+          "decls": 47
+        },
+        {
+          "path": "LieCohomology/Hypergraph/MaurerCartan.lean",
+          "rel": "Hypergraph/MaurerCartan.lean",
+          "name": "MaurerCartan",
+          "loc": 702,
+          "decls": 33
+        },
+        {
+          "path": "LieCohomology/Hypergraph/MaurerCartanOps.lean",
+          "rel": "Hypergraph/MaurerCartanOps.lean",
+          "name": "MaurerCartanOps",
+          "loc": 577,
+          "decls": 15
+        },
+        {
+          "path": "LieCohomology/Hypergraph/PointwiseOps.lean",
+          "rel": "Hypergraph/PointwiseOps.lean",
+          "name": "PointwiseOps",
+          "loc": 223,
+          "decls": 13
+        },
+        {
+          "path": "LieCohomology/Hypergraph/Rigidity.lean",
+          "rel": "Hypergraph/Rigidity.lean",
+          "name": "Rigidity",
+          "loc": 608,
+          "decls": 7
+        },
+        {
+          "path": "LieCohomology/Hypergraph/RigidityDeriv.lean",
+          "rel": "Hypergraph/RigidityDeriv.lean",
+          "name": "RigidityDeriv",
+          "loc": 897,
+          "decls": 23
+        },
+        {
+          "path": "LieCohomology/Hypergraph/SingleEdge.lean",
+          "rel": "Hypergraph/SingleEdge.lean",
+          "name": "SingleEdge",
+          "loc": 482,
+          "decls": 29
+        },
+        {
+          "path": "LieCohomology/Hypergraph/SingletonCohom.lean",
+          "rel": "Hypergraph/SingletonCohom.lean",
+          "name": "SingletonCohom",
+          "loc": 482,
+          "decls": 16
+        },
+        {
+          "path": "LieCohomology/Hypergraph/SliceComplex.lean",
+          "rel": "Hypergraph/SliceComplex.lean",
+          "name": "SliceComplex",
+          "loc": 826,
+          "decls": 35
+        },
+        {
+          "path": "LieCohomology/Hypergraph/Symplectic.lean",
+          "rel": "Hypergraph/Symplectic.lean",
+          "name": "Symplectic",
+          "loc": 866,
+          "decls": 25
+        },
+        {
+          "path": "LieCohomology/Hypergraph.lean",
+          "rel": "Hypergraph.lean",
+          "name": "Hypergraph",
+          "loc": 47,
+          "decls": 0
         }
       ]
     },
@@ -762,7 +894,7 @@
       "path": "LieCohomology/DaniMainkar/Literature/AGGHK.lean",
       "rel": "DaniMainkar/Literature/AGGHK.lean",
       "name": "AGGHK",
-      "loc": 666,
+      "loc": 669,
       "decls": 13
     },
     {
@@ -1163,6 +1295,132 @@
       "name": "RankCert",
       "loc": 37,
       "decls": 1
+    },
+    {
+      "path": "LieCohomology/Hypergraph/Basic.lean",
+      "rel": "Hypergraph/Basic.lean",
+      "name": "Basic",
+      "loc": 930,
+      "decls": 65
+    },
+    {
+      "path": "LieCohomology/Hypergraph/Cohomology.lean",
+      "rel": "Hypergraph/Cohomology.lean",
+      "name": "Cohomology",
+      "loc": 847,
+      "decls": 38
+    },
+    {
+      "path": "LieCohomology/Hypergraph/ConeKernel.lean",
+      "rel": "Hypergraph/ConeKernel.lean",
+      "name": "ConeKernel",
+      "loc": 444,
+      "decls": 35
+    },
+    {
+      "path": "LieCohomology/Hypergraph/ConstTerm.lean",
+      "rel": "Hypergraph/ConstTerm.lean",
+      "name": "ConstTerm",
+      "loc": 373,
+      "decls": 30
+    },
+    {
+      "path": "LieCohomology/Hypergraph/ExactSeq.lean",
+      "rel": "Hypergraph/ExactSeq.lean",
+      "name": "ExactSeq",
+      "loc": 952,
+      "decls": 58
+    },
+    {
+      "path": "LieCohomology/Hypergraph/GradedCohom.lean",
+      "rel": "Hypergraph/GradedCohom.lean",
+      "name": "GradedCohom",
+      "loc": 95,
+      "decls": 5
+    },
+    {
+      "path": "LieCohomology/Hypergraph/GraphBridge.lean",
+      "rel": "Hypergraph/GraphBridge.lean",
+      "name": "GraphBridge",
+      "loc": 903,
+      "decls": 12
+    },
+    {
+      "path": "LieCohomology/Hypergraph/LowDegree.lean",
+      "rel": "Hypergraph/LowDegree.lean",
+      "name": "LowDegree",
+      "loc": 855,
+      "decls": 47
+    },
+    {
+      "path": "LieCohomology/Hypergraph/MaurerCartan.lean",
+      "rel": "Hypergraph/MaurerCartan.lean",
+      "name": "MaurerCartan",
+      "loc": 702,
+      "decls": 33
+    },
+    {
+      "path": "LieCohomology/Hypergraph/MaurerCartanOps.lean",
+      "rel": "Hypergraph/MaurerCartanOps.lean",
+      "name": "MaurerCartanOps",
+      "loc": 577,
+      "decls": 15
+    },
+    {
+      "path": "LieCohomology/Hypergraph/PointwiseOps.lean",
+      "rel": "Hypergraph/PointwiseOps.lean",
+      "name": "PointwiseOps",
+      "loc": 223,
+      "decls": 13
+    },
+    {
+      "path": "LieCohomology/Hypergraph/Rigidity.lean",
+      "rel": "Hypergraph/Rigidity.lean",
+      "name": "Rigidity",
+      "loc": 608,
+      "decls": 7
+    },
+    {
+      "path": "LieCohomology/Hypergraph/RigidityDeriv.lean",
+      "rel": "Hypergraph/RigidityDeriv.lean",
+      "name": "RigidityDeriv",
+      "loc": 897,
+      "decls": 23
+    },
+    {
+      "path": "LieCohomology/Hypergraph/SingleEdge.lean",
+      "rel": "Hypergraph/SingleEdge.lean",
+      "name": "SingleEdge",
+      "loc": 482,
+      "decls": 29
+    },
+    {
+      "path": "LieCohomology/Hypergraph/SingletonCohom.lean",
+      "rel": "Hypergraph/SingletonCohom.lean",
+      "name": "SingletonCohom",
+      "loc": 482,
+      "decls": 16
+    },
+    {
+      "path": "LieCohomology/Hypergraph/SliceComplex.lean",
+      "rel": "Hypergraph/SliceComplex.lean",
+      "name": "SliceComplex",
+      "loc": 826,
+      "decls": 35
+    },
+    {
+      "path": "LieCohomology/Hypergraph/Symplectic.lean",
+      "rel": "Hypergraph/Symplectic.lean",
+      "name": "Symplectic",
+      "loc": 866,
+      "decls": 25
+    },
+    {
+      "path": "LieCohomology/Hypergraph.lean",
+      "rel": "Hypergraph.lean",
+      "name": "Hypergraph",
+      "loc": 47,
+      "decls": 0
     }
   ]
 }

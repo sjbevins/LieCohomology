@@ -1,10 +1,17 @@
 ---
 title: Theorem-to-Lean Index
 description: Searchable, filterable cross-reference mapping every verified and planned theorem to its exact Lean 4 module and hypothesis.
+tableOfContents: false
+head:
+  - tag: meta
+    attrs:
+      name: body-class
+      content: mono-wide
 ---
 
 import TheoremIndex from '../../../components/TheoremIndex.tsx';
+import repoStats from '../../../data/repoStats.json';
 
-Every entry below links directly to its verified Lean 4 source file on branch `ai-formalization` (all **16/16 top-level modules**, **40 modules**, **1,187 declarations**, **zero `sorry`**, standard axioms only) or indicates its scheduled phase in the [Roadmap & Master Plan](/LieCohomology/guide/roadmap/).
+Every entry below links directly to its verified Lean 4 source file on branch <code>{repoStats.branch}</code> (all **{repoStats.topLevelModules}/{repoStats.topLevelModules} top-level modules**, **{repoStats.totalModules} modules**, **{repoStats.verifiedDeclarations.toLocaleString()} declarations**, **zero `sorry`**, standard axioms only) or indicates its scheduled phase in the [Roadmap & Master Plan](/LieCohomology/guide/roadmap/).
 
 <TheoremIndex client:load />

@@ -24,12 +24,12 @@ const ghUrl = leanFile
   : null;
 ---
 
-<aside class={`mono-thm mono-thm-${status}`}>
+<aside class={`mono-thm mono-thm-${status} not-content`}>
   <div class="mono-thm-head">
     <div class="mono-thm-heading">
       <span class="mono-thm-kind">{kind}</span>
-      {title && <strong> — {title}</strong>}
-      {citation && <span style="color: var(--mono-ink-muted); font-size: 0.9rem;"> ({citation})</span>}
+      {title && <strong class="mono-thm-title"> — {title}</strong>}
+      {citation && <span class="mono-thm-cite"> ({citation})</span>}
     </div>
     <div class="mono-thm-badges">
       {hypothesis && <span class="mono-badge mono-badge-muted">{hypothesis}</span>}
@@ -43,9 +43,15 @@ const ghUrl = leanFile
   </div>
   {(leanDecl || ghUrl) && (
     <div class="mono-thm-foot">
-      <span>{leanDecl ? <>Lean: <code>{leanDecl}</code></> : null}</span>
+      <span class="mono-thm-decl">
+        {leanDecl ? (
+          <>
+            <span class="mono-thm-decl-label">Lean</span> <code>{leanDecl}</code>
+          </>
+        ) : null}
+      </span>
       {ghUrl && (
-        <a href={ghUrl} target="_blank" rel="noopener noreferrer">
+        <a class="mono-thm-src" href={ghUrl} target="_blank" rel="noopener noreferrer">
           View source ↗
         </a>
       )}
