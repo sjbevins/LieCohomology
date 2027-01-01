@@ -630,15 +630,26 @@ html:has(.mono-hero) .content-panel > .sl-container {
 /* ---------- Touch Ergonomics (44px tap targets on touch & mobile/Duo) ---------- */
 @media (pointer: coarse), (max-width: 860px) {
   .mono-btn,
+  .mono-dl-btn,
+  .sl-markdown-content a.mono-dl-btn,
   .mono-pill,
   .mono-select,
   .mono-search,
   .mono-seg-btn,
   .mono-tab,
   .mod-node,
-  .dm-panel > summary {
+  .dm-panel > summary,
+  site-search button,
+  starlight-menu-button button {
     min-height: 44px;
     touch-action: manipulation;
+  }
+
+  .mono-pill,
+  .mono-seg-btn,
+  site-search button,
+  starlight-menu-button button {
+    min-width: 44px;
   }
 
   .mono-btn,
@@ -817,7 +828,9 @@ button.mono-btn.mono-btn-primary:hover,
 }
 
 /* ---------- Home 4-Part Navigation Cards (real accessible links) ---------- */
-.mono-nav-card {
+.mono-nav-card,
+a.mono-nav-card,
+.sl-markdown-content a.mono-nav-card {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -826,13 +839,42 @@ button.mono-btn.mono-btn-primary:hover,
   border: 1px solid var(--mono-border);
   border-radius: var(--mono-radius-lg);
   box-shadow: var(--mono-shadow-xs);
+  color: var(--mono-ink) !important;
+  text-decoration: none !important;
   transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
 }
 
-.mono-nav-card:hover {
+.mono-nav-card:hover,
+a.mono-nav-card:hover,
+.sl-markdown-content a.mono-nav-card:hover {
   border-color: var(--mono-accent-border);
   box-shadow: var(--mono-shadow-md);
   transform: translateY(-1px);
+  color: var(--mono-ink) !important;
+  text-decoration: none !important;
+}
+
+a.mono-nav-card .mono-nav-card-title,
+.sl-markdown-content a.mono-nav-card .mono-nav-card-title {
+  color: var(--mono-ink) !important;
+  text-decoration: none !important;
+}
+
+a.mono-nav-card:hover .mono-nav-card-title,
+.sl-markdown-content a.mono-nav-card:hover .mono-nav-card-title {
+  color: var(--mono-accent) !important;
+}
+
+a.mono-nav-card .mono-nav-card-desc,
+.sl-markdown-content a.mono-nav-card .mono-nav-card-desc {
+  color: var(--mono-ink-muted) !important;
+  text-decoration: none !important;
+}
+
+a.mono-nav-card code,
+.sl-markdown-content a.mono-nav-card code {
+  color: var(--mono-ink-soft) !important;
+  text-decoration: none !important;
 }
 
 .mono-nav-card-kicker {
@@ -1341,6 +1383,7 @@ button.mono-btn.mono-btn-primary:hover,
 
 .mono-seg {
   display: inline-flex;
+  flex-shrink: 0;
   padding: 3px;
   gap: 2px;
   background: var(--mono-bg-subtle);
@@ -1349,6 +1392,7 @@ button.mono-btn.mono-btn-primary:hover,
 }
 
 .mono-seg-btn {
+  flex: 0 0 auto;
   font-family: var(--mono-font-ui);
   font-size: 0.79rem;
   font-weight: 600;
@@ -1742,11 +1786,12 @@ button.mono-btn.mono-btn-primary:hover,
 .dm-preset-strip {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.42rem;
+  gap: 0.34rem;
 }
 
 .dm-preset-strip .mono-pill {
   flex: 0 0 auto;
+  padding-inline: 0.66rem;
 }
 
 .dm-canvas-card {
@@ -2339,6 +2384,11 @@ starlight-tabs [role='tab'][aria-selected='true'] {
   margin-bottom: 1rem;
 }
 
+.viz-head > div:first-child {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
 .viz-kicker {
   font-family: var(--mono-font-ui);
   font-size: 0.68rem;
@@ -2695,17 +2745,55 @@ starlight-tabs [role='tab'][aria-selected='true'] {
   margin-top: 0.25rem;
 }
 
-.lit-table td.lit-cell-paper {
-  min-width: 220px;
-  max-width: 300px;
+.lit-table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.lit-col-paper { width: 25%; }
+.lit-col-status { width: 15%; }
+.lit-col-results { width: 33%; }
+.lit-col-lean { width: 27%; }
+
+.lit-table td.lit-cell-status {
   white-space: normal;
+}
+
+.lit-table td .mono-badge {
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+.lit-table td.lit-cell-paper {
+  min-width: 0;
+  max-width: none;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 .lit-table td.lit-cell-wrap {
   white-space: normal;
-  min-width: 190px;
-  max-width: 320px;
+  min-width: 0;
+  max-width: none;
   line-height: 1.48;
+  overflow-wrap: anywhere;
+}
+
+.lit-table .atlas-table-code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 0.72rem;
+  line-height: 1.42;
+}
+
+@media (max-width: 900px) {
+  .lit-table {
+    min-width: 0;
+  }
+  .lit-col-paper { width: 27%; }
+  .lit-col-status { width: 15%; }
+  .lit-col-results { width: 32%; }
+  .lit-col-lean { width: 26%; }
 }
 
 .lit-paper-top {
@@ -3084,19 +3172,64 @@ mobile-starlight-toc .display-current,
   border-radius: 999px;
 }
 
-.katex-display::-webkit-scrollbar-track,
+  .katex-display::-webkit-scrollbar-track,
 .viz-svg-wrap::-webkit-scrollbar-track,
 .atlas-table-wrap::-webkit-scrollbar-track,
 .dm-preset-strip::-webkit-scrollbar-track {
   background: transparent;
 }
 
+@media (max-width: 640px) {
+  .sl-markdown-content > table {
+    scrollbar-width: thin;
+    scrollbar-color: var(--mono-border-strong) transparent;
+    box-shadow: inset -14px 0 12px -12px rgba(0, 0, 0, 0.16);
+  }
+  :root[data-theme='dark'] .sl-markdown-content > table {
+    box-shadow: inset -14px 0 12px -12px rgba(0, 0, 0, 0.55);
+  }
+  .sl-markdown-content > table::-webkit-scrollbar {
+    height: 6px;
+  }
+  .sl-markdown-content > table::-webkit-scrollbar-thumb {
+    background-color: var(--mono-border-strong);
+    border-radius: 999px;
+  }
+}
+
 /* 3. Mobile TheoremBox equation scaling & gentle fade affordance */
 @media (max-width: 640px) {
   .mono-thm-body .katex-display {
-    font-size: 0.84em;
-    padding: 0.45rem 0.6rem 0.55rem;
-    background: linear-gradient(to left, var(--mono-bg-elevated), transparent 22px);
+    font-size: 0.78em;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 0.45rem 0.75rem 0.55rem 0.4rem;
+    background: linear-gradient(to left, var(--mono-bg-elevated), transparent 18px);
+  }
+
+  .mono-rosetta-wrap::before,
+  .sl-markdown-content > table::before {
+    display: none;
+  }
+
+  .mono-rosetta-wrap {
+    position: relative;
+    padding-top: 1.2rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mono-rosetta-wrap::after {
+    content: 'Swipe horizontally →';
+    position: sticky;
+    left: 0;
+    display: block;
+    font-family: var(--mono-font-ui);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--mono-ink-muted);
+    padding: 0.25rem 0.6rem;
+    margin-top: 0.1rem;
   }
 }
 
@@ -3208,16 +3341,17 @@ mobile-starlight-toc .display-current,
   }
 
   .dm-ctrl-row .mono-select {
-    padding: 0.36rem 0.46rem;
-    font-size: 14px;
-    min-height: 38px;
+    padding: 0.42rem 0.5rem;
+    font-size: 16px;
+    min-height: 44px;
   }
 
   .dm-ctrl-row .mono-btn-sm {
-    padding: 0.36rem 0.56rem;
-    font-size: 0.73rem;
+    padding: 0.4rem 0.62rem;
+    font-size: 0.74rem;
     white-space: nowrap;
-    min-height: 38px;
+    min-height: 44px;
+    min-width: 44px;
     flex: 0 0 auto;
   }
 
@@ -3227,7 +3361,10 @@ mobile-starlight-toc .display-current,
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     padding-bottom: 0.15rem;
+    padding-right: 1.8rem;
     gap: 0.36rem;
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 28px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 28px), transparent 100%);
   }
 
   .dm-preset-strip::-webkit-scrollbar {
@@ -3235,8 +3372,9 @@ mobile-starlight-toc .display-current,
   }
 
   .dm-preset-strip .mono-pill {
-    min-height: 36px;
-    padding: 0.3rem 0.68rem;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.35rem 0.72rem;
     font-size: 0.74rem;
   }
 }
@@ -3255,11 +3393,194 @@ mobile-starlight-toc .display-current,
 }
 
 /* 8. Roadmap table clean wrapping & non-wrapping Status column */
-.sl-markdown-content table td code {
+.sl-markdown-content table td code,
+.sl-markdown-content li code {
   overflow-wrap: break-word;
   word-break: normal;
 }
 
 .roadmap-table-status {
   white-space: nowrap;
+}
+
+/* ==========================================================================
+   Portable Monograph Actions & Offline Exports Strip (Wave 12)
+   Dual-theme Warm Paper / OLED Slate, isolated with `not-content`.
+   ========================================================================== */
+
+.mono-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  margin: 0 0 1.4rem;
+  padding: 0.62rem 0.9rem;
+  border: 1px solid var(--mono-border);
+  border-radius: var(--mono-radius-md);
+  background: var(--mono-bg-subtle);
+  font-family: var(--mono-font-ui);
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.mono-page-actions-label,
+.mono-page-author {
+  color: var(--mono-ink-muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.mono-page-author {
+  color: var(--mono-ink-soft);
+}
+
+.mono-page-actions-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.mono-dl-btn,
+.sl-markdown-content a.mono-dl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0.34rem 0.72rem;
+  border: 1px solid var(--mono-accent-border);
+  border-radius: var(--mono-radius-sm);
+  background: var(--mono-bg-elevated);
+  color: var(--mono-accent);
+  font-family: var(--mono-font-ui);
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.mono-dl-btn:hover,
+.sl-markdown-content a.mono-dl-btn:hover {
+  background: var(--mono-accent);
+  border-color: var(--mono-accent);
+  color: var(--mono-accent-ink);
+  text-decoration: none;
+}
+
+.mono-dl-btn-ghost,
+.sl-markdown-content a.mono-dl-btn-ghost {
+  border-color: var(--mono-border-strong);
+  background: transparent;
+  color: var(--mono-ink-soft);
+}
+
+.mono-dl-btn-ghost:hover,
+.sl-markdown-content a.mono-dl-btn-ghost:hover {
+  background: var(--mono-bg-elevated);
+  border-color: var(--mono-accent-border);
+  color: var(--mono-accent);
+}
+
+.mono-exports-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem 1.4rem;
+  max-width: var(--mono-container-home);
+  margin: 0 auto 1.75rem;
+  padding: 1.05rem 1.35rem;
+  border: 1px solid var(--mono-border);
+  border-radius: var(--mono-radius-lg);
+  background: var(--mono-bg-elevated);
+  box-shadow: var(--mono-shadow-xs);
+}
+
+.mono-exports-copy {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+
+.mono-exports-title {
+  margin: 0 0 0.25rem;
+  font-family: var(--mono-font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--mono-ink);
+}
+
+.mono-exports-desc {
+  margin: 0;
+  font-family: var(--mono-font-prose);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--mono-ink-soft);
+}
+
+.mono-exports-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+@media (pointer: coarse), (max-width: 860px) {
+  .mono-dl-btn,
+  .sl-markdown-content a.mono-dl-btn {
+    min-height: 44px;
+    padding: 0.48rem 0.78rem;
+  }
+
+  .mono-nav-card-links a,
+  .mono-thm-src {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-block: 4px;
+  }
+
+  .lit-arxiv {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding-inline: 2px;
+  }
+}
+
+@media (max-width: 640px) {
+  .mono-page-actions {
+    padding: 0.7rem 0.8rem;
+  }
+
+  .mono-page-actions-links {
+    width: 100%;
+  }
+
+  .mono-dl-btn,
+  .sl-markdown-content a.mono-dl-btn {
+    flex: 1 1 0;
+    min-height: 44px;
+    padding: 0.48rem 0.55rem;
+    font-size: 0.78rem;
+  }
+
+  .mono-dl-full {
+    display: none;
+  }
+
+  .mono-exports-bar {
+    padding: 1rem;
+  }
+
+  .mono-exports-actions {
+    width: 100%;
+  }
+
+  .mono-exports-actions .mono-btn {
+    flex: 1 1 auto;
+    min-height: 44px;
+    text-align: center;
+  }
 }

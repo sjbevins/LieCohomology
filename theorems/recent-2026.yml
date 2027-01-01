@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=../schema/theorem.schema.json
+# 2026 literature: AGGHK, Hanlon–Moon–Park, Menet, Aldi–Gharibian–Rudolph.
+# Compiled by scripts/compile_monograph.py into wiki/src/data/theorems.ts.
+# Every leanDecl must resolve in the compiled library (scripts/audit_lean_pr.py --all).
+
+theorems:
+  - id: 'agghk-2026b-base'
+    paper: 'AGGHK (2026b)'
+    number: 'arXiv:2504.19836'
+    title: 'Basic cohomology & Lie independence polynomial'
+    latexStatement: 'I(L, 1) \le \sum_p \dim H^p(L, k),\quad \binom{m}{p} \le b_p^{\mathrm{basic}}(L) + z\binom{m}{p-2}'
+    category: 'Classical & Dani–Mainkar'
+    status: 'verified'
+    fieldHypothesis: 'any Field k'
+    leanDecl:
+      - basicCohomology
+      - basicBetti
+      - lieIndepPoly
+      - basicBetti_lower_bound_twoStep
+    leanFile: 'DaniMainkar/Literature/AGGHKBase.lean'
+
+  - id: 'agghk-2026b-graph'
+    paper: 'AGGHK (2026b)'
+    number: 'JPAA 230(7)'
+    title: 'Independence polynomial equality for Dani–Mainkar algebras'
+    latexStatement: 'b_p^{\mathrm{basic}}(\mathcal{L}(G)) = s_p(G), \quad I(\mathcal{L}(G), x) = I(G, x)'
+    category: 'Classical & Dani–Mainkar'
+    status: 'verified'
+    fieldHypothesis: 'any Field k'
+    leanDecl:
+      - basicBetti_daniMainkar_eq_card_indepSet
+      - lieIndepPoly_daniMainkar_eq
+      - graphIndepPoly_eval_one_le_poincarePoly
+    leanFile: 'DaniMainkar/Literature/AGGHK.lean'
+
+  - id: 'agghk-bounds'
+    paper: 'AGGHK (2026b)'
+    number: 'Prop. 20, Thm. 27, Cor. 28'
+    title: 'Lie independence number & abelian subalgebra real upper bounds'
+    latexStatement: '\alpha_{\mathrm{Lie}}(G)^2 - \alpha_{\mathrm{Lie}}(G) \le \dots'
+    category: 'Classical & Dani–Mainkar'
+    status: 'verified'
+    fieldHypothesis: 'any Field k / ℝ'
+    leanDecl:
+      - lieIndepNum_eq_sup_indepTuple
+      - lieIndepNum_real_upper_bound
+      - finrank_abelianSubalgebra_real_upper_bound
+    leanFile: 'DaniMainkar/Literature/AGGHKBounds.lean'
+
+  - id: 'hmp-granular'
+    paper: 'Hanlon–Moon–Park (2026)'
+    number: '2612.37901v1'
+    title: 'Multidegree cohomology & granularity of star graphs'
+    latexStatement: 'b_p(G) = \sum_{\mu} b_{p,\mu}(G);\quad \mathrm{IsGranular}(S_n)'
+    category: 'Classical & Dani–Mainkar'
+    status: 'verified'
+    fieldHypothesis: 'CharZero k₀ (stars)'
+    leanDecl:
+      - IsGranular
+      - bettiNumber_eq_sum_multideg
+      - isGranular_starGraph
+    leanFile: 'DaniMainkar/Literature/MultidegreeStar.lean'
+
+  - id: 'menet-inv-sym'
+    paper: 'Menet (2026a/b)'
+    number: '2612.26226v2 & 2612.33761v1'
+    title: 'Threshold graphs, invariant symmetric forms & weight −3 adjoint cocycles'
+    latexStatement: '\dim \mathrm{InvSym}(\mathcal{L}(G)) = \binom{\lvert V \rvert + 1}{2} + t(G)'
+    category: 'Classical & Dani–Mainkar'
+    status: 'verified'
+    fieldHypothesis: 'any Field k'
+    leanDecl:
+      - isThresholdGraph_iff_vicinalLe_total
+      - finrank_invSymBilin_eq
+      - weightNeg3AdjointCocycle_eq_zero
+    leanFile: 'DaniMainkar/Literature/VicinalAdjoint.lean'
+
+  - id: 'agr-qsat'
+    paper: 'Aldi–Gharibian–Rudolph (2026)'
+    number: '2612.20269v1'
+    title: 'QSAT Lie algebra dictionary & basic cohomology satisfiability'
+    latexStatement: 'H^\bullet_{\mathrm{bas}}(\mathcal{L}_{\mathrm{QSAT}}) \neq 0 \iff \mathrm{Satisfiable}'
+    category: 'Classical & Dani–Mainkar'
+    status: 'verified'
+    fieldHypothesis: 'any Field k'
+    leanDecl:
+      - qsatBasicCohomDualEquivSatisfying
+      - qsatBasicCohom_nontrivial_iff_satisfiable
+    leanFile: 'DaniMainkar/Literature/QSATDictionary.lean'

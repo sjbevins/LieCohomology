@@ -1,20 +1,33 @@
 ---
 title: 1954–2026 Literature Audit & Recent Preprints
-description: Complete literature coverage matrix from Nomizu (1954) through December 31, 2026, tracking formalized theorems, open conjectures, and computational tests.
+description: Complete literature coverage matrix from Nomizu (1954) through December
+  31, 2026, tracking formalized theorems, open conjectures, and computational tests.
 head:
-  - tag: meta
-    attrs:
-      name: body-class
-      content: mono-wide
+- tag: meta
+  attrs:
+    name: body-class
+    content: mono-wide
 ---
 
 import LiteratureCoverageMatrix from '../../../components/LiteratureCoverageMatrix.tsx';
+import repoStats from '../../../data/repoStats.json';
+
+{/* GENERATED from monograph/literature/recent-2026.md by scripts/compile_monograph.py */}
+
+<div class="mono-page-actions not-content">
+  <span class="mono-page-actions-label">Portable monograph source</span>
+  <div class="mono-page-actions-links">
+    <a class="mono-dl-btn" href="/LieCohomology/exports/pages/literature-recent-2026.md" download="literature-recent-2026.md"><span><span class="mono-dl-full">Download </span>Markdown</span></a>
+    <a class="mono-dl-btn mono-dl-btn-ghost" href="/LieCohomology/exports/LieCohomology-Monograph.tex" download>Full .tex</a>
+    <a class="mono-dl-btn mono-dl-btn-ghost" href="https://github.com/sjbevins/LieCohomology/blob/ai-formalization/monograph/literature/recent-2026.md" target="_blank" rel="noopener noreferrer">Source ↗</a>
+  </div>
+</div>
 
 This page maintains a complete, searchable audit of the research literature surrounding Chevalley–Eilenberg cohomology of 2-step nilpotent (graph and hypergraph) Lie and $L_\infty$-algebras, spanning **Nomizu (1954)** through **December 31, 2026**.
 
 Status badges distinguish results **verified in Lean 4** (zero `sorry`, standard axioms only), **partially formalized** modules under active expansion, **open / roadmap** targets, and **adjacent / background** works.
 
-> **Synced Track A/B status:** Both Track A (`ring-engine`: 1,324 graphs, 275 exact ℚ rings, 95 cup tables) and Track B (`lean-lit`: **9 new Lean 4 modules**, **109 modules / 2,908 declarations**, standard axioms only, 0 warnings) are integrated below.
+> **Synced status:** Both computational findings (now canonically hosted in [`GraphLieDB`](https://sjbevins.github.io/GraphLieDB/)) and the Lean library (**{repoStats.totalModules} modules / {repoStats.verifiedDeclarations.toLocaleString()} declarations**, standard axioms only, 0 warnings) are integrated below.
 
 ## Complete Coverage Matrix (1954–2026)
 
@@ -28,14 +41,14 @@ Aldi, Bevins, Chatzitheodoridis, Da Silva, Frias, and Mejía Gómez establish th
 
 ### Granularity & Cycles — Hanlon–Moon–Park (arXiv:2612.37901v1)
 
-Introduces the **granularity** property for graph Lie algebra cohomology and investigates whether cycles $C_n$ are universally granular. Our [Canonical Cohomology Ring Database](/LieCohomology/examples/cohomology-rings/) confirms **all 7/7 cycles $C_3 \dots C_9$ are granular** (up to $b(C_9, 1) = 39{,}084$), all **18/18** graphs on $n \le 4$ are granular, and identifies the exact smallest non-granular graphs: **$K_{2,3}$ (`DM-5-21`)** and **Butterfly (`DM-5-24`)**, plus the smallest non-granular tree **$\mathrm{DoubleStar}_{2,2}$ (`DM-6-24`)** (`1,050/1,324` non-granular overall).
+Introduces the **granularity** property for graph Lie algebra cohomology and investigates whether cycles $C_n$ are universally granular. The [GraphLieDB database](https://sjbevins.github.io/GraphLieDB/) (see our [local Gateway](/LieCohomology/examples/cohomology-rings/)) confirms **all 7/7 cycles $C_3 \dots C_9$ are granular** (up to $b(C_9, 1) = 39{,}084$), all **18/18** graphs on $n \le 4$ are granular, and identifies the exact smallest non-granular graphs: **$K_{2,3}$ (`DM-5-21`)** and **Butterfly (`DM-5-24`)**, plus the smallest non-granular tree **$\mathrm{DoubleStar}_{2,2}$ (`DM-6-24`)**.
 
 ### Invariant Forms & Deformations — Menet (arXiv:2612.26226v2, arXiv:2612.33761v1)
 
-Studies invariant symmetric forms (dimension $\binom{|V|+1}{2} + t(G)$, where $t(G)$ is the triangle count) and second-degree / deformation dimensions $HL^2(\mathfrak{n}_G, k) = |V|^2 + |E| + \sum_{v \in V} \binom{\deg v}{2}$ for Dani–Mainkar graph Lie algebras — computed for every entry in the [Cohomology Ring Database](/LieCohomology/examples/cohomology-rings/).
+Studies invariant symmetric forms (dimension $\binom{|V|+1}{2} + t(G)$, where $t(G)$ is the triangle count) and second-degree / deformation dimensions $HL^2(\mathfrak{n}_G, k) = |V|^2 + |E| + \sum_{v \in V} \binom{\deg v}{2}$ for Dani–Mainkar graph Lie algebras — computed for every entry in [GraphLieDB](https://sjbevins.github.io/GraphLieDB/).
 
 ### Additional 2026 Papers Tracked
 
 - **Barrionuevo–Tirao–Vera** ([`arXiv:2604.24638v1`](https://arxiv.org/abs/2604.24638)) — April 2026 preprint in the nilpotent Lie algebra cohomology lineage.
 - **Mizoguchi** ([`arXiv:2610.25883v1`](https://arxiv.org/abs/2610.25883)) — October 2026 preprint on graph/nilpotent Lie algebra invariants.
-- **Aldi–Gharibian–Rudolph** ([`arXiv:2612.20269v1`](https://arxiv.org/abs/2612.20269)) — December 2026 preprint tracked for conceptual overlap with hypergraph/2-step nilpotent methods.
+- **Aldi–Gharibian–Rudolph** ([`arXiv:2612.20269v1`](https://arxiv.org/abs/2612.20269)) — December 2026 preprint establishing the QSAT Lie algebra dictionary; **verified in Lean 4** (`DaniMainkar/Literature/QSATDictionary.lean`: `QsatLieAlg`, `qsatBasicCohomDualEquivSatisfying`, <code>qsatBasicCohom_<wbr />nontrivial_<wbr />iff_<wbr />satisfiable</code>, over any `[Field k]`).

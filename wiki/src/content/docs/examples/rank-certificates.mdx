@@ -1,7 +1,19 @@
 ---
 title: Kernel Rank Certificates
-description: Zero-extra-axiom matrix rank certification (D = LR, UDV = I_r) without native_decide.
+description: Zero-extra-axiom matrix rank certification (D = LR, UDV = I_r) without
+  native_decide.
 ---
+
+{/* GENERATED from monograph/examples/rank-certificates.md by scripts/compile_monograph.py */}
+
+<div class="mono-page-actions not-content">
+  <span class="mono-page-actions-label">Portable monograph source</span>
+  <div class="mono-page-actions-links">
+    <a class="mono-dl-btn" href="/LieCohomology/exports/pages/examples-rank-certificates.md" download="examples-rank-certificates.md"><span><span class="mono-dl-full">Download </span>Markdown</span></a>
+    <a class="mono-dl-btn mono-dl-btn-ghost" href="/LieCohomology/exports/LieCohomology-Monograph.tex" download>Full .tex</a>
+    <a class="mono-dl-btn mono-dl-btn-ghost" href="https://github.com/sjbevins/LieCohomology/blob/ai-formalization/monograph/examples/rank-certificates.md" target="_blank" rel="noopener noreferrer">Source ↗</a>
+  </div>
+</div>
 
 Because `Matrix.rank`, `Module.finrank`, and `HomologicalComplex.homology` are `noncomputable` in Mathlib, `LieCohomology` avoids `native_decide` and avoids running Gaussian elimination inside Lean's kernel. Instead, `LieCohomology/ForMathlib/LinearAlgebra/Matrix/RankCert.lean` provides:
 

@@ -1,10 +1,22 @@
 ---
 title: Path Graphs (arXiv:2611.17014v2)
-description: Complete companion guide to the verified Lean 4 formalization of path-graph Poincaré polynomials over any field k.
+description: Complete companion guide to the verified Lean 4 formalization of path-graph
+  Poincaré polynomials over any field k.
 ---
 
 import TheoremBox from '../../../components/TheoremBox.astro';
 import PathAsymptoticsChart from '../../../components/PathAsymptoticsChart.tsx';
+
+{/* GENERATED from monograph/literature/path-graphs-2611-17014.md by scripts/compile_monograph.py */}
+
+<div class="mono-page-actions not-content">
+  <span class="mono-page-actions-label">Portable monograph source</span>
+  <div class="mono-page-actions-links">
+    <a class="mono-dl-btn" href="/LieCohomology/exports/pages/literature-path-graphs-2611-17014.md" download="literature-path-graphs-2611-17014.md"><span><span class="mono-dl-full">Download </span>Markdown</span></a>
+    <a class="mono-dl-btn mono-dl-btn-ghost" href="/LieCohomology/exports/LieCohomology-Monograph.tex" download>Full .tex</a>
+    <a class="mono-dl-btn mono-dl-btn-ghost" href="https://github.com/sjbevins/LieCohomology/blob/ai-formalization/monograph/literature/path-graphs-2611-17014.md" target="_blank" rel="noopener noreferrer">Source ↗</a>
+  </div>
+</div>
 
 This page is a structured companion to **Aldi, Bevins, Chatzitheodoridis, Da Silva, Frias, and Mejía Gómez**, *Poincaré polynomials of nilmanifolds associated with path graphs*, [`arXiv:2611.17014v2`](https://arxiv.org/abs/2611.17014), and its **verified Lean 4 formalization** in `LieCohomology/DaniMainkar/PathGraphs.lean` (15 submodules: `Defs`, `Exterior`, `Diff`, `TopSplit`, `Bridge`, `Operators`, `EssDixmier`, `OperatorRelations`, `OpDInjective`, `EssRecursion`, `EssPoly`, `TotalPoly`, `Arocha`, `Asymptotics`, and `SaddlePoint`).
 
@@ -69,8 +81,8 @@ With $H_n^k := H^k(P_n)$ and $H_0^\bullet := \operatorname{span}([1])$:
 
 <TheoremBox
   kind="Lemma"
-  title="Scalar & Polynomial Essential Recursions"
-  citation="Lem. 4.1 & Lem. 4.2"
+  title="Scalar &amp; Polynomial Essential Recursions"
+  citation="Lem. 4.1 &amp; Lem. 4.2"
   status="verified"
   hypothesis="any Field k"
   leanDecl="pathEssBetti_rec_scalar, pathEssPolyRec, pathEssPoincarePoly_rec"
@@ -101,8 +113,8 @@ With $H_n^k := H^k(P_n)$ and $H_0^\bullet := \operatorname{span}([1])$:
 
 <TheoremBox
   kind="Lemma"
-  title="Convolution & Total Polynomial Recursion"
-  citation="Lem. 5.2 & Lem. 5.3"
+  title="Convolution &amp; Total Polynomial Recursion"
+  citation="Lem. 5.2 &amp; Lem. 5.3"
   status="verified"
   hypothesis="any Field k"
   leanDecl="pathPoincarePoly_convolution, pathPolyRec, pathPoincarePoly_rec"
@@ -202,7 +214,7 @@ With $H_n^k := H^k(P_n)$ and $H_0^\bullet := \operatorname{span}([1])$:
 <TheoremBox
   kind="Theorem"
   title="Rational Generating Functions"
-  citation="Thm. 4.3 (GF) & Thm. 5.4 (GF)"
+  citation="Thm. 4.3 (GF) &amp; Thm. 5.4 (GF)"
   status="verified"
   hypothesis="any Field k"
   leanDecl="pathEssPoincarePoly_gf, pathPoincarePoly_gf"
@@ -234,8 +246,8 @@ With $H_n^k := H^k(P_n)$ and $H_0^\bullet := \operatorname{span}([1])$:
 
 <TheoremBox
   kind="Theorem"
-  title="Asymptotic Growth & Tirao Gap"
-  citation="Thm. 6.1 (Asymp.) & Rem. 6.2"
+  title="Asymptotic Growth &amp; Tirao Gap"
+  citation="Thm. 6.1 (Asymp.) &amp; Rem. 6.2"
   status="verified"
   hypothesis="any Field k (evaluated in ℝ)"
   leanDecl="pathTotalBetti_asymptotic, one_lt_path_tirao_gap, pathTotalBetti_tirao_ratio_tendsto"

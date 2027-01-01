@@ -1,0 +1,1581 @@
+{
+  "axiomsAllowed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "branch": "ai-formalization",
+  "counts": {
+    "families": 5,
+    "graphs": 23
+  },
+  "families": [
+    {
+      "charZero": false,
+      "description": "Two-sided Fibonacci bounds on the total Betti number of C_{n+3} via P_n and the Gysin sequence, plus b_0, b_1, b_2",
+      "fieldHypothesis": "[Field k]",
+      "key": "C_n",
+      "module": "LieCohomology.DaniMainkar.Literature.ClassicalFamilies",
+      "name": "Cycle graphs C_n",
+      "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/DaniMainkar/Literature/ClassicalFamilies.lean#L354",
+      "standardAxiomsOnly": true,
+      "statement": "∀ (k : Type) [inst : Field k] (n : ℕ), 2 ^ (n + 1) * Nat.fib (n + 4) ≤ Polynomial.eval 1 (DaniMainkar.poincarePoly k (SimpleGraph.cycleGraph (n + 3))) ∧ Polynomial.eval 1 (DaniMainkar.poincarePoly k (SimpleGraph.cycleGraph (n + 3))) ≤ 2 ^ (n + 3) * Nat.fib (n + 5)",
+      "theorem": "DaniMainkar.totalBetti_cycleGraph_bounds",
+      "theorems": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "fieldHypothesis": "[Field k]",
+          "module": "LieCohomology.DaniMainkar.Literature.ClassicalFamilies",
+          "name": "DaniMainkar.totalBetti_cycleGraph_bounds",
+          "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/DaniMainkar/Literature/ClassicalFamilies.lean#L354",
+          "standardAxiomsOnly": true,
+          "statement": "∀ (k : Type) [inst : Field k] (n : ℕ), 2 ^ (n + 1) * Nat.fib (n + 4) ≤ Polynomial.eval 1 (DaniMainkar.poincarePoly k (SimpleGraph.cycleGraph (n + 3))) ∧ Polynomial.eval 1 (DaniMainkar.poincarePoly k (SimpleGraph.cycleGraph (n + 3))) ≤ 2 ^ (n + 3) * Nat.fib (n + 5)"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "fieldHypothesis": "[Field k]",
+          "module": "LieCohomology.DaniMainkar.Literature.ClassicalFamilies",
+          "name": "DaniMainkar.bettiNumber_cycleGraph_zero",
+          "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/DaniMainkar/Literature/ClassicalFamilies.lean#L436",
+          "standardAxiomsOnly": true,
+          "statement": "∀ (k : Type) [inst : Field k] (n : ℕ), DaniMainkar.bettiNumber k (SimpleGraph.cycleGraph n) 0 = 1"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "fieldHypothesis": "[Field k]",
+          "module": "LieCohomology.DaniMainkar.Literature.ClassicalFamilies",
+          "name": "DaniMainkar.bettiNumber_cycleGraph_one",
+          "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/DaniMainkar/Literature/ClassicalFamilies.lean#L441",
+          "standardAxiomsOnly": true,
+          "statement": "∀ (k : Type) [inst : Field k] (n : ℕ), DaniMainkar.bettiNumber k (SimpleGraph.cycleGraph n) 1 = n"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "fieldHypothesis": "[Field k]",
+          "module": "LieCohomology.DaniMainkar.Literature.ClassicalFamilies",
+          "name": "DaniMainkar.bettiNumber_cycleGraph_two",
+          "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/DaniMainkar/Literature/ClassicalFamilies.lean#L446",
+          "standardAxiomsOnly": true,
+          "statement": "∀ (k : Type) [inst : Field k] (n : ℕ), 4 ≤ n → 2 * DaniMainkar.bettiNumber k (SimpleGraph.cycleGraph n) 2 = n * (n + 3)"
+        }
+      ],
+      "tier": 4
+    },
+    {
+      "charZero": false,
+      "description": "b_0, b_1, b_2 (any field) and b_3 (characteristic zero) of K_n",
+      "fieldHypothesis": "[Field k]",
+      "key": "K_n",
+      "module": "LieCohomology.DaniMainkar.Literature.ClassicalFamilies",
+      "name": "Complete graphs K_n (free 2-step nilpotent)",
+      "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/DaniMainkar/Literature/ClassicalFamilies.lean#L596",
+      "standardAxiomsOnly": true,
+      "statement": "∀ (k : Type) [inst : Field k] (n : ℕ), 3 * DaniMainkar.bettiNumber k ⊤ 2 = n * (n - 1) * (n + 1)",
+      "theorem": "DaniMainkar.bettiNumber_completeGraph_two",
+      "theorems": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "fieldHypothesis": "[Field k]",
+          "module": "LieCohomology.DaniMainkar.Literature.ClassicalFamilies",
+          "name": "DaniMainkar.bettiNumber_completeGraph_two",
+          "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/DaniMainkar/Literature/ClassicalFamilies.lean#L596",
+          "standardAxiomsOnly": true,
+          "statement": "∀ (k : Type) [inst : Field k] (n : ℕ), 3 * DaniMainkar.bettiNumber k ⊤ 2 = n * (n - 1) * (n + 1)"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "fieldHypothesis": "[Field k]",
+          "module": "LieCohomology.DaniMainkar.Literature.ClassicalFamilies",
+          "name": "DaniMainkar.bettiNumber_completeGraph_zero",
+          "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/DaniMainkar/Literature/ClassicalFamilies.lean#L585",
+          "standardAxiomsOnly": true,
+          "statement": "∀ (k : Type) [inst : Field k] (n : ℕ), DaniMainkar.bettiNumber k ⊤ 0 = 1"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "fieldHypothesis": "[Field k]",
+          "module": "LieCohomology.DaniMainkar.Literature.ClassicalFamilies",
+          "name": "DaniMainkar.bettiNumber_completeGraph_one",
+          "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/DaniMainkar/Literature/ClassicalFamilies.lean#L590",
+          "standardAxiomsOnly": true,
+          "statement": "∀ (k : Type) [inst : Field k] (n : ℕ), DaniMainkar.bettiNumber k ⊤ 1 = n"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "fieldHypothesis": "[Field k] [CharZero k]",
+          "module": "LieCohomology.DaniMainkar.Literature.ClassicalFamilies",
+          "name": "DaniMainkar.bettiNumber_completeGraph_three",
+          "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/DaniMainkar/Literature/ClassicalFamilies.lean#L642",
+          "standardAxiomsOnly": true,
+          "statement": "∀ (k : Type) [inst : Field k] [CharZero k] (n : ℕ), DaniMainkar.bettiNumber k ⊤ 3 = n.choose 2 + 9 * n.choose 3 + 14 * n.choose 4 + 6 * n.choose 5"
+        }
+      ],
+      "tier": 4
+    },
+    {
+      "charZero": false,
+      "description": "Total Betti number of the 2-step nilpotent Lie algebra of P_n is 2^(n-1) * F_{n+2}",
+      "fieldHypothesis": "[Field k]",
+      "key": "P_n",
+      "module": "LieCohomology.DaniMainkar.PathGraphs.TotalPoly",
+      "name": "Path graphs P_n",
+      "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/DaniMainkar/PathGraphs/TotalPoly.lean#L863",
+      "standardAxiomsOnly": true,
+      "statement": "∀ (k : Type) [inst : Field k] (n : ℕ), 1 ≤ n → Polynomial.eval 1 (DaniMainkar.poincarePoly k (SimpleGraph.pathGraph n)) = 2 ^ (n - 1) * Nat.fib (n + 2)",
+      "theorem": "DaniMainkar.pathTotalBetti_eq_fib",
+      "theorems": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "fieldHypothesis": "[Field k]",
+          "module": "LieCohomology.DaniMainkar.PathGraphs.TotalPoly",
+          "name": "DaniMainkar.pathTotalBetti_eq_fib",
+          "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/DaniMainkar/PathGraphs/TotalPoly.lean#L863",
+          "standardAxiomsOnly": true,
+          "statement": "∀ (k : Type) [inst : Field k] (n : ℕ), 1 ≤ n → Polynomial.eval 1 (DaniMainkar.poincarePoly k (SimpleGraph.pathGraph n)) = 2 ^ (n - 1) * Nat.fib (n + 2)"
+        }
+      ],
+      "tier": 4
+    },
+    {
+      "charZero": true,
+      "description": "Closed formula for every Betti number b_p, total Betti number, and essential Betti number of the star graph S_n",
+      "fieldHypothesis": "[Field k₀] [CharZero k₀]",
+      "key": "S_n",
+      "module": "LieCohomology.DaniMainkar.Literature.StarGraphs",
+      "name": "Star graphs S_n = K_{1,n}",
+      "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/DaniMainkar/Literature/StarGraphs.lean#L363",
+      "standardAxiomsOnly": true,
+      "statement": "∀ (k₀ : Type) [inst : Field k₀] [CharZero k₀] (n p : ℕ), DaniMainkar.bettiNumber k₀ (DaniMainkar.starGraph n) p = (n + 1).choose ((p + 1) / 2) * n.choose (p / 2)",
+      "theorem": "DaniMainkar.bettiNumber_starGraph",
+      "theorems": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "fieldHypothesis": "[Field k₀] [CharZero k₀]",
+          "module": "LieCohomology.DaniMainkar.Literature.StarGraphs",
+          "name": "DaniMainkar.bettiNumber_starGraph",
+          "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/DaniMainkar/Literature/StarGraphs.lean#L363",
+          "standardAxiomsOnly": true,
+          "statement": "∀ (k₀ : Type) [inst : Field k₀] [CharZero k₀] (n p : ℕ), DaniMainkar.bettiNumber k₀ (DaniMainkar.starGraph n) p = (n + 1).choose ((p + 1) / 2) * n.choose (p / 2)"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "fieldHypothesis": "[Field k₀] [CharZero k₀]",
+          "module": "LieCohomology.DaniMainkar.Literature.StarGraphs",
+          "name": "DaniMainkar.totalBetti_starGraph",
+          "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/DaniMainkar/Literature/StarGraphs.lean#L467",
+          "standardAxiomsOnly": true,
+          "statement": "∀ (k₀ : Type) [inst : Field k₀] [CharZero k₀] (n : ℕ), Polynomial.eval 1 (DaniMainkar.poincarePoly k₀ (DaniMainkar.starGraph n)) = 2 * (2 * n + 1).choose n"
+        },
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "fieldHypothesis": "[Field k₀] [CharZero k₀]",
+          "module": "LieCohomology.DaniMainkar.Literature.StarEssential",
+          "name": "DaniMainkar.essentialBetti_starGraph",
+          "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/DaniMainkar/Literature/StarEssential.lean#L361",
+          "standardAxiomsOnly": true,
+          "statement": "∀ (k₀ : Type) [inst : Field k₀] [CharZero k₀] (n p : ℕ), DaniMainkar.essentialBetti k₀ (DaniMainkar.starGraph n) p = DaniMainkar.starEssFormula n p"
+        }
+      ],
+      "tier": 4
+    },
+    {
+      "charZero": false,
+      "description": "b_p(nK_1) = C(n, p): the abelian Lie algebra k^n",
+      "fieldHypothesis": "[Field k]",
+      "key": "nK_1",
+      "module": "LieCohomology.DaniMainkar.Literature.LowDegree",
+      "name": "Edgeless graphs nK_1 (abelian)",
+      "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/DaniMainkar/Literature/LowDegree.lean#L164",
+      "standardAxiomsOnly": true,
+      "statement": "∀ (k : Type u) [inst : Field k] {V : Type u} [inst_1 : Fintype V] [inst_2 : LinearOrder V] (p : ℕ), DaniMainkar.bettiNumber k ⊥ p = (Fintype.card V).choose p",
+      "theorem": "DaniMainkar.bettiNumber_bot",
+      "theorems": [
+        {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "fieldHypothesis": "[Field k]",
+          "module": "LieCohomology.DaniMainkar.Literature.LowDegree",
+          "name": "DaniMainkar.bettiNumber_bot",
+          "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/DaniMainkar/Literature/LowDegree.lean#L164",
+          "standardAxiomsOnly": true,
+          "statement": "∀ (k : Type u) [inst : Field k] {V : Type u} [inst_1 : Fintype V] [inst_2 : LinearOrder V] (p : ℕ), DaniMainkar.bettiNumber k ⊥ p = (Fintype.card V).choose p"
+        }
+      ],
+      "tier": 4
+    }
+  ],
+  "graphs": [
+    {
+      "atlasId": "K1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "betti": [
+        1,
+        1
+      ],
+      "charZero": false,
+      "edges": [],
+      "ess": [
+        0,
+        1
+      ],
+      "essentialTheorems": [],
+      "fieldHypothesis": "[Field k]",
+      "g6": "@",
+      "gldbId": "DM-1-0",
+      "kernelChecks": [],
+      "m": 0,
+      "module": "LieCohomology.Compute.AtlasCerts.Families",
+      "n": 1,
+      "name": "K₁ = P₁",
+      "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Compute/AtlasCerts/Families.lean#L53",
+      "standardAxiomsOnly": true,
+      "statement": "∀ (k : Type) [inst : Field k] (p : ℕ), DaniMainkar.bettiNumber k ⊥ p = [1, 1].getD p 0",
+      "theorem": "LieCohomology.Compute.AtlasCerts.bettiNumber_k1",
+      "tier": 4,
+      "total": 2
+    },
+    {
+      "atlasId": "2K1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "betti": [
+        1,
+        2,
+        1
+      ],
+      "charZero": false,
+      "edges": [],
+      "ess": [
+        0,
+        0,
+        1
+      ],
+      "essentialTheorems": [],
+      "fieldHypothesis": "[Field k]",
+      "g6": "A?",
+      "gldbId": "DM-2-0",
+      "kernelChecks": [],
+      "m": 0,
+      "module": "LieCohomology.Compute.AtlasCerts.Families",
+      "n": 2,
+      "name": "2K₁",
+      "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Compute/AtlasCerts/Families.lean#L61",
+      "standardAxiomsOnly": true,
+      "statement": "∀ (k : Type) [inst : Field k] (p : ℕ), DaniMainkar.bettiNumber k ⊥ p = [1, 2, 1].getD p 0",
+      "theorem": "LieCohomology.Compute.AtlasCerts.bettiNumber_2k1",
+      "tier": 4,
+      "total": 4
+    },
+    {
+      "atlasId": "P2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "betti": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "charZero": false,
+      "edges": [
+        [
+          0,
+          1
+        ]
+      ],
+      "ess": [
+        0,
+        0,
+        2,
+        1
+      ],
+      "essentialTheorems": [],
+      "fieldHypothesis": "[Field k]",
+      "g6": "A_",
+      "gldbId": "DM-2-1",
+      "kernelChecks": [],
+      "m": 1,
+      "module": "LieCohomology.Compute.AtlasCerts.Families",
+      "n": 2,
+      "name": "P₂ = K₂",
+      "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Compute/AtlasCerts/Families.lean#L149",
+      "standardAxiomsOnly": true,
+      "statement": "∀ (k : Type) [inst : Field k] (p : ℕ), DaniMainkar.bettiNumber k (SimpleGraph.pathGraph 2) p = [1, 2, 2, 1].getD p 0",
+      "theorem": "LieCohomology.Compute.AtlasCerts.bettiNumber_p2",
+      "tier": 4,
+      "total": 6
+    },
+    {
+      "atlasId": "3K1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "betti": [
+        1,
+        3,
+        3,
+        1
+      ],
+      "charZero": false,
+      "edges": [],
+      "ess": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "essentialTheorems": [],
+      "fieldHypothesis": "[Field k]",
+      "g6": "B?",
+      "gldbId": "DM-3-0",
+      "kernelChecks": [],
+      "m": 0,
+      "module": "LieCohomology.Compute.AtlasCerts.Families",
+      "n": 3,
+      "name": "3K₁",
+      "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Compute/AtlasCerts/Families.lean#L69",
+      "standardAxiomsOnly": true,
+      "statement": "∀ (k : Type) [inst : Field k] (p : ℕ), DaniMainkar.bettiNumber k ⊥ p = [1, 3, 3, 1].getD p 0",
+      "theorem": "LieCohomology.Compute.AtlasCerts.bettiNumber_3k1",
+      "tier": 4,
+      "total": 8
+    },
+    {
+      "atlasId": "P2+K1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "betti": [
+        1,
+        3,
+        4,
+        3,
+        1
+      ],
+      "charZero": false,
+      "edges": [
+        [
+          0,
+          1
+        ]
+      ],
+      "ess": [
+        0,
+        0,
+        0,
+        2,
+        1
+      ],
+      "essentialTheorems": [],
+      "fieldHypothesis": "[Field k]",
+      "g6": "BG",
+      "gldbId": "DM-3-1",
+      "kernelChecks": [],
+      "m": 1,
+      "module": "LieCohomology.Compute.AtlasCerts.Families",
+      "n": 3,
+      "name": "P₂ + K₁",
+      "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Compute/AtlasCerts/Families.lean#L200",
+      "standardAxiomsOnly": true,
+      "statement": "∀ (k : Type) [inst : Field k] (p : ℕ), DaniMainkar.bettiNumber k (DaniMainkar.sumGraph (SimpleGraph.pathGraph 2) ⊥) p = [1, 3, 4, 3, 1].getD p 0",
+      "theorem": "LieCohomology.Compute.AtlasCerts.bettiNumber_p2_k1",
+      "tier": 4,
+      "total": 12
+    },
+    {
+      "atlasId": "P3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "betti": [
+        1,
+        3,
+        6,
+        6,
+        3,
+        1
+      ],
+      "charZero": false,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "ess": [
+        0,
+        0,
+        1,
+        4,
+        3,
+        1
+      ],
+      "essentialTheorems": [],
+      "fieldHypothesis": "[Field k]",
+      "g6": "BW",
+      "gldbId": "DM-3-2",
+      "kernelChecks": [],
+      "m": 2,
+      "module": "LieCohomology.Compute.AtlasCerts.Families",
+      "n": 3,
+      "name": "P₃ = S₂",
+      "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Compute/AtlasCerts/Families.lean#L154",
+      "standardAxiomsOnly": true,
+      "statement": "∀ (k : Type) [inst : Field k] (p : ℕ), DaniMainkar.bettiNumber k (SimpleGraph.pathGraph 3) p = [1, 3, 6, 6, 3, 1].getD p 0",
+      "theorem": "LieCohomology.Compute.AtlasCerts.bettiNumber_p3",
+      "tier": 4,
+      "total": 20
+    },
+    {
+      "atlasId": "K3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "betti": [
+        1,
+        3,
+        8,
+        12,
+        8,
+        3,
+        1
+      ],
+      "charZero": false,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "ess": [
+        0,
+        0,
+        2,
+        9,
+        8,
+        3,
+        1
+      ],
+      "essentialTheorems": [],
+      "fieldHypothesis": "[Field k]",
+      "g6": "Bw",
+      "gldbId": "DM-3-3",
+      "kernelChecks": [],
+      "m": 3,
+      "module": "LieCohomology.Compute.AtlasCerts.SmallCerts",
+      "n": 3,
+      "name": "K₃ = C₃",
+      "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Compute/AtlasCerts/SmallCerts.lean#L74",
+      "standardAxiomsOnly": true,
+      "statement": "∀ (k : Type) [inst : Field k] (p : ℕ), DaniMainkar.bettiNumber k LieCohomology.Compute.AtlasCerts.k3Graph p = [1, 3, 8, 12, 8, 3, 1].getD p 0",
+      "theorem": "LieCohomology.Compute.AtlasCerts.bettiNumber_k3",
+      "tier": 4,
+      "total": 36
+    },
+    {
+      "atlasId": "4K1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "betti": [
+        1,
+        4,
+        6,
+        4,
+        1
+      ],
+      "charZero": false,
+      "edges": [],
+      "ess": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "essentialTheorems": [],
+      "fieldHypothesis": "[Field k]",
+      "g6": "C?",
+      "gldbId": "DM-4-0",
+      "kernelChecks": [],
+      "m": 0,
+      "module": "LieCohomology.Compute.AtlasCerts.Families",
+      "n": 4,
+      "name": "4K₁",
+      "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Compute/AtlasCerts/Families.lean#L77",
+      "standardAxiomsOnly": true,
+      "statement": "∀ (k : Type) [inst : Field k] (p : ℕ), DaniMainkar.bettiNumber k ⊥ p = [1, 4, 6, 4, 1].getD p 0",
+      "theorem": "LieCohomology.Compute.AtlasCerts.bettiNumber_4k1",
+      "tier": 4,
+      "total": 16
+    },
+    {
+      "atlasId": "P2+2K1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "betti": [
+        1,
+        4,
+        7,
+        7,
+        4,
+        1
+      ],
+      "charZero": false,
+      "edges": [
+        [
+          0,
+          1
+        ]
+      ],
+      "ess": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        1
+      ],
+      "essentialTheorems": [],
+      "fieldHypothesis": "[Field k]",
+      "g6": "C@",
+      "gldbId": "DM-4-1",
+      "kernelChecks": [],
+      "m": 1,
+      "module": "LieCohomology.Compute.AtlasCerts.Families",
+      "n": 4,
+      "name": "P₂ + 2K₁",
+      "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Compute/AtlasCerts/Families.lean#L217",
+      "standardAxiomsOnly": true,
+      "statement": "∀ (k : Type) [inst : Field k] (p : ℕ), DaniMainkar.bettiNumber k (DaniMainkar.sumGraph (SimpleGraph.pathGraph 2) ⊥) p = [1, 4, 7, 7, 4, 1].getD p 0",
+      "theorem": "LieCohomology.Compute.AtlasCerts.bettiNumber_p2_2k1",
+      "tier": 4,
+      "total": 24
+    },
+    {
+      "atlasId": "P3+K1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "betti": [
+        1,
+        4,
+        9,
+        12,
+        9,
+        4,
+        1
+      ],
+      "charZero": false,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "ess": [
+        0,
+        0,
+        0,
+        1,
+        4,
+        3,
+        1
+      ],
+      "essentialTheorems": [],
+      "fieldHypothesis": "[Field k]",
+      "g6": "CB",
+      "gldbId": "DM-4-2",
+      "kernelChecks": [],
+      "m": 2,
+      "module": "LieCohomology.Compute.AtlasCerts.Families",
+      "n": 4,
+      "name": "P₃ + K₁",
+      "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Compute/AtlasCerts/Families.lean#L251",
+      "standardAxiomsOnly": true,
+      "statement": "∀ (k : Type) [inst : Field k] (p : ℕ), DaniMainkar.bettiNumber k (DaniMainkar.sumGraph (SimpleGraph.pathGraph 3) ⊥) p = [1, 4, 9, 12, 9, 4, 1].getD p 0",
+      "theorem": "LieCohomology.Compute.AtlasCerts.bettiNumber_p3_k1",
+      "tier": 4,
+      "total": 40
+    },
+    {
+      "atlasId": "2P2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "betti": [
+        1,
+        4,
+        8,
+        10,
+        8,
+        4,
+        1
+      ],
+      "charZero": false,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "ess": [
+        0,
+        0,
+        0,
+        0,
+        4,
+        4,
+        1
+      ],
+      "essentialTheorems": [],
+      "fieldHypothesis": "[Field k]",
+      "g6": "CK",
+      "gldbId": "DM-4-3",
+      "kernelChecks": [],
+      "m": 2,
+      "module": "LieCohomology.Compute.AtlasCerts.Families",
+      "n": 4,
+      "name": "2P₂",
+      "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Compute/AtlasCerts/Families.lean#L234",
+      "standardAxiomsOnly": true,
+      "statement": "∀ (k : Type) [inst : Field k] (p : ℕ), DaniMainkar.bettiNumber k (DaniMainkar.sumGraph (SimpleGraph.pathGraph 2) (SimpleGraph.pathGraph 2)) p = [1, 4, 8, 10, 8, 4, 1].getD p 0",
+      "theorem": "LieCohomology.Compute.AtlasCerts.bettiNumber_2p2",
+      "tier": 4,
+      "total": 36
+    },
+    {
+      "atlasId": "S3",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "betti": [
+        1,
+        4,
+        12,
+        18,
+        18,
+        12,
+        4,
+        1
+      ],
+      "charZero": true,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "ess": [
+        0,
+        0,
+        0,
+        2,
+        9,
+        9,
+        4,
+        1
+      ],
+      "essentialTheorems": [],
+      "fieldHypothesis": "[Field k] [CharZero k]",
+      "g6": "CF",
+      "gldbId": "DM-4-4",
+      "kernelChecks": [],
+      "m": 3,
+      "module": "LieCohomology.Compute.AtlasCerts.Families",
+      "n": 4,
+      "name": "S₃ = K₁,₃",
+      "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Compute/AtlasCerts/Families.lean#L178",
+      "standardAxiomsOnly": true,
+      "statement": "∀ (k : Type) [inst : Field k] [CharZero k] (p : ℕ), DaniMainkar.bettiNumber k (DaniMainkar.starGraph 3) p = [1, 4, 12, 18, 18, 12, 4, 1].getD p 0",
+      "theorem": "LieCohomology.Compute.AtlasCerts.bettiNumber_s3",
+      "tier": 4,
+      "total": 70
+    },
+    {
+      "atlasId": "K3+K1",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "betti": [
+        1,
+        4,
+        11,
+        20,
+        20,
+        11,
+        4,
+        1
+      ],
+      "charZero": false,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "ess": [
+        0,
+        0,
+        0,
+        2,
+        9,
+        8,
+        3,
+        1
+      ],
+      "essentialTheorems": [],
+      "fieldHypothesis": "[Field k]",
+      "g6": "CJ",
+      "gldbId": "DM-4-5",
+      "kernelChecks": [],
+      "m": 3,
+      "module": "LieCohomology.Compute.AtlasCerts.Families",
+      "n": 4,
+      "name": "K₃ + K₁",
+      "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Compute/AtlasCerts/Families.lean#L268",
+      "standardAxiomsOnly": true,
+      "statement": "∀ (k : Type) [inst : Field k] (p : ℕ), DaniMainkar.bettiNumber k (DaniMainkar.sumGraph LieCohomology.Compute.AtlasCerts.k3Graph ⊥) p = [1, 4, 11, 20, 20, 11, 4, 1].getD p 0",
+      "theorem": "LieCohomology.Compute.AtlasCerts.bettiNumber_k3_k1",
+      "tier": 4,
+      "total": 72
+    },
+    {
+      "atlasId": "P4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "betti": [
+        1,
+        4,
+        11,
+        16,
+        16,
+        11,
+        4,
+        1
+      ],
+      "charZero": false,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "ess": [
+        0,
+        0,
+        0,
+        1,
+        8,
+        9,
+        4,
+        1
+      ],
+      "essentialTheorems": [],
+      "fieldHypothesis": "[Field k]",
+      "g6": "CL",
+      "gldbId": "DM-4-6",
+      "kernelChecks": [],
+      "m": 3,
+      "module": "LieCohomology.Compute.AtlasCerts.Families",
+      "n": 4,
+      "name": "P₄",
+      "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Compute/AtlasCerts/Families.lean#L159",
+      "standardAxiomsOnly": true,
+      "statement": "∀ (k : Type) [inst : Field k] (p : ℕ), DaniMainkar.bettiNumber k (SimpleGraph.pathGraph 4) p = [1, 4, 11, 16, 16, 11, 4, 1].getD p 0",
+      "theorem": "LieCohomology.Compute.AtlasCerts.bettiNumber_p4",
+      "tier": 4,
+      "total": 64
+    },
+    {
+      "atlasId": "Paw",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "betti": [
+        1,
+        4,
+        14,
+        26,
+        30,
+        26,
+        14,
+        4,
+        1
+      ],
+      "charZero": true,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "ess": [
+        0,
+        0,
+        0,
+        3,
+        15,
+        21,
+        13,
+        4,
+        1
+      ],
+      "essentialTheorems": [],
+      "fieldHypothesis": "[Field k] [CharZero k]",
+      "g6": "CN",
+      "gldbId": "DM-4-7",
+      "kernelChecks": [
+        "LieCohomology.Compute.AtlasCerts.pawCert3_ok"
+      ],
+      "m": 4,
+      "module": "LieCohomology.Compute.AtlasCerts.SmallCerts",
+      "n": 4,
+      "name": "Paw",
+      "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Compute/AtlasCerts/SmallCerts.lean#L111",
+      "standardAxiomsOnly": true,
+      "statement": "∀ (k : Type) [inst : Field k] [CharZero k] (p : ℕ), DaniMainkar.bettiNumber k LieCohomology.Compute.AtlasCerts.pawGraph p = [1, 4, 14, 26, 30, 26, 14, 4, 1].getD p 0",
+      "theorem": "LieCohomology.Compute.AtlasCerts.bettiNumber_paw",
+      "tier": 4,
+      "total": 120
+    },
+    {
+      "atlasId": "C4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "betti": [
+        1,
+        4,
+        14,
+        25,
+        28,
+        25,
+        14,
+        4,
+        1
+      ],
+      "charZero": true,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "ess": [
+        0,
+        0,
+        0,
+        5,
+        16,
+        21,
+        14,
+        4,
+        1
+      ],
+      "essentialTheorems": [],
+      "fieldHypothesis": "[Field k] [CharZero k]",
+      "g6": "C]",
+      "gldbId": "DM-4-8",
+      "kernelChecks": [
+        "LieCohomology.Compute.AtlasCerts.c4Cert3_ok"
+      ],
+      "m": 4,
+      "module": "LieCohomology.Compute.AtlasCerts.SmallCerts",
+      "n": 4,
+      "name": "C₄ = K₂,₂",
+      "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Compute/AtlasCerts/SmallCerts.lean#L157",
+      "standardAxiomsOnly": true,
+      "statement": "∀ (k : Type) [inst : Field k] [CharZero k] (p : ℕ), DaniMainkar.bettiNumber k LieCohomology.Compute.AtlasCerts.c4Graph p = [1, 4, 14, 25, 28, 25, 14, 4, 1].getD p 0",
+      "theorem": "LieCohomology.Compute.AtlasCerts.bettiNumber_c4",
+      "tier": 4,
+      "total": 116
+    },
+    {
+      "atlasId": "Diamond",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "betti": [
+        1,
+        4,
+        17,
+        39,
+        49,
+        49,
+        39,
+        17,
+        4,
+        1
+      ],
+      "charZero": true,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "ess": [
+        0,
+        0,
+        0,
+        8,
+        27,
+        41,
+        37,
+        17,
+        4,
+        1
+      ],
+      "essentialTheorems": [],
+      "fieldHypothesis": "[Field k] [CharZero k]",
+      "g6": "C^",
+      "gldbId": "DM-4-9",
+      "kernelChecks": [
+        "LieCohomology.Compute.AtlasCerts.diamondCert3_ok",
+        "LieCohomology.Compute.AtlasCerts.diamondCert4_ok"
+      ],
+      "m": 5,
+      "module": "LieCohomology.Compute.AtlasCerts.SmallCerts",
+      "n": 4,
+      "name": "Diamond",
+      "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Compute/AtlasCerts/SmallCerts.lean#L203",
+      "standardAxiomsOnly": true,
+      "statement": "∀ (k : Type) [inst : Field k] [CharZero k] (p : ℕ), DaniMainkar.bettiNumber k LieCohomology.Compute.AtlasCerts.diamondGraph p = [1, 4, 17, 39, 49, 49, 39, 17, 4, 1].getD p 0",
+      "theorem": "LieCohomology.Compute.AtlasCerts.bettiNumber_diamond",
+      "tier": 4,
+      "total": 220
+    },
+    {
+      "atlasId": "K4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "betti": [
+        1,
+        4,
+        20,
+        56,
+        84,
+        90,
+        84,
+        56,
+        20,
+        4,
+        1
+      ],
+      "charZero": true,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "ess": [
+        0,
+        0,
+        0,
+        14,
+        52,
+        78,
+        80,
+        56,
+        20,
+        4,
+        1
+      ],
+      "essentialTheorems": [],
+      "fieldHypothesis": "[Field k] [CharZero k]",
+      "g6": "C~",
+      "gldbId": "DM-4-10",
+      "kernelChecks": [
+        "LieCohomology.Compute.AtlasCerts.k4Cert3_ok",
+        "LieCohomology.Compute.AtlasCerts.k4Cert4_ok"
+      ],
+      "m": 6,
+      "module": "LieCohomology.Compute.AtlasCerts.K4Cert",
+      "n": 4,
+      "name": "K₄",
+      "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Compute/AtlasCerts/K4Cert.lean#L40",
+      "standardAxiomsOnly": true,
+      "statement": "∀ (k : Type) [inst : Field k] [CharZero k] (p : ℕ), DaniMainkar.bettiNumber k LieCohomology.Compute.AtlasCerts.k4Graph p = [1, 4, 20, 56, 84, 90, 84, 56, 20, 4, 1].getD p 0",
+      "theorem": "LieCohomology.Compute.AtlasCerts.bettiNumber_k4",
+      "tier": 4,
+      "total": 420
+    },
+    {
+      "atlasId": "S4",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "betti": [
+        1,
+        5,
+        20,
+        40,
+        60,
+        60,
+        40,
+        20,
+        5,
+        1
+      ],
+      "charZero": true,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "ess": [
+        0,
+        0,
+        0,
+        0,
+        5,
+        18,
+        24,
+        16,
+        5,
+        1
+      ],
+      "essentialTheorems": [],
+      "fieldHypothesis": "[Field k] [CharZero k]",
+      "g6": "D?{",
+      "gldbId": "DM-5-8",
+      "kernelChecks": [],
+      "m": 4,
+      "module": "LieCohomology.Compute.AtlasCerts.Families",
+      "n": 5,
+      "name": "S₄ = K₁,₄",
+      "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Compute/AtlasCerts/Families.lean#L188",
+      "standardAxiomsOnly": true,
+      "statement": "∀ (k : Type) [inst : Field k] [CharZero k] (p : ℕ), DaniMainkar.bettiNumber k (DaniMainkar.starGraph 4) p = [1, 5, 20, 40, 60, 60, 40, 20, 5, 1].getD p 0",
+      "theorem": "LieCohomology.Compute.AtlasCerts.bettiNumber_s4",
+      "tier": 4,
+      "total": 252
+    },
+    {
+      "atlasId": "P5",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "betti": [
+        1,
+        5,
+        17,
+        33,
+        48,
+        48,
+        33,
+        17,
+        5,
+        1
+      ],
+      "charZero": false,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "ess": [
+        0,
+        0,
+        0,
+        0,
+        5,
+        17,
+        22,
+        15,
+        5,
+        1
+      ],
+      "essentialTheorems": [],
+      "fieldHypothesis": "[Field k]",
+      "g6": "DBg",
+      "gldbId": "DM-5-12",
+      "kernelChecks": [],
+      "m": 4,
+      "module": "LieCohomology.Compute.AtlasCerts.Families",
+      "n": 5,
+      "name": "P₅",
+      "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Compute/AtlasCerts/Families.lean#L164",
+      "standardAxiomsOnly": true,
+      "statement": "∀ (k : Type) [inst : Field k] (p : ℕ), DaniMainkar.bettiNumber k (SimpleGraph.pathGraph 5) p = [1, 5, 17, 33, 48, 48, 33, 17, 5, 1].getD p 0",
+      "theorem": "LieCohomology.Compute.AtlasCerts.bettiNumber_p5",
+      "tier": 4,
+      "total": 208
+    },
+    {
+      "atlasId": "C5",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "betti": [
+        1,
+        5,
+        20,
+        41,
+        70,
+        90,
+        70,
+        41,
+        20,
+        5,
+        1
+      ],
+      "charZero": true,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "ess": [
+        0,
+        0,
+        0,
+        1,
+        10,
+        40,
+        50,
+        36,
+        20,
+        5,
+        1
+      ],
+      "essentialTheorems": [
+        "LieCohomology.Compute.AtlasCerts.essentialBetti_c5_three",
+        "LieCohomology.Compute.AtlasCerts.essentialBetti_c5_four"
+      ],
+      "fieldHypothesis": "[Field k] [CharZero k]",
+      "g6": "DLo",
+      "gldbId": "DM-5-19",
+      "kernelChecks": [
+        "LieCohomology.Compute.AtlasCerts.c5EssCert3_ok",
+        "LieCohomology.Compute.AtlasCerts.c5EssCert4_ok"
+      ],
+      "m": 5,
+      "module": "LieCohomology.Compute.AtlasCerts.C5HouseFull",
+      "n": 5,
+      "name": "C₅",
+      "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Compute/AtlasCerts/C5HouseFull.lean#L414",
+      "standardAxiomsOnly": true,
+      "statement": "∀ (k : Type) [inst : Field k] [CharZero k] (p : ℕ), DaniMainkar.bettiNumber k LieCohomology.Compute.AtlasCerts.c5Graph p = [1, 5, 20, 41, 70, 90, 70, 41, 20, 5, 1].getD p 0",
+      "theorem": "LieCohomology.Compute.AtlasCerts.bettiNumber_c5",
+      "tier": 4,
+      "total": 364
+    },
+    {
+      "atlasId": "House",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "betti": [
+        1,
+        5,
+        24,
+        59,
+        105,
+        156,
+        156,
+        105,
+        59,
+        24,
+        5,
+        1
+      ],
+      "charZero": true,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "ess": [
+        0,
+        0,
+        0,
+        1,
+        14,
+        66,
+        107,
+        91,
+        56,
+        24,
+        5,
+        1
+      ],
+      "essentialTheorems": [
+        "LieCohomology.Compute.AtlasCerts.essentialBetti_house_three",
+        "LieCohomology.Compute.AtlasCerts.essentialBetti_house_four",
+        "LieCohomology.Compute.AtlasCerts.essentialBetti_house_five"
+      ],
+      "fieldHypothesis": "[Field k] [CharZero k]",
+      "g6": "DLs",
+      "gldbId": "DM-5-25",
+      "kernelChecks": [
+        "LieCohomology.Compute.AtlasCerts.houseEssCert3_ok",
+        "LieCohomology.Compute.AtlasCerts.houseEssCert4_ok",
+        "LieCohomology.Compute.AtlasCerts.houseEssCert5_ok"
+      ],
+      "m": 6,
+      "module": "LieCohomology.Compute.AtlasCerts.C5HouseFull",
+      "n": 5,
+      "name": "House",
+      "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Compute/AtlasCerts/C5HouseFull.lean#L542",
+      "standardAxiomsOnly": true,
+      "statement": "∀ (k : Type) [inst : Field k] [CharZero k] (p : ℕ), DaniMainkar.bettiNumber k LieCohomology.Compute.AtlasCerts.houseGraph p = [1, 5, 24, 59, 105, 156, 156, 105, 59, 24, 5, 1].getD p 0",
+      "theorem": "LieCohomology.Compute.AtlasCerts.bettiNumber_house",
+      "tier": 4,
+      "total": 700
+    },
+    {
+      "atlasId": "P6",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "betti": [
+        1,
+        6,
+        24,
+        58,
+        107,
+        140,
+        140,
+        107,
+        58,
+        24,
+        6,
+        1
+      ],
+      "charZero": false,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "ess": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        8,
+        37,
+        56,
+        44,
+        22,
+        6,
+        1
+      ],
+      "essentialTheorems": [],
+      "fieldHypothesis": "[Field k]",
+      "g6": "E@U_",
+      "gldbId": "DM-6-31",
+      "kernelChecks": [],
+      "m": 5,
+      "module": "LieCohomology.Compute.AtlasCerts.Families",
+      "n": 6,
+      "name": "P₆",
+      "sourceUrl": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Compute/AtlasCerts/Families.lean#L170",
+      "standardAxiomsOnly": true,
+      "statement": "∀ (k : Type) [inst : Field k] (p : ℕ), DaniMainkar.bettiNumber k (SimpleGraph.pathGraph 6) p = [1, 6, 24, 58, 107, 140, 140, 107, 58, 24, 6, 1].getD p 0",
+      "theorem": "LieCohomology.Compute.AtlasCerts.bettiNumber_p6",
+      "tier": 4,
+      "total": 672
+    }
+  ],
+  "leanVersion": "leanprover/lean4:v4.38.0-rc2",
+  "mathlibRev": "7faef73fd8548ff4cb7144a89b8efa8794b1faff",
+  "repo": "https://github.com/sjbevins/LieCohomology",
+  "schemaVersion": 1,
+  "tier": {
+    "4": "kernel-checked Lean theorem, standard axioms only"
+  }
+}

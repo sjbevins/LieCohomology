@@ -1,0 +1,184 @@
+# yaml-language-server: $schema=../schema/theorem.schema.json
+# Classical results on Dani–Mainkar (2-step nilpotent graph) Lie algebras.
+# Compiled by scripts/compile_monograph.py into wiki/src/data/theorems.ts.
+# Every leanDecl must resolve in the compiled library (scripts/audit_lean_pr.py --all).
+
+theorems:
+  - id: 'dm-basic'
+    paper: 'Dani–Mainkar (2005)'
+    number: '§1'
+    title: '2-step nilpotent graph Lie algebra L(G)'
+    latexStatement: '[x_i, x_j] = x_{i,j} \;(i<j,\, \{i,j\} \in E), \quad \gamma_2(\mathcal{L}(G)) = 0'
+    category: 'Classical & Dani–Mainkar'
+    status: 'verified'
+    fieldHypothesis: 'CommRing R'
+    leanDecl:
+      - DaniMainkar
+      - lowerCentralSeries_two_eq_bot
+      - isoEquiv
+      - lift
+    leanFile: 'DaniMainkar/Basic.lean'
+
+  - id: 'mainkar-rigidity'
+    paper: 'Mainkar (2015); Aldi–Bevins (2024)'
+    number: 'Thm.'
+    title: 'Graph isomorphism rigidity'
+    latexStatement: 'G \cong H \iff \mathcal{L}(G) \cong \mathcal{L}(H)'
+    category: 'Classical & Dani–Mainkar'
+    status: 'verified'
+    fieldHypothesis: 'any Field k'
+    leanDecl:
+      - iso_iff_lieEquiv
+    leanFile: 'DaniMainkar/Literature/Rigidity.lean'
+
+  - id: 'b0-b1'
+    paper: 'Nomizu (1954); Pouseele–Tirao (2009)'
+    number: 'Prop. 20 / Thm. 26'
+    title: 'Zeroth and first Betti numbers'
+    latexStatement: 'b_0(G) = 1, \qquad b_1(G) = |V(G)|'
+    category: 'Classical & Dani–Mainkar'
+    status: 'verified'
+    fieldHypothesis: 'any Field k'
+    leanDecl:
+      - bettiNumber_zero
+      - bettiNumber_one
+    leanFile: 'DaniMainkar/Literature/LowDegree.lean'
+
+  - id: 'b2'
+    paper: 'Pouseele–Tirao (2009); ABGGLP (2025)'
+    number: 'Thm. 26'
+    title: 'Second Betti number formula'
+    latexStatement: '2b_2(G) + 2t_3(G) = |V|(|V|-1) + \sum_{v \in V} (\deg v)^2'
+    category: 'Classical & Dani–Mainkar'
+    status: 'verified'
+    fieldHypothesis: 'any Field k'
+    leanDecl:
+      - bettiNumber_two
+    leanFile: 'DaniMainkar/Literature/LowDegree.lean'
+
+  - id: 'symplectic-sdr'
+    paper: 'Pouseele–Tirao (2009); Aldi–Bevins (2024)'
+    number: 'Thm. 13'
+    title: 'Symplectic criterion via SDR'
+    latexStatement: '\mathcal{L}(G) \text{ symplectic} \iff 2 \mid (|V|+|E|) \land \operatorname{SDR}(E, V)'
+    category: 'Classical & Dani–Mainkar'
+    status: 'verified'
+    fieldHypothesis: 'any Field k'
+    leanDecl:
+      - hasSymplecticForm_iff
+    leanFile: 'DaniMainkar/Literature/Symplectic.lean'
+
+  - id: 'poincare-duality'
+    paper: 'Classical (unimodular)'
+    number: 'Duality'
+    title: 'Poincaré duality for Dani–Mainkar algebras'
+    latexStatement: 'b_p(G) = b_{d-p}(G), \qquad d = |V| + |E|'
+    category: 'Classical & Dani–Mainkar'
+    status: 'verified'
+    fieldHypothesis: 'any Field k'
+    leanDecl:
+      - bettiNumber_poincare_duality
+    leanFile: 'DaniMainkar/Literature/PoincareDuality.lean'
+
+  - id: 'abelian-bot'
+    paper: 'Classical (abelian)'
+    number: 'Base'
+    title: 'Betti numbers of edgeless graphs'
+    latexStatement: 'b_p(nK_1) = \binom{n}{p}'
+    category: 'Classical & Dani–Mainkar'
+    status: 'verified'
+    fieldHypothesis: 'any Field k'
+    leanDecl:
+      - bettiNumber_bot
+    leanFile: 'DaniMainkar/Literature/LowDegree.lean'
+
+  - id: 'acj-stars'
+    paper: 'Armstrong–Cairns–Jessup (1997)'
+    number: 'Thm.'
+    title: 'Explicit Betti numbers of star graphs Sₙ'
+    latexStatement: 'b_p(S_n) = \binom{n+1}{\lceil p/2 \rceil}\binom{n}{\lfloor p/2 \rfloor}, \quad b(S_n, 1) = 2\binom{2n+1}{n}'
+    category: 'Classical & Dani–Mainkar'
+    status: 'verified'
+    fieldHypothesis: 'CharZero k₀'
+    leanDecl:
+      - bettiNumber_starGraph
+      - totalBetti_starGraph
+    leanFile: 'DaniMainkar/Literature/StarGraphs.lean'
+
+  - id: 'tirao-bound'
+    paper: 'Tirao (2000)'
+    number: 'Thm.'
+    title: 'Refined toral rank conjecture bound (graphs)'
+    latexStatement: 'b(G, 1) \ge 2^{|E| + \lfloor (|V|+1)/2 \rfloor}'
+    category: 'Classical & Dani–Mainkar'
+    status: 'verified'
+    fieldHypothesis: 'any Field k'
+    leanDecl:
+      - totalBetti_ge_tirao
+    leanFile: 'DaniMainkar/Literature/TiraoBound.lean'
+
+  - id: 'plan-hall-sdr'
+    paper: 'Pouseele–Tirao (2009)'
+    number: 'Hall equiv.'
+    title: 'SDR equivalence with per-component bound |E(C)| ≤ |V(C)|'
+    latexStatement: '\operatorname{SDR}(E, V) \iff \forall C \in \pi_0(G),\; |E(C)| \le |V(C)|'
+    category: 'Classical & Dani–Mainkar'
+    status: 'verified'
+    fieldHypothesis: 'any Field k'
+    leanDecl:
+      - hasSystemOfDistinctReps_iff_card_edges_le_verts
+      - hasSymplecticForm_iff_components
+    leanFile: 'DaniMainkar/Literature/SymplecticHall.lean'
+
+  - id: 'cycles-cn'
+    paper: 'Classical Families'
+    number: 'Cₙ'
+    title: 'Cycles Cₙ: Fibonacci squeeze, low-degree, symplectic & ABGGLP split'
+    latexStatement: '2^{n+1}F_{n+4} \le b(C_{n+3}, 1) \le 2^{n+3}F_{n+5},\; 2b_2(C_n) = n(n+3)'
+    category: 'Classical & Dani–Mainkar'
+    status: 'verified'
+    fieldHypothesis: 'any Field k'
+    leanDecl:
+      - totalBetti_cycleGraph_bounds
+      - bettiNumber_cycleGraph_two
+      - hasSymplecticForm_cycleGraph
+      - poincarePoly_cycleGraph_ess_decomp
+    leanFile: 'DaniMainkar/Literature/ClassicalFamilies.lean'
+
+  - id: 'complete-kn'
+    paper: 'Classical Families; Sigg (1996)'
+    number: 'Kₙ'
+    title: 'Complete graphs Kₙ: low-degree Betti, symplectic & independence poly'
+    latexStatement: '3b_2(K_n) = n(n-1)(n+1),\; \mathcal{L}(K_n)\text{ symp.} \iff n \in \{0,3\},\; I(K_n, x) = 1+nx'
+    category: 'Classical & Dani–Mainkar'
+    status: 'verified'
+    fieldHypothesis: 'any Field k (b₃: CharZero)'
+    leanDecl:
+      - bettiNumber_completeGraph_two
+      - bettiNumber_completeGraph_three
+      - hasSymplecticForm_completeGraph_iff
+      - lieIndepPoly_completeGraph
+    leanFile: 'DaniMainkar/Literature/ClassicalFamilies.lean'
+
+  - id: 'plan-sigg'
+    paper: 'Kostant (1961); Sigg (1996)'
+    number: 'Thm.'
+    title: 'Full Schur-functor / Laplacian decomposition of H•(L(Kₙ))'
+    latexStatement: 'H^\bullet(\mathcal{L}(K_n)) \text{ via Schur functors / Laplacian}'
+    category: 'Upcoming Roadmap'
+    status: 'planned'
+    fieldHypothesis: 'CharZero k₀'
+    phase: 'Follow-up'
+
+  - id: 'pt-contact'
+    paper: 'Pouseele–Tirao (2009)'
+    number: 'Contact'
+    title: 'Contact structure classification for graph Lie algebras'
+    latexStatement: '\mathrm{HasContactForm}(\mathcal{L}(G)) \iff \lvert V \rvert = 2 \land \lvert E \rvert = 1'
+    category: 'Classical & Dani–Mainkar'
+    status: 'verified'
+    fieldHypothesis: 'any Field k'
+    leanDecl:
+      - HasContactForm
+      - hasContactForm_daniMainkar_iff
+    leanFile: 'DaniMainkar/Literature/Contact.lean'

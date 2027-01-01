@@ -4,8 +4,14 @@ on:
   push:
     branches: [main, ai-formalization]
     paths:
+      - "monograph/**"
+      - "theorems/**"
+      - "schema/**"
       - "wiki/**"
-      - "scripts/sync_wiki_data.py"
+      - "scripts/**"
+      - "LieCohomology/**"
+      - "LieCohomology.lean"
+      - "AuditDecls.lean"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -23,17 +29,34 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python tooling
+        run: python -m pip install --upgrade pip pyyaml jsonschema networkx
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: "npm"
           cache-dependency-path: "wiki/package-lock.json"
-      - name: Install dependencies
+      - name: Sync data, compile monograph & generate .md/.tex exports
+        run: |
+          python scripts/sync_wiki_data.py
+          python scripts/compile_monograph.py
+          python scripts/export_monograph.py
+      - name: Install wiki dependencies
         working-directory: wiki
         run: npm ci
       - name: Build Astro Starlight wiki
         working-directory: wiki
         run: npm run build
+      - name: Verify zero KaTeX errors & exports present
+        run: |
+          test -f wiki/dist/exports/LieCohomology-Monograph.md
+          test -f wiki/dist/exports/LieCohomology-Monograph.tex
+          test -f wiki/dist/data/lean-certs.json
+          test -f wiki/dist/examples/cohomology-rings/index.html
+          ! grep -rq "katex-error" wiki/dist/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: wiki/dist

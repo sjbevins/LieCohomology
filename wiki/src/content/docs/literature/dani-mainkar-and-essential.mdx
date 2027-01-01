@@ -1,15 +1,27 @@
 ---
 title: Dani–Mainkar & Essential Cohomology
-description: Dani–Mainkar (2005), Pouseele–Tirao (2009), Mainkar (2015), Aldi–Bevins (2024), ABGGLP (2025), and AGGHK (2026).
+description: Dani–Mainkar (2005), Pouseele–Tirao (2009), Mainkar (2015), Aldi–Bevins
+  (2024), ABGGLP (2025), and AGGHK (2026).
 ---
 
 import TheoremBox from '../../../components/TheoremBox.astro';
+
+{/* GENERATED from monograph/literature/dani-mainkar-and-essential.md by scripts/compile_monograph.py */}
+
+<div class="mono-page-actions not-content">
+  <span class="mono-page-actions-label">Portable monograph source</span>
+  <div class="mono-page-actions-links">
+    <a class="mono-dl-btn" href="/LieCohomology/exports/pages/literature-dani-mainkar-and-essential.md" download="literature-dani-mainkar-and-essential.md"><span><span class="mono-dl-full">Download </span>Markdown</span></a>
+    <a class="mono-dl-btn mono-dl-btn-ghost" href="/LieCohomology/exports/LieCohomology-Monograph.tex" download>Full .tex</a>
+    <a class="mono-dl-btn mono-dl-btn-ghost" href="https://github.com/sjbevins/LieCohomology/blob/ai-formalization/monograph/literature/dani-mainkar-and-essential.md" target="_blank" rel="noopener noreferrer">Source ↗</a>
+  </div>
+</div>
 
 This page synthesizes the modern graph-theoretic literature leading directly to [Path Graphs (`arXiv:2611.17014v2`)](/LieCohomology/literature/path-graphs-2611-17014/).
 
 ## Dani–Mainkar (2005) & Mainkar (2015)
 
-- **Dani–Mainkar (2005):** Associates to every finite simple graph $G = (V, E)$ the 2-step nilpotent Lie algebra $\mathcal{L}(G)$ spanned by vertices $x_i$ and edges $x_{i,j}$ ($i < j, \{i, j\} \in E$) with $[x_i, x_j] = x_{i,j}$. Formalized in `DaniMainkar/Basic.lean` (`DaniMainkar`, `lowerCentralSeries_two_eq_bot`, `isoEquiv`, `lift`) and `DaniMainkar/Grading.lean`.
+- **Dani–Mainkar (2005):** Associates to every finite simple graph $G = (V, E)$ the 2-step nilpotent Lie algebra $\mathcal{L}(G)$ spanned by vertices $x_i$ and edges $x_{i,j}$ ($i < j, \{i, j\} \in E$) with $[x_i, x_j] = x_{i,j}$. Formalized in `DaniMainkar/Basic.lean` (`DaniMainkar`, <code>lowerCentralSeries_<wbr />two_<wbr />eq_<wbr />bot</code>, `isoEquiv`, `lift`) and `DaniMainkar/Grading.lean`.
 
 <TheoremBox
   kind="Theorem"
@@ -72,7 +84,7 @@ This page synthesizes the modern graph-theoretic literature leading directly to 
 <TheoremBox
   kind="Theorem"
   title="Induced-Subgraph Decomposition"
-  citation="ABGGLP 2025 Def. 15 & Thm. 20"
+  citation="ABGGLP 2025 Def. 15 &amp; Thm. 20"
   status="verified"
   hypothesis="Field k"
   leanDecl="supportCochain, essentialCohomology, bettiNumber_eq_sum_essential, poincarePoly_eq_sum_essential"
@@ -115,8 +127,8 @@ This page synthesizes the modern graph-theoretic literature leading directly to 
 
 <TheoremBox
   kind="Theorem"
-  title="23-Subgraph Formula for b₃(G) & Exact b₃(Kₙ)"
-  citation="ABGGLP 2025 Thm. 5, Table 1 & Rem. 21"
+  title="23-Subgraph Formula for b₃(G) &amp; Exact b₃(Kₙ)"
+  citation="ABGGLP 2025 Thm. 5, Table 1 &amp; Rem. 21"
   status="verified"
   hypothesis="CharZero k (vanishing: any Field k)"
   leanDecl="essentialBetti_three_eq_zero_of_six_le, bettiNumber_three_eq_sum_23, bettiNumber_three_top"
@@ -133,8 +145,8 @@ This page synthesizes the modern graph-theoretic literature leading directly to 
 
 <TheoremBox
   kind="Theorem"
-  title="GGI Solvable Graph Lie Algebras & Cohomology"
-  citation="ABGGLP 2025 Prop. 10 & Thm. (isothm)"
+  title="GGI Solvable Graph Lie Algebras &amp; Cohomology"
+  citation="ABGGLP 2025 Prop. 10 &amp; Thm. (isothm)"
   status="verified"
   hypothesis="CharZero k₀"
   leanDecl="GGISolvable, ggi_isSolvable, ceCohomologyGgiIsoSumGraph, finrank_ceCohomology_ggi"
@@ -157,7 +169,7 @@ This page synthesizes the modern graph-theoretic literature leading directly to 
 
 <TheoremBox
   kind="Theorem"
-  title="Basic Cohomology & Independence Polynomial of 2-Step Algebras"
+  title="Basic Cohomology &amp; Independence Polynomial of 2-Step Algebras"
   citation="AGGHK 2026b"
   status="verified"
   hypothesis="any Field k"
@@ -193,7 +205,7 @@ This page synthesizes the modern graph-theoretic literature leading directly to 
 
 <TheoremBox
   kind="Theorem"
-  title="Cycles Cₙ — Peeling Squeeze, Low-Degree & Symplectic Structure"
+  title="Cycles Cₙ — Peeling Squeeze, Low-Degree &amp; Symplectic Structure"
   citation="Classical Families"
   status="verified"
   hypothesis="any Field k"

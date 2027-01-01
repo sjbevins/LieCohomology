@@ -20,9 +20,6 @@ export default defineConfig({
       social: {
         github: 'https://github.com/sjbevins/LieCohomology/tree/ai-formalization',
       },
-      editLink: {
-        baseUrl: 'https://github.com/sjbevins/LieCohomology/edit/ai-formalization/wiki/',
-      },
       customCss: [
         'katex/dist/katex.min.css',
         './src/styles/monograph.css',
@@ -84,6 +81,7 @@ export default defineConfig({
             { label: 'Conventions & Rosetta Stone', slug: 'guide/conventions' },
             { label: 'Architecture', slug: 'guide/architecture' },
             { label: 'Roadmap & Master Plan', slug: 'guide/roadmap' },
+            { label: 'Contributing Lean PRs', slug: 'guide/contributing-lean' },
           ],
         },
         {
@@ -102,7 +100,7 @@ export default defineConfig({
           label: 'Examples & Atlas',
           items: [
             { label: 'Overview', slug: 'examples' },
-            { label: 'Cohomology Ring Database', slug: 'examples/cohomology-rings' },
+            { label: 'GraphLieDB Gateway', slug: 'examples/cohomology-rings' },
             { label: 'Graph Cohomology Atlas', slug: 'examples/graph-atlas' },
             { label: 'Heisenberg P₂', slug: 'examples/worked-heisenberg-p2' },
             { label: 'Dixmier & Gysin on P₃', slug: 'examples/worked-dixmier-p3' },
@@ -114,6 +112,13 @@ export default defineConfig({
           label: 'Interactive Lab',
           items: [
             { label: 'Dani–Mainkar Explorer', slug: 'examples/explorer' },
+            { label: 'Launch GraphLieDB ↗', link: 'https://sjbevins.github.io/GraphLieDB/', attrs: { target: '_blank', rel: 'noopener noreferrer' } },
+          ],
+        },
+        {
+          label: 'Community',
+          items: [
+            { label: 'Contributions', slug: 'contributions/readme' },
           ],
         },
       ],

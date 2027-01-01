@@ -1,14 +1,17 @@
 ---
 title: LieCohomology
-description: Lean 4 formalization of Chevalley–Eilenberg Lie algebra cohomology, Dixmier & Gysin exact sequences, and Dani–Mainkar nilmanifolds.
+description: Lean 4 formalization of Chevalley–Eilenberg Lie algebra cohomology, Dixmier
+  & Gysin exact sequences, and Dani–Mainkar nilmanifolds.
 template: splash
 editUrl: false
 head:
-  - tag: title
-    content: LieCohomology — Formalized Lie Algebra Cohomology
+- tag: title
+  content: LieCohomology — Formalized Lie Algebra Cohomology
 ---
 
 import repoStats from '../../data/repoStats.json';
+
+{/* GENERATED from monograph/index.md by scripts/compile_monograph.py */}
 
 <div class="mono-hero not-content">
   <p class="mono-eyebrow">Formal Mathematics Monograph · Lean {repoStats.leanVersion} · Mathlib {repoStats.mathlibRev}</p>
@@ -35,43 +38,41 @@ import repoStats from '../../data/repoStats.json';
   </div>
 
   <div class="mono-cta-row">
-    <a class="mono-btn mono-btn-primary" href="/LieCohomology/examples/cohomology-rings/">
-      Cohomology Ring Database
-    </a>
-    <a class="mono-btn" href="/LieCohomology/examples/explorer/">
-      Interactive Explorer
-    </a>
-    <a class="mono-btn" href="/LieCohomology/examples/graph-atlas/">
-      23-Graph Atlas
-    </a>
-    <a class="mono-btn" href="/LieCohomology/literature/recent-2026/">
-      1954–2026 Audit
-    </a>
-    <a class="mono-btn" href="/LieCohomology/literature/theorem-index/">
-      Theorem Index
-    </a>
+    <a class="mono-btn mono-btn-primary" href="https://sjbevins.github.io/GraphLieDB/" target="_blank" rel="noopener noreferrer">GraphLieDB Explorer</a>
+    <a class="mono-btn" href="/LieCohomology/examples/cohomology-rings/">Ring Database Gateway</a>
+    <a class="mono-btn" href="/LieCohomology/examples/explorer/">Interactive Explorer</a>
+    <a class="mono-btn" href="/LieCohomology/examples/graph-atlas/">23-Graph Atlas</a>
+    <a class="mono-btn" href="/LieCohomology/literature/recent-2026/">1954–2026 Audit</a>
+    <a class="mono-btn" href="/LieCohomology/literature/theorem-index/">Theorem Index</a>
   </div>
 </div>
+
+<section class="mono-exports-bar not-content">
+  <div class="mono-exports-copy">
+    <h2 class="mono-exports-title">Portable Monograph Exports</h2>
+    <p class="mono-exports-desc">Read, cite, or compile the entire monograph offline — generated deterministically from pure Markdown (<code>monograph/</code>) and modular YAML (<code>theorems/</code>).</p>
+  </div>
+  <div class="mono-exports-actions">
+    <a class="mono-btn mono-btn-sm" href="/LieCohomology/exports/LieCohomology-Monograph.md" download>Download Full Monograph (.md)</a>
+    <a class="mono-btn mono-btn-sm" href="/LieCohomology/exports/LieCohomology-Monograph.tex" download>Download Full Monograph (.tex)</a>
+    <a class="mono-btn mono-btn-sm" href="/LieCohomology/data/lean-certs.json">Tier-4 Lean Certificates (JSON)</a>
+  </div>
+</section>
 
 <div class="duo-cards not-content">
   <article class="mono-nav-card">
     <span class="mono-nav-card-kicker">Part I · Codebase</span>
-    <a class="mono-nav-card-title" href="/LieCohomology/guide/codebase-map/">
-      Architecture &amp; Module DAG
-    </a>
-    <p class="mono-nav-card-desc">Inspect the interactive dependency graph across <code>ForMathlib/</code>, <code>DaniMainkar/</code>, and <code>Compute/</code>, plus conventions and setup.</p>
+    <a class="mono-nav-card-title" href="/LieCohomology/guide/codebase-map/">Architecture &amp; Module DAG</a>
+    <p class="mono-nav-card-desc">Inspect the interactive dependency graph across <code>ForMathlib/</code>, <code>DaniMainkar/</code>, and <code>Compute/</code>, plus conventions, contributing guide, and setup.</p>
     <div class="mono-nav-card-links">
       <a href="/LieCohomology/guide/codebase-map/">Codebase Map →</a>
       <a href="/LieCohomology/guide/getting-started/">Getting Started →</a>
-      <a href="/LieCohomology/guide/roadmap/">Roadmap →</a>
+      <a href="/LieCohomology/guide/contributing-lean/">Contribute Lean PRs →</a>
     </div>
   </article>
-
   <article class="mono-nav-card">
     <span class="mono-nav-card-kicker">Part II · Literature</span>
-    <a class="mono-nav-card-title" href="/LieCohomology/literature/theorem-index/">
-      Papers &amp; Theorem Index
-    </a>
+    <a class="mono-nav-card-title" href="/LieCohomology/literature/theorem-index/">Papers &amp; Theorem Index</a>
     <p class="mono-nav-card-desc">Trace every formalized theorem from Chevalley–Eilenberg (1948) and Dixmier (1955) through ABGGLP (2025) and path graphs (<code>arXiv:2611.17014v2</code>).</p>
     <div class="mono-nav-card-links">
       <a href="/LieCohomology/literature/theorem-index/">Theorem Index →</a>
@@ -79,28 +80,23 @@ import repoStats from '../../data/repoStats.json';
       <a href="/LieCohomology/literature/path-graphs-2611-17014/">Path Graphs →</a>
     </div>
   </article>
-
   <article class="mono-nav-card">
     <span class="mono-nav-card-kicker">Part III · Examples</span>
-    <a class="mono-nav-card-title" href="/LieCohomology/examples/graph-atlas/">
-      Graph Cohomology Atlas
-    </a>
-    <p class="mono-nav-card-desc">Searchable, filterable atlas for all 18 graphs on ≤ 4 vertices plus P₅, S₄, C₅, House, and P₆, with full Dixmier &amp; Gysin walkthroughs.</p>
+    <a class="mono-nav-card-title" href="/LieCohomology/examples/graph-atlas/">Graph Cohomology Atlas</a>
+    <p class="mono-nav-card-desc">23 Lean-certified graphs (all 18 on ≤ 4 vertices plus P₅, S₄, C₅, House, and P₆), Dixmier &amp; Gysin walkthroughs, and the Gateway to GraphLieDB.</p>
     <div class="mono-nav-card-links">
       <a href="/LieCohomology/examples/graph-atlas/">Atlas (23) →</a>
-      <a href="/LieCohomology/examples/worked-heisenberg-p2/">Heisenberg P₂ →</a>
+      <a href="/LieCohomology/examples/cohomology-rings/">GraphLieDB Gateway →</a>
       <a href="/LieCohomology/examples/worked-dixmier-p3/">Dixmier on P₃ →</a>
     </div>
   </article>
-
   <article class="mono-nav-card">
     <span class="mono-nav-card-kicker">Part IV · Interactive Lab</span>
-    <a class="mono-nav-card-title" href="/LieCohomology/examples/explorer/">
-      Exact BigInt Explorer
-    </a>
+    <a class="mono-nav-card-title" href="/LieCohomology/examples/explorer/">Exact BigInt Explorer</a>
     <p class="mono-nav-card-desc">Touch-friendly graph and hypergraph editor computing exact rational Betti numbers, bigraded tables, SDR symplectic witnesses, and Lean 4 snippets in your browser.</p>
     <div class="mono-nav-card-links">
       <a href="/LieCohomology/examples/explorer/">Launch Explorer →</a>
+      <a href="https://sjbevins.github.io/GraphLieDB/#/sql" target="_blank" rel="noopener noreferrer">GraphLieDB SQL Lab →</a>
       <a href="/LieCohomology/examples/rank-certificates/">Rank Certificates →</a>
     </div>
   </article>
@@ -130,7 +126,7 @@ import repoStats from '../../data/repoStats.json';
 
 <section class="mono-home-section not-content">
   <h2 class="mono-home-section-title">Quick Sign-Convention Rosetta Stone</h2>
-  <p class="mono-home-section-lead">Exact dictionary between Mathlib's alternating-map conventions and the polynomial notation used in ABGGLP (2025) and <code>arXiv:2611.17014v2</code>. See <a href="/LieCohomology/guide/conventions/">Conventions &amp; Rosetta Stone</a> for the full reference.</p>
+  <p class="mono-home-section-lead">Exact dictionary between Mathlib's alternating-map conventions and the polynomial notation used in ABGGLP (2025) and arXiv:2611.17014v2. See <a href="/LieCohomology/guide/conventions/">Conventions &amp; Rosetta Stone</a> for the full reference.</p>
   <div class="mono-rosetta-wrap">
     <table class="mono-rosetta-table">
       <thead>
@@ -182,6 +178,6 @@ import repoStats from '../../data/repoStats.json';
       <h2 class="mono-home-section-title" style="margin: 0;">Verification Status</h2>
       <span class="mono-badge mono-badge-verified">CI Passing · 0 sorry</span>
     </div>
-    <p class="mono-verify-body">On branch <code>{repoStats.branch}</code>, all <strong>{repoStats.topLevelModules}/{repoStats.topLevelModules} top-level modules</strong> (<strong>{repoStats.totalModules} Lean modules</strong>, <strong>{repoStats.verifiedDeclarations.toLocaleString()} audited declarations</strong>, standard axioms <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> only) are verified with <strong>{repoStats.sorryCount} <code>sorry</code></strong> and green GitHub Actions CI (<code>mk_all --check</code>, <code>lake build --wfail</code>, <code>lake test</code>, <code>lake lint</code>). The <code>main</code> branch preserves the original tutor-mode scaffold baseline.</p>
+    <p class="mono-verify-body">On branch <code>{repoStats.branch}</code>, all <strong>{repoStats.topLevelModules}/{repoStats.topLevelModules} top-level modules</strong> (<strong>{repoStats.totalModules} Lean modules</strong>, <strong>{repoStats.verifiedDeclarations.toLocaleString()} audited declarations</strong>, standard axioms <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> only) are verified with <strong>{repoStats.sorryCount} <code>sorry</code></strong> and green GitHub Actions CI (<code>mk_all --check</code>, <code>lake build --wfail</code>, <code>lake test</code>, <code>lake lint</code>, and automated theorem-ref auditing via <code>scripts/audit_lean_pr.py</code>). The <code>main</code> branch preserves the original tutor-mode scaffold baseline.</p>
   </div>
 </section>

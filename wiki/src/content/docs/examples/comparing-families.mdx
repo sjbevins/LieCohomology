@@ -1,9 +1,21 @@
 ---
 title: Comparing Graph Families
-description: "Side-by-side bigraded surprises: P₄ vs S₃ vs K₃+K₁, Paw vs C₄, K₃ vs K₄, and path graphs vs Tirao's bound."
+description: 'Side-by-side bigraded surprises: P₄ vs S₃ vs K₃+K₁, Paw vs C₄, K₃ vs
+  K₄, and path graphs vs Tirao''s bound.'
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+{/* GENERATED from monograph/examples/comparing-families.md by scripts/compile_monograph.py */}
+
+<div class="mono-page-actions not-content">
+  <span class="mono-page-actions-label">Portable monograph source</span>
+  <div class="mono-page-actions-links">
+    <a class="mono-dl-btn" href="/LieCohomology/exports/pages/examples-comparing-families.md" download="examples-comparing-families.md"><span><span class="mono-dl-full">Download </span>Markdown</span></a>
+    <a class="mono-dl-btn mono-dl-btn-ghost" href="/LieCohomology/exports/LieCohomology-Monograph.tex" download>Full .tex</a>
+    <a class="mono-dl-btn mono-dl-btn-ghost" href="https://github.com/sjbevins/LieCohomology/blob/ai-formalization/monograph/examples/comparing-families.md" target="_blank" rel="noopener noreferrer">Source ↗</a>
+  </div>
+</div>
 
 Total Betti numbers hide rich structural phenomena visible only in the **weight bigrading** $H^{p,w}(\mathcal{L}(G))$ (vertices weight 1, edges weight 2).
 
@@ -20,6 +32,7 @@ All three have $|V| = 4$, $|E| = 3$, and $\dim \mathcal{L}(G) = 7$, yet their co
 <Tabs>
   <TabItem label="P₄ (total 64)">
 
+
 | $p \setminus w$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | **0** | 1 | · | · | · | · | · | · | · | · | · | · |
@@ -31,8 +44,10 @@ All three have $|V| = 4$, $|E| = 3$, and $\dim \mathcal{L}(G) = 7$, yet their co
 | **6** | · | · | · | · | · | · | · | · | · | 4 | · |
 | **7** | · | · | · | · | · | · | · | · | · | · | 1 |
 
+
   </TabItem>
   <TabItem label="S₃ (total 70)">
+
 
 | $p \setminus w$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -44,6 +59,7 @@ All three have $|V| = 4$, $|E| = 3$, and $\dim \mathcal{L}(G) = 7$, yet their co
 | **5** | · | · | · | · | · | · | · | 9 | 3 | · | · |
 | **6** | · | · | · | · | · | · | · | · | · | 4 | · |
 | **7** | · | · | · | · | · | · | · | · | · | · | 1 |
+
 
   </TabItem>
 </Tabs>
@@ -69,6 +85,7 @@ Complete graphs give free 2-step nilpotent Lie algebras (Sigg 1996). With zero n
 <Tabs>
   <TabItem label="K₃ (dim 6, total 36)">
 
+
 | $p \setminus w$ | 0 | 1 | 3 | 4 | 5 | 6 | 8 | 9 | $b_p$ |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | **0** | 1 | · | · | · | · | · | · | · | 1 |
@@ -79,8 +96,10 @@ Complete graphs give free 2-step nilpotent Lie algebras (Sigg 1996). With zero n
 | **5** | · | · | · | · | · | · | 3 | · | 3 |
 | **6** | · | · | · | · | · | · | · | 1 | 1 |
 
+
   </TabItem>
   <TabItem label="K₄ (dim 10, total 420)">
+
 
 | $p \setminus w$ | 0 | 1 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 15 | 16 | $b_p$ |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -95,6 +114,7 @@ Complete graphs give free 2-step nilpotent Lie algebras (Sigg 1996). With zero n
 | **8** | · | · | · | · | · | · | · | · | · | · | · | · | 20 | · | · | 20 |
 | **9** | · | · | · | · | · | · | · | · | · | · | · | · | · | 4 | · | 4 |
 | **10** | · | · | · | · | · | · | · | · | · | · | · | · | · | · | 1 | 1 |
+
 
   </TabItem>
 </Tabs>

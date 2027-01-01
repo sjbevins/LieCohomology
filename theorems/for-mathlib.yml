@@ -1,0 +1,176 @@
+# yaml-language-server: $schema=../schema/theorem.schema.json
+# ForMathlib: upstream-ready Chevalley–Eilenberg cohomology core.
+# Compiled by scripts/compile_monograph.py into wiki/src/data/theorems.ts.
+# Every leanDecl must resolve in the compiled library (scripts/audit_lean_pr.py --all).
+
+theorems:
+  - id: 'ce-basic'
+    paper: 'Cartan–Eilenberg (1956)'
+    number: 'Ch. XIII'
+    title: 'General Chevalley–Eilenberg cochains & differential'
+    latexStatement: 'C^n(L, M) = \operatorname{Alt}^n_R(L, M), \quad d_n : C^n(L, M) \to C^{n+1}(L, M)'
+    category: 'ForMathlib'
+    status: 'verified'
+    fieldHypothesis: 'CommRing R'
+    leanDecl:
+      - cochain
+      - ceDifferential
+    leanFile: 'ForMathlib/Algebra/Lie/Cohomology/Basic.lean'
+
+  - id: 'ce-low-degree'
+    paper: 'Mathlib Algebra.Lie.Cochain'
+    number: 'Compat.'
+    title: 'Exact compatibility with d₁₂ and d₂₃'
+    latexStatement: 'C^1 \simeq \text{oneCochain},\; C^2 \simeq \text{twoCochain},\; d_1 = d_{12},\; d_2 = d_{23}'
+    category: 'ForMathlib'
+    status: 'verified'
+    fieldHypothesis: 'CommRing R'
+    leanDecl:
+      - cochainTwoEquiv_ceDifferential_one
+      - ceDifferential_two_eq_d₂₃
+    leanFile: 'ForMathlib/Algebra/Lie/Cohomology/LowDegree.lean'
+
+  - id: 'cartan-magic'
+    paper: 'Cartan (1950)'
+    number: 'Magic'
+    title: 'Cartan magic formula'
+    latexStatement: '\iota_x d + d \iota_x = \mathcal{L}_x'
+    category: 'ForMathlib'
+    status: 'verified'
+    fieldHypothesis: 'CommRing R'
+    leanDecl:
+      - interiorProduct_ceDifferential_zero
+      - interiorProduct_ceDifferential_succ
+    leanFile: 'ForMathlib/Algebra/Lie/Cohomology/CartanMagic.lean'
+
+  - id: 'ce-d2'
+    paper: 'Cartan–Eilenberg (1956)'
+    number: 'Complex'
+    title: 'Cochain complex property d² = 0 & cohomology Hⁿ(L, M)'
+    latexStatement: 'd_{n+1} \circ d_n = 0, \quad H^n(L, M) = H^n(C^\bullet(L, M))'
+    category: 'ForMathlib'
+    status: 'verified'
+    fieldHypothesis: 'CommRing R'
+    leanDecl:
+      - ceDifferential_comp_ceDifferential
+      - ceCohomology
+    leanFile: 'ForMathlib/Algebra/Lie/Cohomology/CartanMagic.lean'
+
+  - id: 'dixmier-les'
+    paper: 'Dixmier (1955)'
+    number: 'SES / LES'
+    title: 'Codimension-1 ideal exact sequence'
+    latexStatement: '0 \to C^{\bullet-1}(I, M) \to C^\bullet(L, M) \to C^\bullet(I, M) \to 0, \quad \delta = \mathcal{L}_X'
+    category: 'ForMathlib'
+    status: 'verified'
+    fieldHypothesis: 'CommRing R'
+    leanDecl:
+      - dixmierShortExact
+      - dixmier_connecting_eq_lieDeriv
+    leanFile: 'ForMathlib/Algebra/Lie/Cohomology/Dixmier.lean'
+
+  - id: 'gysin-ses'
+    paper: 'Gysin / Hochschild–Serre'
+    number: 'SES'
+    title: '1-dimensional central ideal exact sequence'
+    latexStatement: '0 \to C^\bullet(L/I, M) \xrightarrow{\pi^*} C^\bullet(L, M) \xrightarrow{\iota_z} C^{\bullet-1}(L/I, M) \to 0'
+    category: 'ForMathlib'
+    status: 'verified'
+    fieldHypothesis: 'CommRing R'
+    leanDecl:
+      - gysinShortExact
+      - interiorProduct_ceDifferential_of_central
+    leanFile: 'ForMathlib/Algebra/Lie/Cohomology/Gysin.lean'
+
+  - id: 'cup-product'
+    paper: 'Chevalley–Eilenberg (1948)'
+    number: 'Cup'
+    title: 'Factorial-free cup product & graded Leibniz rule'
+    latexStatement: 'd(\alpha \smile \beta) = (d\alpha) \smile \beta + (-1)^p \alpha \smile (d\beta)'
+    category: 'ForMathlib'
+    status: 'verified'
+    fieldHypothesis: 'CommRing R'
+    leanDecl:
+      - cupProduct
+      - ceDifferential_cupProduct
+      - scalarCup_comm
+      - scalarCup_assoc
+    leanFile: 'ForMathlib/Algebra/Lie/Cohomology/CupProduct.lean'
+
+  - id: 'poincare-duality-general'
+    paper: 'Classical (unimodular)'
+    number: 'Duality'
+    title: 'General Poincaré duality & unimodularity criterion'
+    latexStatement: '\dim H^d(L, k) = 1 \iff \operatorname{tr}(\operatorname{ad}_x) = 0;\; H^p(L, k) \cong H^{d-p}(L, k)^*'
+    category: 'ForMathlib'
+    status: 'verified'
+    fieldHypothesis: 'any Field k'
+    leanDecl:
+      - IsUnimodular
+      - finrank_ceCohomology_top_eq_one_iff_isUnimodular
+      - ceCohomology_poincare_duality
+    leanFile: 'ForMathlib/Algebra/Lie/Cohomology/PoincareDuality.lean'
+
+  - id: 'dixmier-bounds'
+    paper: 'Dixmier (1955)'
+    number: 'Thm. 1'
+    title: 'Nilpotent Betti lower bounds from Dixmier sequence'
+    latexStatement: '1 \le p < d \implies \dim H^p(L, k) \ge 2, \quad \sum_{p=0}^d \dim H^p(L, k) \ge 2d'
+    category: 'ForMathlib'
+    status: 'verified'
+    fieldHypothesis: 'any Field k'
+    leanDecl:
+      - dixmier_finrank_eq
+      - dixmier_betti_ge_two
+      - dixmier_totalBetti_ge
+    leanFile: 'ForMathlib/Algebra/Lie/Cohomology/DixmierBounds.lean'
+
+  - id: 'tirao-general'
+    paper: 'Tirao (2000)'
+    number: 'Thm.'
+    title: 'General 2-step nilpotent Betti lower bound'
+    latexStatement: '\sum_{p=0}^d \dim H^p(L, k) \ge 2^{\dim Z + \lfloor (d - \dim Z + 1)/2 \rfloor}'
+    category: 'ForMathlib'
+    status: 'verified'
+    fieldHypothesis: 'any Field k'
+    leanDecl:
+      - totalBetti_ge_tirao_general
+      - totalBetti_ge_tirao_center
+    leanFile: 'ForMathlib/Algebra/Lie/Cohomology/TiraoGeneral.lean'
+
+  - id: 'rank-cert'
+    paper: 'LieCohomology'
+    number: 'Cert.'
+    title: 'Zero-extra-axiom kernel rank certificate'
+    latexStatement: 'D = LR,\; UDV = I_r \implies \operatorname{rank}(D) = r'
+    category: 'ForMathlib'
+    status: 'verified'
+    fieldHypothesis: 'Field k'
+    leanDecl:
+      - Matrix.rank_eq_of_cert
+    leanFile: 'ForMathlib/LinearAlgebra/Matrix/RankCert.lean'
+
+  - id: 'plan-gysin-cup'
+    paper: 'Gysin / Hochschild–Serre'
+    number: 'Connecting map'
+    title: 'Gysin connecting homomorphism δ([β]) = −[β ⌣ ω]'
+    latexStatement: '\delta : H^{p-1}(L/I, M) \to H^{p+1}(L/I, M), \quad \delta([\beta]) = -[\beta \smile \omega]'
+    category: 'ForMathlib'
+    status: 'verified'
+    fieldHypothesis: 'CommRing R'
+    leanDecl:
+      - gysin_connecting_eq_cup
+    leanFile: 'ForMathlib/Algebra/Lie/Cohomology/GysinCup.lean'
+
+  - id: 'plan-kunneth'
+    paper: 'Chevalley–Eilenberg (1948)'
+    number: 'Ring & Künneth'
+    title: 'Bundled cohomology ring & Künneth formula'
+    latexStatement: '\dim H^n(L_1 \times L_2, k) = \sum_{p=0}^n \dim H^p(L_1, k)\,\dim H^{n-p}(L_2, k)'
+    category: 'ForMathlib'
+    status: 'verified'
+    fieldHypothesis: 'any Field k'
+    leanDecl:
+      - ceCohomologyQuotScalarCup
+      - finrank_ceCohomology_prod
+    leanFile: 'ForMathlib/Algebra/Lie/Cohomology/Kunneth.lean'

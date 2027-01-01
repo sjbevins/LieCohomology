@@ -107,7 +107,7 @@ const VERIFIED_COMPLETE: FamilyPoint[] = [
   { n: 4, value: 420 },
   { n: 5, value: 9800 },
   { n: 6, value: 452760 },
-  { n: 7, value: 106653472 },
+  { n: 7, value: 41835024 },
 ];
 
 export default function PathAsymptoticsChart() {

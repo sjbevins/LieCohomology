@@ -1,15 +1,27 @@
 ---
 title: Graph Cohomology Atlas
-description: Interactive searchable Atlas for all 18 graphs on ≤ 4 vertices plus P₅, S₄, C₅, House, and P₆.
+description: Interactive searchable Atlas for all 18 graphs on ≤ 4 vertices plus P₅,
+  S₄, C₅, House, and P₆.
 tableOfContents: false
 head:
-  - tag: meta
-    attrs:
-      name: body-class
-      content: mono-wide
+- tag: meta
+  attrs:
+    name: body-class
+    content: mono-wide
 ---
 
 import GraphAtlas from '../../../components/GraphAtlas.tsx';
+
+{/* GENERATED from monograph/examples/graph-atlas.md by scripts/compile_monograph.py */}
+
+<div class="mono-page-actions not-content">
+  <span class="mono-page-actions-label">Portable monograph source</span>
+  <div class="mono-page-actions-links">
+    <a class="mono-dl-btn" href="/LieCohomology/exports/pages/examples-graph-atlas.md" download="examples-graph-atlas.md"><span><span class="mono-dl-full">Download </span>Markdown</span></a>
+    <a class="mono-dl-btn mono-dl-btn-ghost" href="/LieCohomology/exports/LieCohomology-Monograph.tex" download>Full .tex</a>
+    <a class="mono-dl-btn mono-dl-btn-ghost" href="https://github.com/sjbevins/LieCohomology/blob/ai-formalization/monograph/examples/graph-atlas.md" target="_blank" rel="noopener noreferrer">Source ↗</a>
+  </div>
+</div>
 
 Complete exact cohomology invariants over $\mathbb{Q}$ for **all 18 non-isomorphic simple graphs on $\le 4$ vertices**, plus notable 5- and 6-vertex examples ($P_5, S_4, C_5$, House, $P_6$). Every entry is backed by kernel-checked `Matrix.rank_eq_of_cert` Lean 4 theorems and cross-verified by our browser `BigInt` engine.
 

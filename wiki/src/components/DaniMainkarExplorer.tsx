@@ -451,7 +451,7 @@ export default function DaniMainkarExplorer({ baseUrl = '/LieCohomology' }: Prop
                         tabIndex={0}
                         aria-label={`Vertex ${i + 1}`}
                       >
-                        <circle cx={x} cy={y} r={24} fill="transparent" />
+                        <circle cx={x} cy={y} r={30} fill="transparent" />
                         <circle
                           cx={x}
                           cy={y}
@@ -543,7 +543,11 @@ export default function DaniMainkarExplorer({ baseUrl = '/LieCohomology' }: Prop
                       <div className="dm-stat-value">≥ {result.tiraoBound}</div>
                     </div>
                     <div className="dm-stat">
-                      <div className="dm-stat-label">χ(G) / χ_ess(G)</div>
+                      <div className="dm-stat-label">
+                        <span style={{ textTransform: 'none' }}>χ</span>(G) /{' '}
+                        <span style={{ textTransform: 'none' }}>χ</span>
+                        <sub style={{ textTransform: 'none' }}>ess</sub>(G)
+                      </div>
                       <div className="dm-stat-value">
                         {result.euler} / {result.essEuler}
                       </div>
@@ -799,7 +803,7 @@ export default function DaniMainkarExplorer({ baseUrl = '/LieCohomology' }: Prop
                         tabIndex={0}
                         aria-label={`Toggle vertex ${i + 1} in draft hyperedge`}
                       >
-                        <circle cx={x} cy={y} r={24} fill="transparent" />
+                        <circle cx={x} cy={y} r={30} fill="transparent" />
                         <circle
                           cx={x}
                           cy={y}

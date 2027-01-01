@@ -269,8 +269,8 @@ const LITERATURE_MATRIX: LitRow[] = [
 const STATUS_META: Record<LitStatus, { label: string; cls: string }> = {
   verified: { label: '✓ Verified', cls: 'mono-badge-verified' },
   partial: { label: '◐ Partial', cls: 'mono-badge-accent' },
-  roadmap: { label: '◎ Open / Roadmap', cls: 'mono-badge-planned' },
-  adjacent: { label: '○ Context / Adjacent', cls: 'mono-badge-muted' },
+  roadmap: { label: '◎ Roadmap', cls: 'mono-badge-planned' },
+  adjacent: { label: '○ Context', cls: 'mono-badge-muted' },
 };
 
 const TOPIC_LABELS: Record<LitTopic | 'all', string> = {
@@ -399,8 +399,15 @@ export default function LiteratureCoverageMatrix() {
         })}
       </div>
 
+      <div className="viz-swipe-hint" aria-hidden="true">Swipe table →</div>
       <div className="atlas-table-wrap lit-desktop-table">
         <table className="atlas-table lit-table">
+          <colgroup>
+            <col className="lit-col-paper" />
+            <col className="lit-col-status" />
+            <col className="lit-col-results" />
+            <col className="lit-col-lean" />
+          </colgroup>
           <thead>
             <tr>
               <th className="sticky-col">Year &amp; Paper</th>

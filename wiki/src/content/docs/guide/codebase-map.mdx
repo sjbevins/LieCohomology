@@ -1,15 +1,27 @@
 ---
 title: Codebase Map & Module DAG
-description: Interactive dependency explorer and symbol directory for all top-level and submodule Lean 4 files.
+description: Interactive dependency explorer and symbol directory for all top-level
+  and submodule Lean 4 files.
 head:
-  - tag: meta
-    attrs:
-      name: body-class
-      content: mono-wide
+- tag: meta
+  attrs:
+    name: body-class
+    content: mono-wide
 ---
 
 import ModuleGraph from '../../../components/ModuleGraph.tsx';
 import repoStats from '../../../data/repoStats.json';
+
+{/* GENERATED from monograph/guide/codebase-map.md by scripts/compile_monograph.py */}
+
+<div class="mono-page-actions not-content">
+  <span class="mono-page-actions-label">Portable monograph source</span>
+  <div class="mono-page-actions-links">
+    <a class="mono-dl-btn" href="/LieCohomology/exports/pages/guide-codebase-map.md" download="guide-codebase-map.md"><span><span class="mono-dl-full">Download </span>Markdown</span></a>
+    <a class="mono-dl-btn mono-dl-btn-ghost" href="/LieCohomology/exports/LieCohomology-Monograph.tex" download>Full .tex</a>
+    <a class="mono-dl-btn mono-dl-btn-ghost" href="https://github.com/sjbevins/LieCohomology/blob/ai-formalization/monograph/guide/codebase-map.md" target="_blank" rel="noopener noreferrer">Source ↗</a>
+  </div>
+</div>
 
 `LieCohomology` contains **{repoStats.topLevelModules} top-level Lean 4 modules** (**{repoStats.totalModules} modules** total, **{repoStats.totalLoc.toLocaleString()} LOC**) organized into three areas: `ForMathlib/`, `DaniMainkar/`, and `Compute/`. On branch <code>{repoStats.branch}</code>, all **{repoStats.topLevelModules}/{repoStats.topLevelModules} top-level modules** are verified with zero `sorry`.
 
@@ -24,11 +36,11 @@ import repoStats from '../../../data/repoStats.json';
 | Module | Key Declarations | Mathematical Role |
 |---|---|---|
 | `Basic.lean` | `removeTwo`, `cochain`, `interiorProduct`, `lieDeriv`, `ceDifferential` | Arbitrary-degree alternating cochains `L [⋀^Fin n]→ₗ[R] M`, contraction $\iota_x$, Lie derivative $\mathcal{L}_x$, coboundary $d_n$ |
-| `LowDegree.lean` | `cochainZeroEquiv`, `cochainOneEquiv`, `cochainTwoEquiv`, `cochainTwoEquiv_ceDifferential_one`, `ceDifferential_two_eq_d₂₃` | Exact term-for-term compatibility with `Mathlib.Algebra.Lie.Cochain` (`d₁₂`, `d₂₃`) |
-| `CartanMagic.lean` | `interiorProduct_ceDifferential_{zero,succ}`, `lieDeriv_comm_interiorProduct`, `lieDeriv_lie`, `lieDeriv_ceDifferential`, `ceDifferential_comp_ceDifferential`, `ceCochainComplex`, `ceCohomology`, `pullbackHom` | Cartan magic formula, $d^2 = 0$ by induction (no quadruple sums), `ModuleCat` complex, trivial action on $H^\bullet$, functoriality |
-| `Dixmier.lean` | `CodimOneSplitting`, `shiftedIdealComplex`, `dixmierIncl`, `dixmierRes`, `dixmierShortExact`, `dixmier_connecting_eq_lieDeriv` | Codimension-1 ideal short/long exact sequence with connecting map $\delta = \mathcal{L}_X$ |
-| `Gysin.lean` | `CentralLineSplitting`, `interiorProduct_ceDifferential_of_central`, `gysinShortComplex`, `gysinShortExact` | 1-dimensional central ideal short exact sequence linking to `LieAlgebra.Extension.twoCocycleOf` |
-| `CupProduct.lean` | `cupProduct`, `scalarCup`, `interiorProduct_cupProduct`, `lieDeriv_cupProduct`, `ceDifferential_cupProduct`, `scalarCup_comm`, `scalarCup_assoc` | Factorial-free cup product over any `CommRing R` via `AlternatingMap.domCoprod` |
+| `LowDegree.lean` | `cochainZeroEquiv`, `cochainOneEquiv`, `cochainTwoEquiv`, <code>cochainTwoEquiv_<wbr />ceDifferential_<wbr />one</code>, `ceDifferential_two_eq_d₂₃` | Exact term-for-term compatibility with `Mathlib.Algebra.Lie.Cochain` (`d₁₂`, `d₂₃`) |
+| `CartanMagic.lean` | `interiorProduct_ceDifferential_{zero,succ}`, <code>lieDeriv_<wbr />comm_<wbr />interiorProduct</code>, `lieDeriv_lie`, <code>lieDeriv_<wbr />ceDifferential</code>, <code>ceDifferential_<wbr />comp_<wbr />ceDifferential</code>, `ceCochainComplex`, `ceCohomology`, `pullbackHom` | Cartan magic formula, $d^2 = 0$ by induction (no quadruple sums), `ModuleCat` complex, trivial action on $H^\bullet$, functoriality |
+| `Dixmier.lean` | `CodimOneSplitting`, `shiftedIdealComplex`, `dixmierIncl`, `dixmierRes`, `dixmierShortExact`, <code>dixmier_<wbr />connecting_<wbr />eq_<wbr />lieDeriv</code> | Codimension-1 ideal short/long exact sequence with connecting map $\delta = \mathcal{L}_X$ |
+| `Gysin.lean` | `CentralLineSplitting`, <code>interiorProduct_<wbr />ceDifferential_<wbr />of_<wbr />central</code>, `gysinShortComplex`, `gysinShortExact` | 1-dimensional central ideal short exact sequence linking to `LieAlgebra.Extension.twoCocycleOf` |
+| `CupProduct.lean` | `cupProduct`, `scalarCup`, <code>interiorProduct_<wbr />cupProduct</code>, `lieDeriv_cupProduct`, <code>ceDifferential_<wbr />cupProduct</code>, `scalarCup_comm`, `scalarCup_assoc` | Factorial-free cup product over any `CommRing R` via `AlternatingMap.domCoprod` |
 
 ### `ForMathlib/LinearAlgebra/Matrix/`
 
@@ -40,11 +52,11 @@ import repoStats from '../../../data/repoStats.json';
 
 | Module | Key Declarations | Mathematical Role |
 |---|---|---|
-| `Basic.lean` | `OrderedEdge`, `DaniMainkar`, `lowerCentralSeries_two_eq_bot`, `basis`, `isoEquiv`, `lift` | 2-step nilpotent Lie algebra $\mathcal{L}(G)$, basis, functoriality, universal property |
-| `Grading.lean` | `genWeight`, `subsetWeight`, `weightCochain`, `ceDifferential_mem_weightCochain` | Weight grading (vertices wt 1, edges wt 2) preserved by $d$ |
+| `Basic.lean` | `OrderedEdge`, `DaniMainkar`, <code>lowerCentralSeries_<wbr />two_<wbr />eq_<wbr />bot</code>, `basis`, `isoEquiv`, `lift` | 2-step nilpotent Lie algebra $\mathcal{L}(G)$, basis, functoriality, universal property |
+| `Grading.lean` | `genWeight`, `subsetWeight`, `weightCochain`, <code>ceDifferential_<wbr />mem_<wbr />weightCochain</code> | Weight grading (vertices wt 1, edges wt 2) preserved by $d$ |
 | `ExactSeqs.lean` | `vertexDeletedIdeal`, `vertexDeletedSplitting`, `edgeCentralIdeal`, `edgeCentralSplitting`, `quotEdgeEquiv` | Dixmier vertex deletion and Gysin edge deletion |
 | `Examples.lean` | `pathGraphAlg`, `completeGraphAlg`, `cycleGraphAlg`, `pathThree`, `completeThree`, `cycleFour` | Standard graph-family aliases and small concrete examples |
-| `Essential.lean` | `supportCochain`, `essentialCohomology`, `bettiNumber_eq_sum_essential`, `poincarePoly_eq_sum_essential`, `essentialPoincarePoly_sum`, `bettiNumber_mono_of_induce` | Essential cohomology $\mathcal{H}^\bullet(G)$, ABGGLP (2025) decomposition, Euler characteristic |
+| `Essential.lean` | `supportCochain`, `essentialCohomology`, <code>bettiNumber_<wbr />eq_<wbr />sum_<wbr />essential</code>, <code>poincarePoly_<wbr />eq_<wbr />sum_<wbr />essential</code>, <code>essentialPoincarePoly_<wbr />sum</code>, <code>bettiNumber_<wbr />mono_<wbr />of_<wbr />induce</code> | Essential cohomology $\mathcal{H}^\bullet(G)$, ABGGLP (2025) decomposition, Euler characteristic |
 | `Literature.lean` | Hub re-exporting 33 submodules (`Common`, `LowDegree`, `PoincareDuality`, `Symplectic`, `SymplecticHall`, `Rigidity`, `StarGraphs`, `TiraoBound`, `AGGHK`, `AGGHKBounds`, `DegreeThree`, `GraphSolvable`, `Contact`, `ABGGLPExtras`, `MultidegreeGranular`, `MultidegreeStar`, `VicinalAdjoint`, `QSATDictionary`, …) | Low degrees, duality, symplectic/contact, rigidity, stars `S_n`, Tirao bound, AGGHK bounds, HMP granularity, Menet forms/cocycles, QSAT dictionary |
 | `Hypergraph.lean` | Hub re-exporting 19 submodules (incl. `DisjointUnionSign`, `DisjointUnion`) | Aldi–Bevins (2024) 2-step nilpotent $L_\infty$-algebras, rigidity, SDR symplectic, vertex-deletion LES, low degrees, Erratum #3, and disjoint-union Künneth |
 | `PathGraphs.lean` | Hub re-exporting 15 submodules (`Defs`, `Exterior`, `Diff`, `TopSplit`, `Bridge`, `Operators`, `EssDixmier`, `OperatorRelations`, `OpDInjective`, `EssRecursion`, `EssPoly`, `TotalPoly`, `Arocha`, `Asymptotics`, `SaddlePoint`) | Complete `arXiv:2611.17014v2` Sections 3–6, Arocha independent sets, asymptotics, and Theorem 6.4 saddle-point limit over any `[Field k]` |

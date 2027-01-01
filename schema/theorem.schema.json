@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sjbevins/LieCohomology/blob/ai-formalization/schema/theorem.schema.json",
+  "title": "LieCohomology theorem registry file (theorems/*.yml)",
+  "description": "One YAML file of the modular theorem registry. scripts/compile_monograph.py merges every theorems/*.yml (alphabetical file order, entry order preserved) into wiki/src/data/theorems.ts; scripts/audit_lean_pr.py --all checks that every leanDecl resolves in the compiled Lean library with standard axioms only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["theorems"],
+  "properties": {
+    "theorems": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/theorem" }
+    }
+  },
+  "$defs": {
+    "theorem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "paper", "number", "title", "latexStatement", "category", "status", "fieldHypothesis"],
+      "properties": {
+        "id": {
+          "description": "Globally unique kebab-case id, referenced from monograph pages as :::theorem{id=\"...\"}.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "paper": { "description": "Source citation, e.g. 'Dixmier (1955)' or 'arXiv:2611.17014v2'.", "type": "string", "minLength": 1 },
+        "number": { "description": "Statement number in the source, e.g. 'Thm. 3.10'.", "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "latexStatement": { "description": "KaTeX-compatible LaTeX statement (no surrounding $).", "type": "string", "minLength": 1 },
+        "category": {
+          "enum": [
+            "ForMathlib",
+            "Classical & Dani–Mainkar",
+            "Essential (ABGGLP 2025)",
+            "Path Graphs (2611.17014v2)",
+            "Hypergraphs (Aldi–Bevins 2024)",
+            "Upcoming Roadmap"
+          ]
+        },
+        "status": { "enum": ["verified", "planned"] },
+        "fieldHypothesis": { "description": "Ground ring/field hypothesis, e.g. 'any Field k', 'CharZero k₀'.", "type": "string", "minLength": 1 },
+        "leanDecl": {
+          "description": "Lean declaration names (full or namespace-suffix) that formalize the statement.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[^\\s,]+$" }
+        },
+        "leanFile": {
+          "description": "Path relative to LieCohomology/, e.g. 'DaniMainkar/PathGraphs/EssRecursion.lean'.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_/]+\\.lean$"
+        },
+        "phase": { "description": "Roadmap phase for planned entries.", "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "verified" } } },
+          "then": { "required": ["leanDecl", "leanFile"] }
+        }
+      ]
+    }
+  }
+}

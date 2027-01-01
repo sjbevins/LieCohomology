@@ -1,0 +1,229 @@
+# yaml-language-server: $schema=../schema/theorem.schema.json
+# Path graphs: arXiv:2611.17014v2, Sections 3–6.
+# Compiled by scripts/compile_monograph.py into wiki/src/data/theorems.ts.
+# Every leanDecl must resolve in the compiled library (scripts/audit_lean_pr.py --all).
+
+theorems:
+  - id: 'pg-thm310'
+    paper: 'arXiv:2611.17014v2'
+    number: 'Thm. 3.10'
+    title: 'Coupled (p, q, r, t) essential recursion'
+    latexStatement: '\beta_k(P_n) = p_{n,k} + q_{n,k} + r_{n,k} + t_{n,k}'
+    category: 'Path Graphs (2611.17014v2)'
+    status: 'verified'
+    fieldHypothesis: 'any Field k'
+    leanDecl:
+      - pathPQRT
+      - pathEssBettiRec
+      - pathEssBetti_eq_rec
+    leanFile: 'DaniMainkar/PathGraphs/EssRecursion.lean'
+
+  - id: 'pg-lem41'
+    paper: 'arXiv:2611.17014v2'
+    number: 'Lem. 4.1'
+    title: 'Scalar recursion for β_{n,k} (n, k ≥ 4)'
+    latexStatement: '\beta_{n,k} = \beta_{n-1,k-2} + 3\beta_{n-2,k-2} + \beta_{n-2,k-3} + \beta_{n-3,k-2} + \beta_{n-3,k-3}'
+    category: 'Path Graphs (2611.17014v2)'
+    status: 'verified'
+    fieldHypothesis: 'any Field k'
+    leanDecl:
+      - pathEssBetti_rec_scalar
+    leanFile: 'DaniMainkar/PathGraphs/EssPoly.lean'
+
+  - id: 'pg-lem42'
+    paper: 'arXiv:2611.17014v2'
+    number: 'Lem. 4.2'
+    title: 'Essential Poincaré polynomial recursion'
+    latexStatement: '\beta_n(x) = x^2\beta_{n-1}(x) + x^2(3+x)\beta_{n-2}(x) + x^2(1+x)\beta_{n-3}(x)'
+    category: 'Path Graphs (2611.17014v2)'
+    status: 'verified'
+    fieldHypothesis: 'any Field k'
+    leanDecl:
+      - pathEssPolyRec
+      - pathEssPoincarePoly_rec
+    leanFile: 'DaniMainkar/PathGraphs/EssPoly.lean'
+
+  - id: 'pg-thm43'
+    paper: 'arXiv:2611.17014v2'
+    number: 'Thm. 4.3'
+    title: 'Explicit essential Poincaré polynomial via Θ_ℓ(x)'
+    latexStatement: '\beta_{n+1}(x) = x\Theta_n(x) + 2x^2\Theta_{n-1}(x) + x^2(1+x)\Theta_{n-2}(x)'
+    category: 'Path Graphs (2611.17014v2)'
+    status: 'verified'
+    fieldHypothesis: 'any Field k'
+    leanDecl:
+      - thetaPoly
+      - pathEssPoincarePoly_explicit
+    leanFile: 'DaniMainkar/PathGraphs/EssPoly.lean'
+
+  - id: 'pg-lem52'
+    paper: 'arXiv:2611.17014v2'
+    number: 'Lem. 5.2'
+    title: 'Path convolution identity'
+    latexStatement: 'b_n(x) = \beta_n(x) + \sum_{j=1}^n \beta_{n-j}(x)\,b_{j-1}(x)'
+    category: 'Path Graphs (2611.17014v2)'
+    status: 'verified'
+    fieldHypothesis: 'any Field k'
+    leanDecl:
+      - pathPoincarePoly_convolution
+    leanFile: 'DaniMainkar/PathGraphs/TotalPoly.lean'
+
+  - id: 'pg-lem53'
+    paper: 'arXiv:2611.17014v2'
+    number: 'Lem. 5.3'
+    title: 'Total Poincaré polynomial recurrence'
+    latexStatement: 'b_{n+2}(x) = (1+x^2)b_{n+1}(x) + x(1+x)^2 b_n(x)'
+    category: 'Path Graphs (2611.17014v2)'
+    status: 'verified'
+    fieldHypothesis: 'any Field k'
+    leanDecl:
+      - pathPolyRec
+      - pathPoincarePoly_rec
+    leanFile: 'DaniMainkar/PathGraphs/TotalPoly.lean'
+
+  - id: 'pg-thm54'
+    paper: 'arXiv:2611.17014v2'
+    number: 'Thm. 5.4'
+    title: 'Explicit total Poincaré polynomial via Ψ_ℓ(x)'
+    latexStatement: 'b_{n+1}(x) = (1+x)\bigl(\Psi_n(x) + x\Psi_{n-1}(x)\bigr)'
+    category: 'Path Graphs (2611.17014v2)'
+    status: 'verified'
+    fieldHypothesis: 'any Field k'
+    leanDecl:
+      - psiPoly
+      - pathPoincarePoly_explicit
+    leanFile: 'DaniMainkar/PathGraphs/TotalPoly.lean'
+
+  - id: 'pg-prop56'
+    paper: 'arXiv:2611.17014v2'
+    number: 'Prop. 5.6'
+    title: 'Strict unimodality of path Betti numbers'
+    latexStatement: 'b_{n, p-1} < b_{n, p} \quad (1 \le p \le n - 1)'
+    category: 'Path Graphs (2611.17014v2)'
+    status: 'verified'
+    fieldHypothesis: 'any Field k'
+    leanDecl:
+      - pathBetti_unimodal
+    leanFile: 'DaniMainkar/PathGraphs/TotalPoly.lean'
+
+  - id: 'pg-thm61'
+    paper: 'arXiv:2611.17014v2'
+    number: 'Thm. 6.1'
+    title: 'Exact Fibonacci formula for total Betti numbers'
+    latexStatement: 'b(P_n, 1) = 2^{n-1} F_{n+2}'
+    category: 'Path Graphs (2611.17014v2)'
+    status: 'verified'
+    fieldHypothesis: 'any Field k'
+    leanDecl:
+      - pathTotalBetti_eq_fib
+    leanFile: 'DaniMainkar/PathGraphs/TotalPoly.lean'
+
+  - id: 'pg-cor63'
+    paper: 'arXiv:2611.17014v2'
+    number: 'Cor. 6.3'
+    title: 'Sharp diameter lower bound on all connected graphs'
+    latexStatement: 'b(G, 1) \ge 2^{\operatorname{diam}(G)} F_{\operatorname{diam}(G)+3}'
+    category: 'Path Graphs (2611.17014v2)'
+    status: 'verified'
+    fieldHypothesis: 'any Field k'
+    leanDecl:
+      - totalBetti_ge_diam_fib
+    leanFile: 'DaniMainkar/PathGraphs/TotalPoly.lean'
+
+  - id: 'plan-cor44'
+    paper: 'arXiv:2611.17014v2'
+    number: 'Cor. 4.4'
+    title: 'Order of vanishing of essential polynomials βₙ(x)'
+    latexStatement: '\beta_{3r+1}(x) = x^{2r+1} + \cdots,\; \beta_{3r+2}(x) = (3r+2)x^{2r+2} + \cdots'
+    category: 'Path Graphs (2611.17014v2)'
+    status: 'verified'
+    fieldHypothesis: 'any Field k'
+    leanDecl:
+      - pathEssPoincarePoly_vanishing_order
+    leanFile: 'DaniMainkar/PathGraphs/Asymptotics.lean'
+
+  - id: 'plan-prop51'
+    paper: 'arXiv:2611.17014v2; Arocha (1984)'
+    number: 'Prop. 5.1'
+    title: 'Independent-set composition formula for bₙ(x)'
+    latexStatement: 's_k(P_n) = \binom{n-k+1}{k}, \quad b_n(x) = \sum \prod \beta(P_{n_i}, x)'
+    category: 'Path Graphs (2611.17014v2)'
+    status: 'verified'
+    fieldHypothesis: 'any Field k'
+    leanDecl:
+      - card_indepSet_pathGraph
+      - pathPoincarePoly_eq_sum_runs
+    leanFile: 'DaniMainkar/PathGraphs/Arocha.lean'
+
+  - id: 'pg-gf-ess'
+    paper: 'arXiv:2611.17014v2'
+    number: 'Thm. 4.3 (GF)'
+    title: 'Rational generating function for essential path polynomials'
+    latexStatement: '\sum_{n \ge 1} \beta_n(x) t^n = \frac{xt + (2x^2+x^3)t^2 - x^3 t^3}{1 - x^2 t - x^2(3+x)t^2 - x^2(1+x)t^3}'
+    category: 'Path Graphs (2611.17014v2)'
+    status: 'verified'
+    fieldHypothesis: 'any Field k'
+    leanDecl:
+      - pathEssPoincarePoly_gf
+    leanFile: 'DaniMainkar/PathGraphs/Asymptotics.lean'
+
+  - id: 'pg-gf-tot'
+    paper: 'arXiv:2611.17014v2'
+    number: 'Thm. 5.4 (GF)'
+    title: 'Rational generating function for total path polynomials'
+    latexStatement: '\sum_{n \ge 0} b_n(x) t^n = \frac{1 + xt}{1 - (1+x^2)t - x(1+x)^2 t^2}'
+    category: 'Path Graphs (2611.17014v2)'
+    status: 'verified'
+    fieldHypothesis: 'any Field k'
+    leanDecl:
+      - pathPoincarePoly_gf
+    leanFile: 'DaniMainkar/PathGraphs/Asymptotics.lean'
+
+  - id: 'plan-thm55'
+    paper: 'arXiv:2611.17014v2'
+    number: 'Thm. 5.5'
+    title: 'Binet-style algebraic formula for bₙ(x)'
+    latexStatement: 'b_n(x) = \frac{1+x}{\delta(x)}\bigl((\psi_+^n - \psi_-^n) + x(\psi_+^{n-1} - \psi_-^{n-1})\bigr)'
+    category: 'Path Graphs (2611.17014v2)'
+    status: 'verified'
+    fieldHypothesis: 'any Field k (over ℝ)'
+    leanDecl:
+      - pathPoincarePoly_binet
+    leanFile: 'DaniMainkar/PathGraphs/Asymptotics.lean'
+
+  - id: 'pg-asymp-61'
+    paper: 'arXiv:2611.17014v2'
+    number: 'Thm. 6.1 (Asymp.)'
+    title: 'Exact asymptotic growth of total path Betti numbers'
+    latexStatement: 'b(P_n, 1) \sim \frac{5 + 3\sqrt{5}}{10}\,(1 + \sqrt{5})^n'
+    category: 'Path Graphs (2611.17014v2)'
+    status: 'verified'
+    fieldHypothesis: 'any Field k (over ℝ)'
+    leanDecl:
+      - pathTotalBetti_asymptotic
+    leanFile: 'DaniMainkar/PathGraphs/Asymptotics.lean'
+
+  - id: 'pg-tirao-gap'
+    paper: 'arXiv:2611.17014v2'
+    number: 'Rem. 6.2'
+    title: 'Exponential gap between b(Pₙ, 1) and the Tirao bound'
+    latexStatement: '\frac{1 + \sqrt{5}}{2} > 1,\quad \frac{b(P_n, 1)}{2^{2n-2}} \to 0'
+    category: 'Path Graphs (2611.17014v2)'
+    status: 'verified'
+    fieldHypothesis: 'any Field k (over ℝ)'
+    leanDecl:
+      - one_lt_path_tirao_gap
+      - pathTotalBetti_tirao_ratio_tendsto
+    leanFile: 'DaniMainkar/PathGraphs/Asymptotics.lean'
+
+  - id: 'path-thm64'
+    paper: 'arXiv:2611.17014v2'
+    number: 'Thm. 6.4'
+    title: 'Saddle-point asymptotics for bₙ₊ₖ(Pₙ)'
+    latexStatement: 'b_{n+k}(P_n) \sim \sqrt{\frac{5 + 3\sqrt{5}}{40\pi n}}\, (1 + \sqrt{5})^n'
+    category: 'Path Graphs (2611.17014v2)'
+    status: 'verified'
+    fieldHypothesis: 'any Field k'
+    leanDecl:
+      - pathBetti_saddlePoint_asymptotic
+    leanFile: 'DaniMainkar/PathGraphs/SaddlePoint.lean'

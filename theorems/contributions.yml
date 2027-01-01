@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=../schema/theorem.schema.json
+# Community contributions (drop-in; add your entries below).
+# Compiled by scripts/compile_monograph.py into wiki/src/data/theorems.ts.
+# Every leanDecl must resolve in the compiled library (scripts/audit_lean_pr.py --all).
+
+theorems: []

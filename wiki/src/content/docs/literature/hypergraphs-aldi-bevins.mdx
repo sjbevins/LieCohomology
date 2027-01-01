@@ -1,10 +1,22 @@
 ---
 title: Hypergraphs & L∞-Algebras (Aldi–Bevins 2024)
-description: Companion guide to the Lean 4 formalization of 2-step nilpotent L∞-algebras of finite simple hypergraphs (arXiv:2212.13608), including Erratum #3 on Prop. 28.
+description: Companion guide to the Lean 4 formalization of 2-step nilpotent L∞-algebras
+  of finite simple hypergraphs (arXiv:2212.13608), including Erratum
 ---
 
 import TheoremBox from '../../../components/TheoremBox.astro';
 import ExactSequenceDiagram from '../../../components/ExactSequenceDiagram.tsx';
+
+{/* GENERATED from monograph/literature/hypergraphs-aldi-bevins.md by scripts/compile_monograph.py */}
+
+<div class="mono-page-actions not-content">
+  <span class="mono-page-actions-label">Portable monograph source</span>
+  <div class="mono-page-actions-links">
+    <a class="mono-dl-btn" href="/LieCohomology/exports/pages/literature-hypergraphs-aldi-bevins.md" download="literature-hypergraphs-aldi-bevins.md"><span><span class="mono-dl-full">Download </span>Markdown</span></a>
+    <a class="mono-dl-btn mono-dl-btn-ghost" href="/LieCohomology/exports/LieCohomology-Monograph.tex" download>Full .tex</a>
+    <a class="mono-dl-btn mono-dl-btn-ghost" href="https://github.com/sjbevins/LieCohomology/blob/ai-formalization/monograph/literature/hypergraphs-aldi-bevins.md" target="_blank" rel="noopener noreferrer">Source ↗</a>
+  </div>
+</div>
 
 This page is the companion guide to **M. Aldi and S. Bevins**, *2-step nilpotent $L_\infty$-algebras and Hypergraphs*, *J. Pure Appl. Algebra* **228**(6) (2024), 107593 ([`arXiv:2212.13608`](https://arxiv.org/abs/2212.13608)), and its verified Lean 4 formalization under [`LieCohomology/Hypergraph/`](https://github.com/sjbevins/LieCohomology/tree/ai-formalization/LieCohomology/Hypergraph) (**17 submodules** re-exported by [`Hypergraph.lean`](https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Hypergraph.lean), **10,345 LOC**, zero `sorry`, standard axioms only).
 
@@ -91,7 +103,7 @@ $$
 E = \bigl\{\{0,1\},\; \{0,2\},\; \{1,2\},\; \{2,3\},\; \{1,3\},\; \{3,4,5\}\bigr\}.
 $$
 
-Here $\lvert V \rvert + \lvert E \rvert = 6 + 6 = 12$ is even, yet $L(G)$ admits **no** symplectic form over any field (`example9_not_hasHyperSymplecticForm`): the $5$-edge subset $F = \{\{0,1\},\{0,2\},\{1,2\},\{2,3\},\{1,3\}\}$ has neighborhood $N(F) = \{0,1,2,3\}$ of size $4 < 5$, violating Hall's condition (`example9_not_hasHyperSDR`).
+Here $\lvert V \rvert + \lvert E \rvert = 6 + 6 = 12$ is even, yet $L(G)$ admits **no** symplectic form over any field (<code>example9_<wbr />not_<wbr />hasHyperSymplecticForm</code>): the $5$-edge subset $F = \{\{0,1\},\{0,2\},\{1,2\},\{2,3\},\{1,3\}\}$ has neighborhood $N(F) = \{0,1,2,3\}$ of size $4 < 5$, violating Hall's condition (<code>example9_<wbr />not_<wbr />hasHyperSDR</code>).
 
 ---
 
@@ -111,13 +123,13 @@ produces the abstract deleted-vertex exact sequence and proves that cohomology r
 <TheoremBox
   kind="Lemma"
   title="Deleted-Vertex Long Exact Sequence"
-  citation="Aldi–Bevins 2024, Lem. 13 & Ex. 15"
+  citation="Aldi–Bevins 2024, Lem. 13 &amp; Ex. 15"
   status="verified"
   hypothesis="Field k / CharZero k"
-  leanDecl="hyperDeletedData, hyperSingletonData, hyperCohomologyEquivOfSingletonEdge"
+  leanDecl="hyperCohomologyEquivOfSingletonEdge"
   leanFile="Hypergraph/SingletonCohom.lean"
 >
-  For any vertex $v \in V$ and deleted subcomplex $D^\bullet = \operatorname{im}(\theta_v \Delta_v)$, there is a long exact sequence over any field $k$:
+  For any vertex $v \in V$ and deleted subcomplex $D^\bullet = \operatorname{im}(\theta_v \Delta_v)$ (`hyperDeletedData`, `hyperSingletonData` in `Hypergraph/Cohomology.lean`), there is a long exact sequence over any field $k$:
 
   $$
   \cdots \longrightarrow H^{p-1}(D) \xrightarrow{\;\delta\;} H^{p-1}(D) \xrightarrow{\;\Delta_v\;} H^p(L(G)) \xrightarrow{\;P\;} H^p(D) \xrightarrow{\;\delta\;} H^p(D) \longrightarrow \cdots
@@ -144,22 +156,32 @@ produces the abstract deleted-vertex exact sequence and proves that cohomology r
 
 <TheoremBox
   kind="Proposition"
-  title="Zeroth and First Betti Numbers"
-  citation="Aldi–Bevins 2024, Props. 20 & 27"
+  title="Zeroth Betti Number"
+  citation="Aldi–Bevins 2024, Prop. 20"
   status="verified"
   hypothesis="CharZero k"
-  leanDecl="hyperBetti_zero, hyperBetti_one_add_card_oneEdges"
-  leanFile="Hypergraph/LowDegree.lean & SingletonCohom.lean"
+  leanDecl="hyperBetti_zero, hyperBetti_zero_of_no_singleton"
+  leanFile="Hypergraph/LowDegree.lean"
+>
+  For every finite simple hypergraph $G$ over a field of characteristic $0$, $b_0(G) = 1$. When $G$ has no $1$-edges (`E_1 = ∅`), $b_0(G) = 1$ holds over **every field $k$**.
+</TheoremBox>
+
+<TheoremBox
+  kind="Proposition"
+  title="First Betti Number"
+  citation="Aldi–Bevins 2024, Prop. 27"
+  status="verified"
+  hypothesis="CharZero k"
+  leanDecl="hyperBetti_one_add_card_oneEdges, hyperBetti_one_of_no_singleton"
+  leanFile="Hypergraph/SingletonCohom.lean"
 >
   For every finite simple hypergraph $G$ over a field of characteristic $0$:
 
   $$
-  b_0(G) = 1,
-  \qquad
   b_1(G) + \lvert E_1(G) \rvert = \lvert V(G) \rvert + \bigl\lvert \{ e \in E_2(G) : \exists w \in e,\; \{w\} \in E_1(G) \} \bigr\rvert.
   $$
 
-  When $G$ has no $1$-edges (`E_1 = ∅`), $b_0(G) = 1$ (`hyperBetti_zero_of_no_singleton`) and $b_1(G) = \lvert V(G) \rvert$ (`hyperBetti_one_of_no_singleton`) hold over **every field $k$**.
+  When $G$ has no $1$-edges (`E_1 = ∅`), $b_1(G) = \lvert V(G) \rvert$ (`hyperBetti_one_of_no_singleton`) holds over **every field $k$**.
 </TheoremBox>
 
 <TheoremBox
@@ -211,11 +233,11 @@ produces the abstract deleted-vertex exact sequence and proves that cohomology r
 
 ### Worked Examples (Examples 21, 22, 29)
 
-- **Example 21 (`hyperBetti_singleEdge_even`, `hyperBetti_singleEdge_odd` in `SingleEdge.lean`):** For the single-edge hypergraph on $m \ge 2$ vertices:
+- **Example 21 (<code>hyperBetti_<wbr />singleEdge_<wbr />even</code>, <code>hyperBetti_<wbr />singleEdge_<wbr />odd</code> in `SingleEdge.lean`):** For the single-edge hypergraph on $m \ge 2$ vertices:
   - If $m$ is **even** ($x_e^*$ exterior, degree $m - 1$), $b_p$ equals $\binom{m}{p}$ for $p < m$ and $\binom{m}{p - m + 1}$ for $m \le p \le 2m - 1$ over every field $k$ (e.g., $e_4$: $(1, 4, 6, 4, 4, 6, 4, 1)$).
   - If $m$ is **odd** ($x_e^*$ polynomial, degree $m - 1$), $b_p = \binom{m}{((p - 1) \bmod (m - 1)) + 1}$ for all $p \ge 1$ over characteristic $0$ (e.g., $e_3$: $b_p = 3$ for all $p \ge 1$).
-- **Example 22 (`hyperBetti_delete_isolated_singleton` in `SingletonCohom.lean`):** Deleting an isolated singleton edge $\{v\}$ (a vertex participating in no edge of size $\ge 2$) leaves all $L_\infty$-Betti numbers invariant over characteristic $0$.
-- **Example 29 (`hyperBetti_completeUniform`):** For the complete $r$-uniform hypergraph $K_n^{(r)}$ with $r \ge 2$, over every field $k$:
+- **Example 22 (<code>hyperBetti_<wbr />delete_<wbr />isolated_<wbr />singleton</code> in `SingletonCohom.lean`):** Deleting an isolated singleton edge $\{v\}$ (a vertex participating in no edge of size $\ge 2$) leaves all $L_\infty$-Betti numbers invariant over characteristic $0$.
+- **Example 29 (<code>hyperBetti_<wbr />completeUniform</code>):** For the complete $r$-uniform hypergraph $K_n^{(r)}$ with $r \ge 2$, over every field $k$:
 
   $$
   b_r\!\bigl(K_n^{(r)}\bigr) = r \binom{n + 1}{r + 1}.
@@ -233,19 +255,19 @@ All **18 verified Hypergraph modules** (hub + 17 submodules, 10,345 LOC, 0 `sorr
 |---|---:|---|
 | [`Hypergraph.lean`](https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Hypergraph.lean) | 48 | Hub module re-exporting all 17 submodules |
 | [`Basic.lean`](https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Hypergraph/Basic.lean) | 838 | `SimpleHypergraph`, `HypergraphIso`, `DaniMainkarHypergraph`, `LInfEquiv`, `ofSimpleGraph`, `completeUniform`, `singleEdge`, `deleteVertex`, `equivDaniMainkar` |
-| [`MaurerCartan.lean`](https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Hypergraph/MaurerCartan.lean) | 646 | `MCMonomial`, `MCCochain`, `mcDiff`, `mcDiff_comp_mcDiff`, `HyperCohomology`, `hyperBetti`, `moduleFinite_hyperCohomology_of_no_singleton` |
+| [`MaurerCartan.lean`](https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Hypergraph/MaurerCartan.lean) | 646 | `MCMonomial`, `MCCochain`, `mcDiff`, `mcDiff_comp_mcDiff`, `HyperCohomology`, `hyperBetti`, <code>moduleFinite_<wbr />hyperCohomology_<wbr />of_<wbr />no_<wbr />singleton</code> |
 | [`MaurerCartanOps.lean`](https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Hypergraph/MaurerCartanOps.lean) | 548 | `mcMulVert` ($\Delta_v$), `mcContractVert` ($\theta_v$), `mcMulSingletonEdge` ($\varphi_v$) and the 6 exact-sequence operator identities |
 | [`PointwiseOps.lean`](https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Hypergraph/PointwiseOps.lean) | 195 | Pointwise formulas `mcDiff_apply`, `hyperProj_apply`, `mcContractVert_apply` |
 | [`RigidityDeriv.lean`](https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Hypergraph/RigidityDeriv.lean) | 866 | `IsHyperDeriv`, `hyperDerivAlg`, `HyperTwinClass`, `HyperBlockAlg` over any field $k$ |
-| [`Rigidity.lean`](https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Hypergraph/Rigidity.lean) | 591 | `hypergraph_iso_iff_lInfEquiv` (Thm. 7 over every field $k$) |
-| [`Symplectic.lean`](https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Hypergraph/Symplectic.lean) | 832 | `HasHyperSDR`, `hasHyperSymplecticForm_iff` (Thm. 13), `hasHyperSymplecticForm_ofSimpleGraph_iff`, `example9Hypergraph` |
-| [`GraphBridge.lean`](https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Hypergraph/GraphBridge.lean) | 880 | `hyperBetti_ofSimpleGraph_eq_bettiNumber` |
+| [`Rigidity.lean`](https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Hypergraph/Rigidity.lean) | 591 | <code>hypergraph_<wbr />iso_<wbr />iff_<wbr />lInfEquiv</code> (Thm. 7 over every field $k$) |
+| [`Symplectic.lean`](https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Hypergraph/Symplectic.lean) | 832 | `HasHyperSDR`, <code>hasHyperSymplecticForm_<wbr />iff</code> (Thm. 13), <code>hasHyperSymplecticForm_<wbr />ofSimpleGraph_<wbr />iff</code>, `example9Hypergraph` |
+| [`GraphBridge.lean`](https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Hypergraph/GraphBridge.lean) | 880 | <code>hyperBetti_<wbr />ofSimpleGraph_<wbr />eq_<wbr />bettiNumber</code> |
 | [`GradedCohom.lean`](https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Hypergraph/GradedCohom.lean) | 79 | `GradedCohom`, `GradedCohom.congr` |
-| [`ExactSeq.lean`](https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Hypergraph/ExactSeq.lean) | 879 | `GradedDeletedData`, `GradedSingletonData`, Lemma 13, `connectingCohom_ker_pow_le_range`, `totalCohomEquivKerConnecting`, `kerPolyDerivAddEquiv` |
+| [`ExactSeq.lean`](https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Hypergraph/ExactSeq.lean) | 879 | `GradedDeletedData`, `GradedSingletonData`, Lemma 13, <code>connectingCohom_<wbr />ker_<wbr />pow_<wbr />le_<wbr />range</code>, `totalCohomEquivKerConnecting`, `kerPolyDerivAddEquiv` |
 | [`ConeKernel.lean`](https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Hypergraph/ConeKernel.lean) | 390 | `totalCohomEquivKerConn`, Weyl exponential identities, cone-kernel reduction |
 | [`ConstTerm.lean`](https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Hypergraph/ConstTerm.lean) | 325 | `ConstTermData`, `kerConnEquivConst`, `totalCohomEquivConstCohom` |
 | [`SliceComplex.lean`](https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Hypergraph/SliceComplex.lean) | 767 | `constSubHyper`, `constDiffHyper`, `deletedDiff_embedSlice`, `constCohomEquivProd` |
 | [`Cohomology.lean`](https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Hypergraph/Cohomology.lean) | 791 | `hyperDeletedData`, `hyperSingletonData` (Example 15 vertex-deletion instantiation) |
-| [`SingletonCohom.lean`](https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Hypergraph/SingletonCohom.lean) | 451 | `constTermDataHyper`, `hyperCohomologyEquivOfSingletonEdge`, `hyperCohomology_finite` (Thm. 16), `hyperBetti_delete_isolated_singleton` (Ex. 22), `hyperBetti_one_of_no_singleton`, `hyperBetti_one_add_card_oneEdges` (Prop. 27) |
-| [`LowDegree.lean`](https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Hypergraph/LowDegree.lean) | 781 | `nuCount`, `hyperBetti_zero` (Prop. 20), `hyperBetti_of_lt_minEdgeCard` (Prop. 25), `hyperBetti_minEdgeCard` (corrected Prop. 28 / Erratum #3), `hyperBetti_completeUniform` (Ex. 29) |
-| [`SingleEdge.lean`](https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Hypergraph/SingleEdge.lean) | 438 | `hyperBetti_singleEdge_even`, `hyperBetti_singleEdge_odd` (Ex. 21) |
+| [`SingletonCohom.lean`](https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Hypergraph/SingletonCohom.lean) | 451 | `constTermDataHyper`, `hyperCohomologyEquivOfSingletonEdge`, `hyperCohomology_finite` (Thm. 16), <code>hyperBetti_<wbr />delete_<wbr />isolated_<wbr />singleton</code> (Ex. 22), <code>hyperBetti_<wbr />one_<wbr />of_<wbr />no_<wbr />singleton</code>, <code>hyperBetti_<wbr />one_<wbr />add_<wbr />card_<wbr />oneEdges</code> (Prop. 27) |
+| [`LowDegree.lean`](https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Hypergraph/LowDegree.lean) | 781 | `nuCount`, `hyperBetti_zero` (Prop. 20), <code>hyperBetti_<wbr />of_<wbr />lt_<wbr />minEdgeCard</code> (Prop. 25), `hyperBetti_minEdgeCard` (corrected Prop. 28 / Erratum #3), <code>hyperBetti_<wbr />completeUniform</code> (Ex. 29) |
+| [`SingleEdge.lean`](https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Hypergraph/SingleEdge.lean) | 438 | <code>hyperBetti_<wbr />singleEdge_<wbr />even</code>, <code>hyperBetti_<wbr />singleEdge_<wbr />odd</code> (Ex. 21) |
