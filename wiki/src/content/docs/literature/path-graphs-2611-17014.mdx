@@ -4,6 +4,7 @@ description: Complete companion guide to the verified Lean 4 formalization of pa
 ---
 
 import TheoremBox from '../../../components/TheoremBox.astro';
+import PathAsymptoticsChart from '../../../components/PathAsymptoticsChart.tsx';
 
 This page is a structured companion to **Aldi, Bevins, Chatzitheodoridis, Da Silva, Frias, and Mejía Gómez**, *Poincaré polynomials of nilmanifolds associated with path graphs*, [`arXiv:2611.17014v2`](https://arxiv.org/abs/2611.17014), and its **verified Lean 4 formalization** in `LieCohomology/DaniMainkar/PathGraphs.lean` (15 submodules: `Defs`, `Exterior`, `Diff`, `TopSplit`, `Bridge`, `Operators`, `EssDixmier`, `OperatorRelations`, `OpDInjective`, `EssRecursion`, `EssPoly`, `TotalPoly`, `Arocha`, `Asymptotics`, and `SaddlePoint`).
 
@@ -143,6 +144,8 @@ With $H_n^k := H^k(P_n)$ and $H_0^\bullet := \operatorname{span}([1])$:
 </TheoremBox>
 
 ## 5. Total Cohomology, Diameter Bound, & Remaining Results (§6)
+
+<PathAsymptoticsChart client:load />
 
 <TheoremBox
   kind="Theorem"

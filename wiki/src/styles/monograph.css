@@ -69,6 +69,15 @@
   --svg-label: #FAF8F3;
   --svg-canvas-bg: #FCFBF7;
 
+  /* Cohesive data visualization palette (Light: Warm Archival Paper) */
+  --chart-primary: #1B4D89;
+  --chart-secondary: #B85C1C;
+  --chart-tertiary: #176642;
+  --chart-quaternary: #6E569E;
+  --chart-accent: #A43333;
+  --chart-muted: #8A8375;
+  --chart-grid: rgba(160, 148, 128, 0.34);
+
   /* Starlight token overrides */
   --sl-color-white: #1A1916;
   --sl-color-gray-1: #2F2D27;
@@ -136,6 +145,15 @@
   --svg-node-ring: #121821;
   --svg-label: #F6F4EE;
   --svg-canvas-bg: #0E131B;
+
+  /* Cohesive data visualization palette (Dark: OLED Editorial Slate) */
+  --chart-primary: #7AB4F5;
+  --chart-secondary: #F4A261;
+  --chart-tertiary: #4ADE98;
+  --chart-quaternary: #B69CF2;
+  --chart-accent: #F28B82;
+  --chart-muted: #6C788B;
+  --chart-grid: rgba(144, 156, 172, 0.18);
 
   /* Starlight token overrides */
   --sl-color-white: #ECE8DF;
@@ -2244,4 +2262,1004 @@ starlight-tabs [role='tablist'] {
 starlight-tabs [role='tab'][aria-selected='true'] {
   border-bottom-color: var(--mono-accent);
   color: var(--mono-accent);
+}
+
+/* ==========================================================================
+   Track C — Holistic Elevation, Interactive Charts, Exact Sequences,
+   Literature Coverage Matrix & Cohomology Ring Database
+   ========================================================================== */
+
+.mono-badge-accent {
+  color: var(--mono-accent);
+  background: var(--mono-accent-soft);
+  border-color: var(--mono-accent-border);
+}
+
+.mono-hero {
+  position: relative;
+  background:
+    radial-gradient(ellipse 68% 58% at 12% 0%, var(--mono-accent-soft), transparent 70%),
+    radial-gradient(ellipse 46% 42% at 92% 18%, var(--mono-verified-bg), transparent 75%);
+  border-radius: var(--mono-radius-lg);
+  padding: clamp(1.8rem, 4.8vw, 3.5rem) clamp(1rem, 2.5vw, 2rem) clamp(1.75rem, 3.8vw, 2.6rem);
+  border: 1px solid var(--mono-border-subtle);
+  border-bottom: 1px solid var(--mono-border);
+  box-shadow: var(--mono-shadow-xs);
+}
+
+.mono-thm {
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.mono-thm:hover {
+  box-shadow: var(--mono-shadow-md);
+}
+
+.mono-thm-kind-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  margin-inline-end: 0.4rem;
+  vertical-align: middle;
+  transform: translateY(-1px);
+}
+
+/* ---------- Shared Visualization Cards (PathAsymptotics / ExactSeq) ---------- */
+.viz-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.viz-card {
+  background: var(--mono-bg-elevated);
+  border: 1px solid var(--mono-border);
+  border-radius: var(--mono-radius-lg);
+  padding: clamp(1rem, 2.5vw, 1.4rem);
+  box-shadow: var(--mono-shadow-sm);
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 1.35rem 0;
+}
+
+.viz-stack > .viz-card {
+  margin: 0;
+}
+
+.viz-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.viz-kicker {
+  font-family: var(--mono-font-ui);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mono-accent);
+  margin-bottom: 0.25rem;
+}
+
+.viz-title {
+  font-family: var(--mono-font-display);
+  font-size: clamp(1.12rem, 2.3vw, 1.34rem);
+  font-weight: 600;
+  color: var(--mono-ink);
+  margin: 0;
+  line-height: 1.24;
+  border: none !important;
+  padding: 0 !important;
+}
+
+.viz-sub {
+  font-family: var(--mono-font-ui);
+  font-size: 0.76rem;
+  color: var(--mono-ink-muted);
+  margin-top: 0.22rem;
+}
+
+.viz-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.85rem 0.95rem;
+  background: var(--mono-bg-subtle);
+  border: 1px solid var(--mono-border-subtle);
+  border-radius: var(--mono-radius-md);
+  margin-bottom: 1rem;
+}
+
+.viz-slider-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 0.8rem;
+  font-family: var(--mono-font-ui);
+  font-size: 0.86rem;
+  color: var(--mono-ink);
+}
+
+.viz-slider-sub {
+  font-family: var(--mono-font-code);
+  font-size: 0.75rem;
+  color: var(--mono-ink-muted);
+}
+
+.viz-range {
+  width: 100%;
+  accent-color: var(--mono-accent);
+  cursor: pointer;
+  min-height: 28px;
+}
+
+.viz-quick-n {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.36rem;
+}
+
+.viz-inline-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--mono-font-ui);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--mono-ink-soft);
+}
+
+.viz-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--mono-border);
+  border: 1px solid var(--mono-border);
+  border-radius: var(--mono-radius-md);
+  overflow: hidden;
+  margin-bottom: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 640px) {
+  .viz-kpi-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.viz-kpi {
+  background: var(--mono-bg-elevated);
+  padding: 0.65rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+}
+
+.viz-kpi-k {
+  font-family: var(--mono-font-ui);
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  line-height: 1.35;
+  color: var(--mono-ink-muted);
+}
+
+.viz-kpi-v {
+  font-family: var(--mono-font-code);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--mono-ink);
+}
+
+.viz-kpi-accent {
+  color: var(--mono-verified);
+}
+
+.viz-svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--svg-canvas-bg);
+  border: 1px solid var(--mono-border-subtle);
+  border-radius: var(--mono-radius-md);
+  padding: 0.45rem;
+}
+
+.viz-svg {
+  display: block;
+  width: 100%;
+  min-width: 500px;
+  height: auto;
+}
+
+@media (min-width: 640px) {
+  .viz-svg {
+    min-width: 0;
+  }
+}
+
+.viz-legend-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-top: 0.75rem;
+  font-family: var(--mono-font-ui);
+  font-size: 0.75rem;
+  color: var(--mono-ink-muted);
+}
+
+.viz-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+}
+
+.viz-leg-item {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.36rem;
+  white-space: normal;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.viz-swatch {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  flex: 0 0 auto;
+  margin-top: 0.42em;
+}
+
+.viz-swatch-line {
+  width: 14px;
+  height: 3px;
+  border-radius: 99px;
+  margin-top: 0.62em;
+}
+
+.viz-readout {
+  font-family: var(--mono-font-code);
+  font-size: 0.73rem;
+  color: var(--mono-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.viz-inspect-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.85rem;
+  margin-top: 0.75rem;
+  padding: 0.62rem 0.85rem;
+  background: var(--mono-bg-subtle);
+  border: 1px solid var(--mono-border-subtle);
+  border-radius: var(--mono-radius-sm);
+  font-family: var(--mono-font-ui);
+  font-size: 0.78rem;
+  color: var(--mono-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Exact Sequence Diagram ---------- */
+.les-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.les-deg-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: var(--mono-bg-subtle);
+  border: 1px solid var(--mono-border);
+  border-radius: 9px;
+  padding: 0.2rem 0.35rem;
+}
+
+.les-deg-lbl {
+  font-family: var(--mono-font-code);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--mono-ink-muted);
+  padding-inline: 0.25rem;
+}
+
+.les-deg-btn {
+  min-width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  font-family: var(--mono-font-code);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--mono-ink-soft);
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.les-deg-btn:hover {
+  background: var(--mono-accent-soft);
+  color: var(--mono-accent);
+}
+
+.les-deg-btn.active {
+  background: var(--mono-accent);
+  color: var(--mono-accent-ink);
+}
+
+@media (pointer: coarse), (max-width: 860px) {
+  .les-deg-btn {
+    min-width: 36px;
+    min-height: 36px;
+  }
+}
+
+.les-inspector {
+  margin-top: 0.85rem;
+  padding: 0.8rem 1rem;
+  background: var(--mono-bg-subtle);
+  border-inline-start: 3px solid var(--mono-accent);
+  border-radius: 0 var(--mono-radius-sm) var(--mono-radius-sm) 0;
+}
+
+.les-inspector-tag {
+  font-family: var(--mono-font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--mono-accent);
+  margin-bottom: 0.25rem;
+}
+
+.les-inspector-text {
+  font-family: var(--mono-font-prose);
+  font-size: 0.94rem;
+  line-height: 1.56;
+  color: var(--mono-ink-soft);
+  margin: 0;
+}
+
+.les-inspector-note {
+  font-family: var(--mono-font-ui);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--mono-ink-muted);
+  margin: 0.45rem 0 0 !important;
+  padding-top: 0.45rem;
+  border-top: 1px dashed var(--mono-border);
+}
+
+/* ---------- Literature Coverage Matrix ---------- */
+.lit-matrix {
+  margin: 1.25rem 0 2rem;
+}
+
+.lit-summary-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 680px) {
+  .lit-summary-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.lit-sum-card {
+  background: var(--mono-bg-elevated);
+  border: 1px solid var(--mono-border);
+  border-radius: var(--mono-radius-md);
+  padding: 0.9rem 1.05rem;
+  box-shadow: var(--mono-shadow-xs);
+}
+
+.lit-sum-verified {
+  border-inline-start: 3.5px solid var(--mono-verified);
+  border-radius: 0 var(--mono-radius-md) var(--mono-radius-md) 0;
+}
+
+.lit-sum-num {
+  font-family: var(--mono-font-display);
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--mono-ink);
+  line-height: 1.08;
+  font-variant-numeric: tabular-nums;
+}
+
+.lit-sum-lbl {
+  font-family: var(--mono-font-ui);
+  font-size: 0.74rem;
+  color: var(--mono-ink-muted);
+  margin-top: 0.25rem;
+}
+
+.lit-table td.lit-cell-paper {
+  min-width: 220px;
+  max-width: 300px;
+  white-space: normal;
+}
+
+.lit-table td.lit-cell-wrap {
+  white-space: normal;
+  min-width: 190px;
+  max-width: 320px;
+  line-height: 1.48;
+}
+
+.lit-paper-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.18rem;
+}
+
+.lit-year {
+  font-family: var(--mono-font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--mono-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.lit-arxiv {
+  font-family: var(--mono-font-code);
+  font-size: 0.69rem;
+  color: var(--mono-accent);
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+
+.lit-arxiv:hover {
+  text-decoration: underline !important;
+}
+
+.lit-authors {
+  font-family: var(--mono-font-ui);
+  font-size: 0.79rem;
+  font-weight: 650;
+  color: var(--mono-ink);
+}
+
+.lit-title-cell {
+  font-family: var(--mono-font-prose);
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--mono-ink-muted);
+  line-height: 1.35;
+  margin-top: 0.15rem;
+}
+
+.lit-results {
+  font-family: var(--mono-font-ui);
+  font-size: 0.8rem;
+  color: var(--mono-ink-soft);
+}
+
+.lit-note {
+  font-family: var(--mono-font-ui);
+  font-size: 0.73rem;
+  color: var(--mono-ink-muted);
+  margin-top: 0.25rem;
+}
+
+/* ---------- Cohomology Ring Database (Track C / Track A) ---------- */
+.ring-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin: 1rem 0 2.5rem;
+}
+
+.ring-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (min-width: 720px) {
+  .ring-kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.ring-kpi-card {
+  background: var(--mono-bg-elevated);
+  border: 1px solid var(--mono-border);
+  border-radius: var(--mono-radius-md);
+  padding: 0.9rem 1.05rem;
+  box-shadow: var(--mono-shadow-xs);
+}
+
+.ring-kpi-num {
+  font-family: var(--mono-font-display);
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: var(--mono-ink);
+  line-height: 1.08;
+  font-variant-numeric: tabular-nums;
+}
+
+.ring-kpi-lbl {
+  font-family: var(--mono-font-ui);
+  font-size: 0.73rem;
+  color: var(--mono-ink-muted);
+  margin-top: 0.22rem;
+}
+
+.ring-table tr.ring-row-selected td {
+  background: var(--mono-accent-soft) !important;
+}
+
+.ring-table tr.ring-row-selected td.sticky-col {
+  background: var(--mono-accent-soft-strong) !important;
+}
+
+.ring-table tbody tr {
+  cursor: pointer;
+}
+
+.ring-id-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.ring-mini-svg {
+  flex: 0 0 46px;
+  width: 46px;
+  height: 38px;
+  border-radius: 6px;
+  background: var(--mono-bg-subtle);
+}
+
+.ring-badge-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.ring-detail-card {
+  background: var(--mono-bg-elevated);
+  border: 1px solid var(--mono-border);
+  border-inline-start: 4px solid var(--mono-accent);
+  border-radius: 0 var(--mono-radius-lg) var(--mono-radius-lg) 0;
+  padding: clamp(1rem, 2.5vw, 1.45rem);
+  box-shadow: var(--mono-shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.ring-detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--mono-border);
+}
+
+.ring-detail-title {
+  font-family: var(--mono-font-display);
+  font-size: clamp(1.3rem, 2.8vw, 1.65rem);
+  font-weight: 600;
+  color: var(--mono-ink);
+  margin: 0;
+  line-height: 1.18;
+}
+
+.ring-detail-meta {
+  font-family: var(--mono-font-code);
+  font-size: 0.76rem;
+  color: var(--mono-ink-muted);
+  margin-top: 0.28rem;
+}
+
+.ring-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.ring-viz-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.1rem;
+}
+
+@media (min-width: 980px) {
+  .ring-viz-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ring-subpanel {
+  background: var(--mono-bg-subtle);
+  border: 1px solid var(--mono-border-subtle);
+  border-radius: var(--mono-radius-md);
+  padding: 0.9rem 1rem;
+  min-width: 0;
+}
+
+.ring-subpanel-title {
+  font-family: var(--mono-font-ui);
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mono-ink-muted);
+  margin: 0 0 0.65rem;
+}
+
+.ring-heatmap-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ring-heatmap {
+  border-collapse: separate;
+  border-spacing: 2px;
+  font-family: var(--mono-font-code);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  margin: 0 !important;
+  display: table !important;
+  border: none !important;
+}
+
+.ring-heatmap th {
+  padding: 0.24rem 0.4rem;
+  color: var(--mono-ink-muted);
+  font-weight: 600;
+  text-align: center;
+  border: none !important;
+  background: transparent !important;
+}
+
+.ring-heatmap td {
+  min-width: 28px;
+  height: 26px;
+  text-align: center;
+  border-radius: 4px;
+  padding: 0.12rem 0.3rem;
+  border: none !important;
+}
+
+.ring-cup-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-height: 380px;
+  overflow-y: auto;
+  border: 1px solid var(--mono-border);
+  border-radius: var(--mono-radius-sm);
+  background: var(--mono-bg-elevated);
+}
+
+.ring-cup-table {
+  border-collapse: collapse;
+  font-family: var(--mono-font-code);
+  font-size: 0.72rem;
+  display: table !important;
+  margin: 0 !important;
+  border: none !important;
+}
+
+.ring-cup-table th,
+.ring-cup-table td {
+  border: 1px solid var(--mono-border-subtle);
+  padding: 0.32rem 0.46rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.ring-cup-cell-nz {
+  background: var(--mono-accent-soft-strong);
+  color: var(--mono-accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ring-cup-cell-nz:hover {
+  background: var(--mono-accent);
+  color: var(--mono-accent-ink);
+}
+
+.ring-cup-cell-active {
+  background: var(--mono-accent) !important;
+  color: var(--mono-accent-ink) !important;
+}
+
+.ring-witness-box {
+  background: var(--mono-planned-bg);
+  border: 1px solid var(--mono-planned-border);
+  border-radius: var(--mono-radius-sm);
+  padding: 0.7rem 0.9rem;
+  font-family: var(--mono-font-ui);
+  font-size: 0.82rem;
+  color: var(--mono-ink-soft);
+}
+
+.ring-class-inspector {
+  background: var(--mono-bg-elevated);
+  border: 1px solid var(--mono-border);
+  border-radius: var(--mono-radius-sm);
+  padding: 0.75rem 0.9rem;
+  font-family: var(--mono-font-code);
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--mono-ink);
+  overflow-x: auto;
+}
+
+.ring-pager-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.ring-pager-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Dark-mode heatmap cell text contrast safety */
+:root[data-theme='dark'] .ring-heatmap td {
+  color: var(--mono-ink);
+}
+
+/* ==========================================================================
+   Pass 1 QA Polish Fixes — Mobile/Foldable/Desktop Ergonomics & Scrollbars
+   ========================================================================== */
+
+/* 1. Eliminate scrolled text bleed-through in mobile header & TOC bar */
+@media (max-width: 800px) {
+  header.header {
+    background-color: var(--mono-bg) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+mobile-starlight-toc nav,
+mobile-starlight-toc .display-current,
+.mobile-preferences {
+  background-color: var(--mono-bg) !important;
+}
+
+/* 2. Theme-matched thin scrollbars on equations & SVG scroll containers */
+.katex-display,
+.viz-svg-wrap,
+.atlas-table-wrap,
+.dm-preset-strip,
+.ring-heatmap-wrap,
+.ring-cup-table-wrap {
+  scrollbar-width: thin;
+  scrollbar-color: var(--mono-border-strong) transparent;
+}
+
+.katex-display::-webkit-scrollbar,
+.viz-svg-wrap::-webkit-scrollbar,
+.atlas-table-wrap::-webkit-scrollbar,
+.dm-preset-strip::-webkit-scrollbar,
+.ring-heatmap-wrap::-webkit-scrollbar,
+.ring-cup-table-wrap::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.katex-display::-webkit-scrollbar-thumb,
+.viz-svg-wrap::-webkit-scrollbar-thumb,
+.atlas-table-wrap::-webkit-scrollbar-thumb,
+.dm-preset-strip::-webkit-scrollbar-thumb,
+.ring-heatmap-wrap::-webkit-scrollbar-thumb,
+.ring-cup-table-wrap::-webkit-scrollbar-thumb {
+  background-color: var(--mono-border-strong);
+  border-radius: 999px;
+}
+
+.katex-display::-webkit-scrollbar-track,
+.viz-svg-wrap::-webkit-scrollbar-track,
+.atlas-table-wrap::-webkit-scrollbar-track,
+.dm-preset-strip::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 3. Mobile TheoremBox equation scaling & gentle fade affordance */
+@media (max-width: 640px) {
+  .mono-thm-body .katex-display {
+    font-size: 0.84em;
+    padding: 0.45rem 0.6rem 0.55rem;
+    background: linear-gradient(to left, var(--mono-bg-elevated), transparent 22px);
+  }
+}
+
+/* 4. PathAsymptotics slider >= 44px touch target & roomier legend */
+.viz-range {
+  min-height: 44px;
+  padding-block: 8px;
+}
+
+.viz-legend-bar {
+  margin-top: 0.95rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.viz-legend {
+  gap: 0.55rem 1.05rem;
+}
+
+.viz-swipe-hint {
+  display: none;
+  font-family: var(--mono-font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--mono-ink-muted);
+  text-align: right;
+  margin-bottom: 0.3rem;
+}
+
+@media (max-width: 639px) {
+  .viz-swipe-hint {
+    display: block;
+  }
+}
+
+/* 5. Graph Atlas desktop table fit — eliminate rightmost ESS column clip */
+.atlas-table th,
+.atlas-table td {
+  padding: 0.46rem 0.42rem;
+  font-size: 0.77rem;
+}
+
+.atlas-table td.atlas-seq-col {
+  white-space: normal;
+  min-width: 112px;
+  max-width: 158px;
+  line-height: 1.38;
+  font-size: 0.71rem;
+  word-spacing: -0.04em;
+}
+
+/* 6. Literature Coverage Matrix: stacked cards on mobile, full table on tablet/desktop */
+.lit-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.lit-mobile-card {
+  background: var(--mono-bg-elevated);
+  border: 1px solid var(--mono-border);
+  border-radius: var(--mono-radius-md);
+  padding: 0.9rem 1rem;
+  box-shadow: var(--mono-shadow-xs);
+}
+
+.lit-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.65rem;
+  margin-top: 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--mono-border);
+}
+
+.lit-desktop-table {
+  display: none;
+}
+
+@media (min-width: 641px) {
+  .lit-card-list {
+    display: none;
+  }
+  .lit-desktop-table {
+    display: block;
+  }
+}
+
+/* 7. Interactive Explorer mobile above-the-fold density */
+@media (max-width: 640px) {
+  .dm-toolbar {
+    padding: 0.72rem 0.8rem;
+    gap: 0.55rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .dm-ctrl-row {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    overflow: visible;
+  }
+
+  .dm-ctrl-row .dm-field-label {
+    font-size: 0.78rem;
+    gap: 0.32rem;
+    flex: 0 0 auto;
+  }
+
+  .dm-ctrl-row .mono-select {
+    padding: 0.36rem 0.46rem;
+    font-size: 14px;
+    min-height: 38px;
+  }
+
+  .dm-ctrl-row .mono-btn-sm {
+    padding: 0.36rem 0.56rem;
+    font-size: 0.73rem;
+    white-space: nowrap;
+    min-height: 38px;
+    flex: 0 0 auto;
+  }
+
+  .dm-preset-strip {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 0.15rem;
+    gap: 0.36rem;
+  }
+
+  .dm-preset-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .dm-preset-strip .mono-pill {
+    min-height: 36px;
+    padding: 0.3rem 0.68rem;
+    font-size: 0.74rem;
+  }
+}
+
+.dm-label-short {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .dm-label-full {
+    display: none;
+  }
+  .dm-label-short {
+    display: inline;
+  }
+}
+
+/* 8. Roadmap table clean wrapping & non-wrapping Status column */
+.sl-markdown-content table td code {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.roadmap-table-status {
+  white-space: nowrap;
 }

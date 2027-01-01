@@ -26,9 +26,9 @@ const TIMELINE: TimelineEntry[] = [
   {
     year: '1955',
     authors: 'J. Dixmier',
-    note: 'Codimension-1 ideal long exact sequence (δ = L_X); vanishing & lower bounds planned.',
-    status: 'partial',
-    badge: 'SES/LES Verified',
+    note: 'Codimension-1 ideal long exact sequence (δ = Lₓ); vanishing & lower bounds formalized.',
+    status: 'verified',
+    badge: 'Formalized',
   },
   {
     year: '1961 / 1996',
@@ -40,14 +40,14 @@ const TIMELINE: TimelineEntry[] = [
   {
     year: '1984',
     authors: 'J. L. Arocha',
-    note: 'Independent sets of path graphs s_k(Pₙ) = C(n−k+1, k), used in 2611.17014v2 Prop. 5.1.',
-    status: 'background',
-    badge: 'Phase 1',
+    note: 'Independent sets of path graphs sₖ(Pₙ) = C(n−k+1, k), used in 2611.17014v2 Prop. 5.1.',
+    status: 'verified',
+    badge: 'Formalized',
   },
   {
     year: '1997',
     authors: 'Armstrong · Cairns · Jessup',
-    note: 'Exact Betti numbers of star graphs b_p(Sₙ) = C(n+1, ⌈p/2⌉)C(n, ⌊p/2⌋) over CharZero k₀.',
+    note: 'Exact Betti numbers of star graphs bₚ(Sₙ) = C(n+1, ⌈p/2⌉)C(n, ⌊p/2⌋) over CharZero k₀.',
     status: 'verified',
     badge: 'Formalized',
   },
@@ -82,9 +82,9 @@ const TIMELINE: TimelineEntry[] = [
   {
     year: '2024',
     authors: 'M. Aldi · S. Bevins',
-    note: 'Hypergraph 2-step nilpotent L∞-algebras; graph (N=2) case verified, N≥3 in Wave 9.',
-    status: 'partial',
-    badge: 'N=2 Verified',
+    note: 'Hypergraph 2-step nilpotent L∞-algebras; 18 modules verified (incl. Erratum #3 on Prop. 28).',
+    status: 'verified',
+    badge: 'Formalized',
   },
   {
     year: '2025',
@@ -103,9 +103,9 @@ const TIMELINE: TimelineEntry[] = [
   {
     year: '2026',
     authors: 'Aldi · Bevins et al. (2611.17014v2)',
-    note: 'Path-graph essential & total Poincaré polynomials, unimodality, Fibonacci & diameter bounds.',
+    note: 'Path-graph essential & total Poincaré polynomials, unimodality, Fibonacci, diameter & Thm. 6.4 saddle-point.',
     status: 'verified',
-    badge: '10 Thms Verified',
+    badge: '17/17 Verified',
   },
 ];
 

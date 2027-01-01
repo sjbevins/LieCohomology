@@ -1,15 +1,15 @@
 {
   "topLevelModules": 16,
-  "totalModules": 100,
-  "libraryFiles": 99,
-  "verifiedDeclarations": 2711,
-  "totalLoc": 59706,
+  "totalModules": 109,
+  "libraryFiles": 108,
+  "verifiedDeclarations": 2908,
+  "totalLoc": 65669,
   "sorryCount": 0,
   "experimentalFiles": 0,
   "leanVersion": "v4.38.0-rc2",
   "mathlibRev": "7faef73f",
   "branch": "ai-formalization",
-  "commit": "wave10",
+  "commit": "wave11",
   "ciStatus": "passing",
   "groups": {
     "ForMathlib": {
@@ -132,7 +132,7 @@
     },
     "DaniMainkar": {
       "count": 7,
-      "loc": 4516,
+      "loc": 4535,
       "files": [
         {
           "path": "LieCohomology/DaniMainkar/Basic.lean",
@@ -173,7 +173,7 @@
           "path": "LieCohomology/DaniMainkar/Literature.lean",
           "rel": "DaniMainkar/Literature.lean",
           "name": "Literature",
-          "loc": 62,
+          "loc": 81,
           "decls": 0
         },
         {
@@ -186,9 +186,16 @@
       ]
     },
     "DaniMainkar/Literature": {
-      "count": 26,
-      "loc": 15576,
+      "count": 33,
+      "loc": 20013,
       "files": [
+        {
+          "path": "LieCohomology/DaniMainkar/Literature/ABGGLPExtras.lean",
+          "rel": "DaniMainkar/Literature/ABGGLPExtras.lean",
+          "name": "ABGGLPExtras",
+          "loc": 482,
+          "decls": 6
+        },
         {
           "path": "LieCohomology/DaniMainkar/Literature/AGGHK.lean",
           "rel": "DaniMainkar/Literature/AGGHK.lean",
@@ -202,6 +209,13 @@
           "name": "AGGHKBase",
           "loc": 636,
           "decls": 19
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/Literature/AGGHKBounds.lean",
+          "rel": "DaniMainkar/Literature/AGGHKBounds.lean",
+          "name": "AGGHKBounds",
+          "loc": 998,
+          "decls": 22
         },
         {
           "path": "LieCohomology/DaniMainkar/Literature/BooleanLattice.lean",
@@ -223,6 +237,13 @@
           "name": "Common",
           "loc": 900,
           "decls": 29
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/Literature/Contact.lean",
+          "rel": "DaniMainkar/Literature/Contact.lean",
+          "name": "Contact",
+          "loc": 239,
+          "decls": 3
         },
         {
           "path": "LieCohomology/DaniMainkar/Literature/DegreeThree.lean",
@@ -309,11 +330,32 @@
           "decls": 9
         },
         {
+          "path": "LieCohomology/DaniMainkar/Literature/MultidegreeGranular.lean",
+          "rel": "DaniMainkar/Literature/MultidegreeGranular.lean",
+          "name": "MultidegreeGranular",
+          "loc": 688,
+          "decls": 20
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/Literature/MultidegreeStar.lean",
+          "rel": "DaniMainkar/Literature/MultidegreeStar.lean",
+          "name": "MultidegreeStar",
+          "loc": 456,
+          "decls": 7
+        },
+        {
           "path": "LieCohomology/DaniMainkar/Literature/PoincareDuality.lean",
           "rel": "DaniMainkar/Literature/PoincareDuality.lean",
           "name": "PoincareDuality",
           "loc": 383,
           "decls": 4
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/Literature/QSATDictionary.lean",
+          "rel": "DaniMainkar/Literature/QSATDictionary.lean",
+          "name": "QSATDictionary",
+          "loc": 589,
+          "decls": 34
         },
         {
           "path": "LieCohomology/DaniMainkar/Literature/Rigidity.lean",
@@ -370,6 +412,13 @@
           "name": "TiraoBound",
           "loc": 509,
           "decls": 13
+        },
+        {
+          "path": "LieCohomology/DaniMainkar/Literature/VicinalAdjoint.lean",
+          "rel": "DaniMainkar/Literature/VicinalAdjoint.lean",
+          "name": "VicinalAdjoint",
+          "loc": 985,
+          "decls": 33
         }
       ]
     },
@@ -485,8 +534,8 @@
       ]
     },
     "Hypergraph": {
-      "count": 18,
-      "loc": 11109,
+      "count": 20,
+      "loc": 12607,
       "files": [
         {
           "path": "LieCohomology/Hypergraph/Basic.lean",
@@ -515,6 +564,20 @@
           "name": "ConstTerm",
           "loc": 373,
           "decls": 30
+        },
+        {
+          "path": "LieCohomology/Hypergraph/DisjointUnion.lean",
+          "rel": "Hypergraph/DisjointUnion.lean",
+          "name": "DisjointUnion",
+          "loc": 854,
+          "decls": 15
+        },
+        {
+          "path": "LieCohomology/Hypergraph/DisjointUnionSign.lean",
+          "rel": "Hypergraph/DisjointUnionSign.lean",
+          "name": "DisjointUnionSign",
+          "loc": 639,
+          "decls": 31
         },
         {
           "path": "LieCohomology/Hypergraph/ExactSeq.lean",
@@ -611,7 +674,7 @@
           "path": "LieCohomology/Hypergraph.lean",
           "rel": "Hypergraph.lean",
           "name": "Hypergraph",
-          "loc": 47,
+          "loc": 52,
           "decls": 0
         }
       ]
@@ -898,6 +961,13 @@
       "decls": 13
     },
     {
+      "path": "LieCohomology/DaniMainkar/Literature/ABGGLPExtras.lean",
+      "rel": "DaniMainkar/Literature/ABGGLPExtras.lean",
+      "name": "ABGGLPExtras",
+      "loc": 482,
+      "decls": 6
+    },
+    {
       "path": "LieCohomology/DaniMainkar/Literature/AGGHK.lean",
       "rel": "DaniMainkar/Literature/AGGHK.lean",
       "name": "AGGHK",
@@ -910,6 +980,13 @@
       "name": "AGGHKBase",
       "loc": 636,
       "decls": 19
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/Literature/AGGHKBounds.lean",
+      "rel": "DaniMainkar/Literature/AGGHKBounds.lean",
+      "name": "AGGHKBounds",
+      "loc": 998,
+      "decls": 22
     },
     {
       "path": "LieCohomology/DaniMainkar/Literature/BooleanLattice.lean",
@@ -931,6 +1008,13 @@
       "name": "Common",
       "loc": 900,
       "decls": 29
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/Literature/Contact.lean",
+      "rel": "DaniMainkar/Literature/Contact.lean",
+      "name": "Contact",
+      "loc": 239,
+      "decls": 3
     },
     {
       "path": "LieCohomology/DaniMainkar/Literature/DegreeThree.lean",
@@ -1017,11 +1101,32 @@
       "decls": 9
     },
     {
+      "path": "LieCohomology/DaniMainkar/Literature/MultidegreeGranular.lean",
+      "rel": "DaniMainkar/Literature/MultidegreeGranular.lean",
+      "name": "MultidegreeGranular",
+      "loc": 688,
+      "decls": 20
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/Literature/MultidegreeStar.lean",
+      "rel": "DaniMainkar/Literature/MultidegreeStar.lean",
+      "name": "MultidegreeStar",
+      "loc": 456,
+      "decls": 7
+    },
+    {
       "path": "LieCohomology/DaniMainkar/Literature/PoincareDuality.lean",
       "rel": "DaniMainkar/Literature/PoincareDuality.lean",
       "name": "PoincareDuality",
       "loc": 383,
       "decls": 4
+    },
+    {
+      "path": "LieCohomology/DaniMainkar/Literature/QSATDictionary.lean",
+      "rel": "DaniMainkar/Literature/QSATDictionary.lean",
+      "name": "QSATDictionary",
+      "loc": 589,
+      "decls": 34
     },
     {
       "path": "LieCohomology/DaniMainkar/Literature/Rigidity.lean",
@@ -1080,10 +1185,17 @@
       "decls": 13
     },
     {
+      "path": "LieCohomology/DaniMainkar/Literature/VicinalAdjoint.lean",
+      "rel": "DaniMainkar/Literature/VicinalAdjoint.lean",
+      "name": "VicinalAdjoint",
+      "loc": 985,
+      "decls": 33
+    },
+    {
       "path": "LieCohomology/DaniMainkar/Literature.lean",
       "rel": "DaniMainkar/Literature.lean",
       "name": "Literature",
-      "loc": 62,
+      "loc": 81,
       "decls": 0
     },
     {
@@ -1339,6 +1451,20 @@
       "decls": 30
     },
     {
+      "path": "LieCohomology/Hypergraph/DisjointUnion.lean",
+      "rel": "Hypergraph/DisjointUnion.lean",
+      "name": "DisjointUnion",
+      "loc": 854,
+      "decls": 15
+    },
+    {
+      "path": "LieCohomology/Hypergraph/DisjointUnionSign.lean",
+      "rel": "Hypergraph/DisjointUnionSign.lean",
+      "name": "DisjointUnionSign",
+      "loc": 639,
+      "decls": 31
+    },
+    {
       "path": "LieCohomology/Hypergraph/ExactSeq.lean",
       "rel": "Hypergraph/ExactSeq.lean",
       "name": "ExactSeq",
@@ -1433,7 +1559,7 @@
       "path": "LieCohomology/Hypergraph.lean",
       "rel": "Hypergraph.lean",
       "name": "Hypergraph",
-      "loc": 47,
+      "loc": 52,
       "decls": 0
     }
   ]

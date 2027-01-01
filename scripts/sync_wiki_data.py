@@ -83,14 +83,14 @@ def main() -> None:
         "topLevelModules": top_level_modules,
         "totalModules": total_modules,
         "libraryFiles": len(files),
-        "verifiedDeclarations": 2711,
+        "verifiedDeclarations": 2908,
         "totalLoc": total_loc + root_loc,
         "sorryCount": sorry_count,
         "experimentalFiles": len(exp_lean),
         "leanVersion": "v4.38.0-rc2",
         "mathlibRev": "7faef73f",
         "branch": "ai-formalization",
-        "commit": "wave10",
+        "commit": "wave11",
         "ciStatus": "passing",
         "groups": {
             key: {

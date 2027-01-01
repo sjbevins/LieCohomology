@@ -229,8 +229,8 @@ export default function GraphAtlas({ baseUrl = '/LieCohomology' }: Props) {
                 <th>Tirao</th>
                 <th>Fib</th>
                 <th>b(G,1)</th>
-                <th>Betti b₀…b_d</th>
-                <th>Ess. β₀…β_d</th>
+                <th>Betti b₀…b<sub>d</sub></th>
+                <th>Ess. β₀…β<sub>d</sub></th>
                 <th>Lean 4</th>
                 <th></th>
               </tr>
@@ -263,8 +263,8 @@ export default function GraphAtlas({ baseUrl = '/LieCohomology' }: Props) {
                   <td>
                     <strong>{g.total}</strong>
                   </td>
-                  <td className="atlas-table-code">{g.betti.join(', ')}</td>
-                  <td className="atlas-table-code">{g.ess.join(', ')}</td>
+                  <td className="atlas-table-code atlas-seq-col">{g.betti.join(', ')}</td>
+                  <td className="atlas-table-code atlas-seq-col">{g.ess.join(', ')}</td>
                   <td>
                     {g.leanVerified && (
                       <a
@@ -281,7 +281,7 @@ export default function GraphAtlas({ baseUrl = '/LieCohomology' }: Props) {
                   <td>
                     {canExplore(g) && (
                       <a href={exploreHref(g.id)} className="mono-btn mono-btn-sm">
-                        Explore →
+                        Lab →
                       </a>
                     )}
                   </td>

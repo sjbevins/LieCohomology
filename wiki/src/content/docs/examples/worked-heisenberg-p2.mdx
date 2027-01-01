@@ -3,6 +3,8 @@ title: Worked Example — Heisenberg P₂
 description: Complete explicit computation of the 3D Heisenberg Dani–Mainkar Lie algebra L(P₂).
 ---
 
+import ExactSequenceDiagram from '../../../components/ExactSequenceDiagram.tsx';
+
 The path graph $P_2$ has 2 vertices and 1 edge: $V = \{1, 2\}$, $E = \{\{1, 2\}\}$. Its Dani–Mainkar Lie algebra $\mathcal{L}(P_2)$ is the **3-dimensional Heisenberg Lie algebra** $\mathfrak{h}_3$.
 
 [Open $P_2$ in Interactive Explorer →](/LieCohomology/examples/explorer/?preset=P2)
@@ -49,6 +51,8 @@ $$
 - **Symplectic?** No — $\dim \mathcal{L}(P_2) = 3$ is odd.
 
 ## 4. Check Against `pathPQRT` & Lean
+
+<ExactSequenceDiagram variant="gysin-p2" client:load />
 
 In `LieCohomology/DaniMainkar/PathGraphs/Defs.lean` (re-exported by `PathGraphs.lean`):
 

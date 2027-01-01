@@ -30,6 +30,13 @@ public import LieCohomology.DaniMainkar.Literature.DegreeThreeTable
 public import LieCohomology.DaniMainkar.Literature.DegreeThree
 public import LieCohomology.DaniMainkar.Literature.AGGHKBase
 public import LieCohomology.DaniMainkar.Literature.AGGHK
+public import LieCohomology.DaniMainkar.Literature.AGGHKBounds
+public import LieCohomology.DaniMainkar.Literature.ABGGLPExtras
+public import LieCohomology.DaniMainkar.Literature.Contact
+public import LieCohomology.DaniMainkar.Literature.MultidegreeGranular
+public import LieCohomology.DaniMainkar.Literature.MultidegreeStar
+public import LieCohomology.DaniMainkar.Literature.VicinalAdjoint
+public import LieCohomology.DaniMainkar.Literature.QSATDictionary
 public import LieCohomology.DaniMainkar.Literature.ClassicalFamilies
 
 /-!
@@ -59,4 +66,16 @@ Hub module re-exporting all classical Dani–Mainkar literature submodules:
   `basicBetti_daniMainkar_eq_card_indepSet` (AGGHK 2026b, `arXiv:2504.19836`).
 * `ClassicalFamilies`: cycle graphs `C_n` (deletion isos, Gysin Fibonacci squeeze, `b_2`,
   symplectic) and complete graphs `K_n` (`b_0`–`b_3`, symplectic classification, independence poly).
+* `Contact`: contact form classification `hasContactForm_daniMainkar_iff` (Pouseele–Tirao 2009).
+* `ABGGLPExtras`: support-degree bounds (Rem. 21), complete solvability of `L(G, Σ)` (Prop. 10),
+  and Stirling asymptotic for `starGraph` (ABGGLP 2025).
+* `AGGHKBounds`: `wedgeProd`, `IsLieIndepTuple`, Prop. 20, Thm. 27, Cor. 28 (AGGHK 2026b,
+  `arXiv:2504.19836v2`).
+* `MultidegreeGranular`, `MultidegreeStar`: `ℕ^V`-multidegree decomposition, `IsGranular`, and
+  `isGranular_starGraph` (Hanlon–Moon–Park 2026, `arXiv:2612.37901v1`).
+* `VicinalAdjoint`: vicinal preorder / threshold graph characterization, invariant symmetric
+  bilinear forms dimension, Cartan–Koszul vanishing iff triangle-free, and weight-`(-3)` vanishing
+  of alternating adjoint 2-cocycles (Menet 2026, `arXiv:2612.26226v2` & `arXiv:2612.33761v1`).
+* `QSATDictionary`: algebraic gadget-free dictionary for strictly 2-local constraint systems on
+  `n` qudits (Aldi–Gharibian–Rudolph 2026, `arXiv:2612.20269v1`).
 -/

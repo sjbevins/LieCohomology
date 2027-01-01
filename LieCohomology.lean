@@ -23,11 +23,14 @@ public import LieCohomology.DaniMainkar.ExactSeqs
 public import LieCohomology.DaniMainkar.Examples
 public import LieCohomology.DaniMainkar.Grading
 public import LieCohomology.DaniMainkar.Literature
+public import LieCohomology.DaniMainkar.Literature.ABGGLPExtras
 public import LieCohomology.DaniMainkar.Literature.AGGHK
 public import LieCohomology.DaniMainkar.Literature.AGGHKBase
+public import LieCohomology.DaniMainkar.Literature.AGGHKBounds
 public import LieCohomology.DaniMainkar.Literature.BooleanLattice
 public import LieCohomology.DaniMainkar.Literature.ClassicalFamilies
 public import LieCohomology.DaniMainkar.Literature.Common
+public import LieCohomology.DaniMainkar.Literature.Contact
 public import LieCohomology.DaniMainkar.Literature.DegreeThree
 public import LieCohomology.DaniMainkar.Literature.DegreeThreeCerts5P0
 public import LieCohomology.DaniMainkar.Literature.DegreeThreeCerts5P1
@@ -40,7 +43,10 @@ public import LieCohomology.DaniMainkar.Literature.GraphSolvableChain
 public import LieCohomology.DaniMainkar.Literature.GraphSolvableCohomology
 public import LieCohomology.DaniMainkar.Literature.LowDegree
 public import LieCohomology.DaniMainkar.Literature.LowDegreeWt
+public import LieCohomology.DaniMainkar.Literature.MultidegreeGranular
+public import LieCohomology.DaniMainkar.Literature.MultidegreeStar
 public import LieCohomology.DaniMainkar.Literature.PoincareDuality
+public import LieCohomology.DaniMainkar.Literature.QSATDictionary
 public import LieCohomology.DaniMainkar.Literature.Rigidity
 public import LieCohomology.DaniMainkar.Literature.RigidityDeriv
 public import LieCohomology.DaniMainkar.Literature.StarBool
@@ -49,6 +55,7 @@ public import LieCohomology.DaniMainkar.Literature.StarGraphs
 public import LieCohomology.DaniMainkar.Literature.Symplectic
 public import LieCohomology.DaniMainkar.Literature.SymplecticHall
 public import LieCohomology.DaniMainkar.Literature.TiraoBound
+public import LieCohomology.DaniMainkar.Literature.VicinalAdjoint
 public import LieCohomology.DaniMainkar.PathGraphs
 public import LieCohomology.DaniMainkar.PathGraphs.Arocha
 public import LieCohomology.DaniMainkar.PathGraphs.Asymptotics
@@ -86,6 +93,8 @@ public import LieCohomology.Hypergraph.Basic
 public import LieCohomology.Hypergraph.Cohomology
 public import LieCohomology.Hypergraph.ConeKernel
 public import LieCohomology.Hypergraph.ConstTerm
+public import LieCohomology.Hypergraph.DisjointUnion
+public import LieCohomology.Hypergraph.DisjointUnionSign
 public import LieCohomology.Hypergraph.ExactSeq
 public import LieCohomology.Hypergraph.GradedCohom
 public import LieCohomology.Hypergraph.GraphBridge

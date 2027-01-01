@@ -1,0 +1,1 @@
+{"id":"DM-1-0","n":1,"m":0,"g6":"@","canonInt":0,"dim":1,"total":2,"betti":[1,1],"ess":[0,1],"indec":[0,1],"genDegree":1,"cupLength":1,"nzCups":2,"pdVerified":true,"nonFormalWitness":{"found":false},"edges":[],"basis":[{"i":0,"p":0,"w":0,"e":0,"mu":[0],"r":[[0,"1"]]},{"i":1,"p":1,"w":1,"e":1,"mu":[1],"r":[[1,"1"]]}],"cups":[[0,0,0,"1"],[0,1,1,"1"]]}

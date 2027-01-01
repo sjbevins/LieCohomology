@@ -4,6 +4,7 @@ description: Companion guide to the Lean 4 formalization of 2-step nilpotent L�
 ---
 
 import TheoremBox from '../../../components/TheoremBox.astro';
+import ExactSequenceDiagram from '../../../components/ExactSequenceDiagram.tsx';
 
 This page is the companion guide to **M. Aldi and S. Bevins**, *2-step nilpotent $L_\infty$-algebras and Hypergraphs*, *J. Pure Appl. Algebra* **228**(6) (2024), 107593 ([`arXiv:2212.13608`](https://arxiv.org/abs/2212.13608)), and its verified Lean 4 formalization under [`LieCohomology/Hypergraph/`](https://github.com/sjbevins/LieCohomology/tree/ai-formalization/LieCohomology/Hypergraph) (**17 submodules** re-exported by [`Hypergraph.lean`](https://github.com/sjbevins/LieCohomology/blob/ai-formalization/LieCohomology/Hypergraph.lean), **10,345 LOC**, zero `sorry`, standard axioms only).
 
@@ -95,6 +96,8 @@ Here $\lvert V \rvert + \lvert E \rvert = 6 + 6 = 12$ is even, yet $L(G)$ admits
 ---
 
 ## 3. Deleted-Vertex Exact Sequence & Finite-Dimensionality (§4)
+
+<ExactSequenceDiagram variant="hypergraph-vertex" client:load />
 
 The Maurer–Cartan algebra $C^\bullet(L(G)) = (\operatorname{Sym}(L(G)[1]^\vee), d)$ is exterior in $x_v^*$ (degree $1$) and even-sized $x_e^*$ (odd degree $\lvert e \rvert - 1$), and polynomial in odd-sized $x_e^*$ (even degree $\lvert e \rvert - 1$). When $G$ contains a $1$-edge, $x_{\{v\}}^*$ has degree **$0$**, so each cochain space $C^p(L(G))$ is **infinite-dimensional**.
 

@@ -349,7 +349,7 @@ export default function DaniMainkarExplorer({ baseUrl = '/LieCohomology' }: Prop
       {mode === 'graph' ? (
         <>
           <div className="dm-toolbar">
-            <div className="mono-toolbar-row">
+            <div className="mono-toolbar-row dm-ctrl-row">
               <label className="dm-field-label">
                 Vertices
                 <select
@@ -380,7 +380,8 @@ export default function DaniMainkarExplorer({ baseUrl = '/LieCohomology' }: Prop
                   setForceCompute(false);
                 }}
               >
-                Clear edges
+                <span className="dm-label-full">Clear edges</span>
+                <span className="dm-label-short">Clear</span>
               </button>
               <button
                 type="button"
@@ -395,7 +396,7 @@ export default function DaniMainkarExplorer({ baseUrl = '/LieCohomology' }: Prop
                   setForceCompute(false);
                 }}
               >
-                <span>Complete K<sub>{n}</sub></span>
+                <span><span className="dm-label-full">Complete </span>K<sub>{n}</sub></span>
               </button>
             </div>
             <div className="dm-preset-strip" role="group" aria-label="Graph presets">
@@ -672,7 +673,7 @@ export default function DaniMainkarExplorer({ baseUrl = '/LieCohomology' }: Prop
         /* ===================== HYPERGRAPH L∞ MODE ===================== */
         <>
           <div className="dm-toolbar">
-            <div className="mono-toolbar-row">
+            <div className="mono-toolbar-row dm-ctrl-row">
               <label className="dm-field-label">
                 Vertices
                 <select

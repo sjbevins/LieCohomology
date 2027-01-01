@@ -95,12 +95,14 @@ export default defineConfig({
             { label: 'Dani–Mainkar & Essential', slug: 'literature/dani-mainkar-and-essential' },
             { label: 'Hypergraphs (Aldi–Bevins 2024)', slug: 'literature/hypergraphs-aldi-bevins' },
             { label: 'Path Graphs (arXiv:2611.17014v2)', slug: 'literature/path-graphs-2611-17014' },
+            { label: '1954–2026 Audit & Recent', slug: 'literature/recent-2026' },
           ],
         },
         {
           label: 'Examples & Atlas',
           items: [
             { label: 'Overview', slug: 'examples' },
+            { label: 'Cohomology Ring Database', slug: 'examples/cohomology-rings' },
             { label: 'Graph Cohomology Atlas', slug: 'examples/graph-atlas' },
             { label: 'Heisenberg P₂', slug: 'examples/worked-heisenberg-p2' },
             { label: 'Dixmier & Gysin on P₃', slug: 'examples/worked-dixmier-p3' },

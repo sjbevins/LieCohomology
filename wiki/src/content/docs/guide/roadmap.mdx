@@ -3,28 +3,28 @@ title: Roadmap & Master Plan
 description: Complete Phase 0–5 formalization roadmap, verified 16/16 baseline status, and proposed Mathlib PR slicing.
 ---
 
-All **16/16 top-level baseline modules** plus **Phases 1–5 (Waves 6–10)** (**100 modules**, **2,711 declarations**) are verified with zero `sorry` on branch `ai-formalization` (`main` preserves the original tutor-mode scaffolds). Below is the complete verified status plus our **Phases 0–5 attack plan**.
+All **16/16 top-level baseline modules** plus **Phases 1–6 (Waves 6–11)** (**109 modules**, **2,908 declarations**) are verified with zero `sorry` on branch `ai-formalization` (`main` preserves the original tutor-mode scaffolds). Below is the complete verified status plus our **Phases 0–6 attack plan**.
 
 ## Verified Baseline (16/16 Top-Level Modules)
 
 | Module (`LieCohomology/`) | Status | Core milestones |
 |---|---|---|
-| `ForMathlib/Algebra/Lie/Cohomology/Basic.lean` | ✅ Verified | `removeTwo`, `cochain`, `interiorProduct`, `lieDeriv`, `ceDifferential` |
-| `ForMathlib/Algebra/Lie/Cohomology/LowDegree.lean` | ✅ Verified | Equivalences with `oneCochain`, `twoCochain`, `d₁₂`, `d₂₃` |
-| `ForMathlib/Algebra/Lie/Cohomology/CartanMagic.lean` | ✅ Verified | Cartan magic formula, $d^2 = 0$, `ceCochainComplex`, `ceCohomology`, `pullbackHom` |
-| `ForMathlib/Algebra/Lie/Cohomology/Dixmier.lean` | ✅ Verified | Codim-1 splitting, short exact sequence, connecting map $\mathcal{L}_X$ |
-| `ForMathlib/Algebra/Lie/Cohomology/Gysin.lean` | ✅ Verified | 1D central ideal splitting, short exact sequence of complexes |
-| `ForMathlib/Algebra/Lie/Cohomology/CupProduct.lean` | ✅ Verified | `cupProduct` via `domCoprod`, graded Leibniz, comm, assoc |
-| `ForMathlib/LinearAlgebra/Matrix/RankCert.lean` | ✅ Verified | `Matrix.rank_eq_of_cert` (zero-extra-axiom rank certificate) |
-| `DaniMainkar/Basic.lean` | ✅ Verified | `OrderedEdge`, `DaniMainkar R G`, 2-step nilpotency, basis, `isoEquiv`, `lift` |
-| `DaniMainkar/Grading.lean` | ✅ Verified | Weight grading `weightCochain`, preservation under $d$ |
-| `DaniMainkar/ExactSeqs.lean` | ✅ Verified | Vertex-deletion (Dixmier) and edge-deletion (Gysin) specializations |
-| `DaniMainkar/Examples.lean` | ✅ Verified | $P_n, K_n, C_n, P_3, K_3, C_4$ |
-| `DaniMainkar/Essential.lean` | ✅ Verified | Essential cohomology $\mathcal{H}^\bullet(G)$, ABGGLP Thm. 20, Euler char |
-| `DaniMainkar/Literature.lean` (11 submodules) | ✅ Verified | $b_0, b_1, b_2$, duality, symplectic, rigidity, stars $S_n$ (`[CharZero k₀]`), Tirao bound |
-| `DaniMainkar/PathGraphs.lean` (15 submodules) | ✅ Verified | Complete `arXiv:2611.17014v2` Sections 3–6 (17 theorems, incl. Thm. 6.4, over any `[Field k]`) |
-| `Compute/DiffMatrix.lean` | ✅ Verified | `ceDiffMatrix`, weight-blocked `dmDiffMatrix`, `finrank_cohomology_eq` |
-| `Compute/RREF.lean` | ✅ Verified | Computable RREF ($\mathbb{Q}$ / `ZMod p`), certificates, Dixmier $\theta_X$ |
+| <code>ForMathlib/<wbr />Algebra/Lie/Cohomology/<wbr />Basic.lean</code> | <span class="roadmap-table-status">✅ Verified</span> | `removeTwo`, `cochain`, `interiorProduct`, `lieDeriv`, `ceDifferential` |
+| <code>ForMathlib/<wbr />Algebra/Lie/Cohomology/<wbr />LowDegree.lean</code> | <span class="roadmap-table-status">✅ Verified</span> | Equivalences with `oneCochain`, `twoCochain`, `d₁₂`, `d₂₃` |
+| <code>ForMathlib/<wbr />Algebra/Lie/Cohomology/<wbr />CartanMagic.lean</code> | <span class="roadmap-table-status">✅ Verified</span> | Cartan magic formula, $d^2 = 0$, `ceCochainComplex`, `ceCohomology`, `pullbackHom` |
+| <code>ForMathlib/<wbr />Algebra/Lie/Cohomology/<wbr />Dixmier.lean</code> | <span class="roadmap-table-status">✅ Verified</span> | Codim-1 splitting, short exact sequence, connecting map $\mathcal{L}_X$ |
+| <code>ForMathlib/<wbr />Algebra/Lie/Cohomology/<wbr />Gysin.lean</code> | <span class="roadmap-table-status">✅ Verified</span> | 1D central ideal splitting, short exact sequence of complexes |
+| <code>ForMathlib/<wbr />Algebra/Lie/Cohomology/<wbr />CupProduct.lean</code> | <span class="roadmap-table-status">✅ Verified</span> | `cupProduct` via `domCoprod`, graded Leibniz, comm, assoc |
+| <code>ForMathlib/<wbr />LinearAlgebra/Matrix/<wbr />RankCert.lean</code> | <span class="roadmap-table-status">✅ Verified</span> | `Matrix.rank_eq_of_cert` (zero-extra-axiom rank certificate) |
+| <code>DaniMainkar/<wbr />Basic.lean</code> | <span class="roadmap-table-status">✅ Verified</span> | `OrderedEdge`, `DaniMainkar R G`, 2-step nilpotency, basis, `isoEquiv`, `lift` |
+| <code>DaniMainkar/<wbr />Grading.lean</code> | <span class="roadmap-table-status">✅ Verified</span> | Weight grading `weightCochain`, preservation under $d$ |
+| <code>DaniMainkar/<wbr />ExactSeqs.lean</code> | <span class="roadmap-table-status">✅ Verified</span> | Vertex-deletion (Dixmier) and edge-deletion (Gysin) specializations |
+| <code>DaniMainkar/<wbr />Examples.lean</code> | <span class="roadmap-table-status">✅ Verified</span> | $P_n, K_n, C_n, P_3, K_3, C_4$ |
+| <code>DaniMainkar/<wbr />Essential.lean</code> | <span class="roadmap-table-status">✅ Verified</span> | Essential cohomology $\mathcal{H}^\bullet(G)$, ABGGLP Thm. 20, Euler char |
+| <code>DaniMainkar/<wbr />Literature.lean</code> (11 submodules) | <span class="roadmap-table-status">✅ Verified</span> | $b_0, b_1, b_2$, duality, symplectic, rigidity, stars $S_n$ (`[CharZero k₀]`), Tirao bound |
+| <code>DaniMainkar/<wbr />PathGraphs.lean</code> (15 submodules) | <span class="roadmap-table-status">✅ Verified</span> | Complete `arXiv:2611.17014v2` Sections 3–6 (17 theorems, incl. Thm. 6.4, over any `[Field k]`) |
+| <code>Compute/<wbr />DiffMatrix.lean</code> | <span class="roadmap-table-status">✅ Verified</span> | `ceDiffMatrix`, weight-blocked `dmDiffMatrix`, `finrank_cohomology_eq` |
+| <code>Compute/<wbr />RREF.lean</code> | <span class="roadmap-table-status">✅ Verified</span> | Computable RREF ($\mathbb{Q}$ / `ZMod p`), certificates, Dixmier $\theta_X$ |
 
 ## Master Attack Plan (Phases 0–5)
 
@@ -36,6 +36,7 @@ All **16/16 top-level baseline modules** plus **Phases 1–5 (Waves 6–10)** (*
 | **Phase 3** *(Wave 8)* | ✅ Complete | **General Lie Cohomology + Cycles / Classical Families** | General unimodular Poincaré duality (`PoincareDuality.lean`), Dixmier (1955) Thm. 1 lower bounds (`DixmierBounds.lean`), general Tirao (2000) bound for arbitrary 2-step nilpotent Lie algebras (`TiraoGeneral.lean`), AGGHK (2026b) basic cohomology & graph independence polynomial equality (`AGGHKBase.lean`, `AGGHK.lean`), and **Cycles $C_n$** & **Complete graphs $K_n$** (`ClassicalFamilies.lean`). |
 | **Phase 4** *(Wave 9)* | ✅ Complete | **Hypergraphs & $L_\infty$-Algebras (`Aldi–Bevins 2024`)** | **18 `Hypergraph` modules** (hub + 17 submodules, 10,345 LOC): simple hypergraphs, 2-step nilpotent $L_\infty$-algebras, Maurer–Cartan algebra & Graph Bridge, Thm. 7 rigidity, Thm. 13 SDR symplectic theorem & Ex. 9, Lem. 13 deleted-vertex sequence, Thm. 16 finite-dimensionality, Props. 20/25/27, corrected Prop. 28 (Erratum #3), Ex. 21/22/29, companion monograph page, and Explorer Hypergraph Mode. |
 | **Phase 5** *(Wave 10)* | ✅ Complete | **Saddle-Point Asymptotics (`2611.17014v2` Thm. 6.4)** | Rotated real Fourier–Laplace dominated-convergence proof in `PathGraphs/SaddlePoint.lean` proving $b_{n+k}(P_n) \sim \sqrt{\frac{5+3\sqrt{5}}{40\pi n}}(1+\sqrt{5})^n$ over any `[Field k]` (zero branch cuts, zero contour deformation). |
+| **Phase 6** *(Wave 11)* | ✅ Complete | **Canonical Cohomology Rings + 2026 Preprints** | **Track A:** 1,324 canonical graphs (`n≤7` incl. `K₇`, trees `n≤9`, `C₃–C₉`), 275 exact ℚ rings, 95 cup-product tables, `/examples/cohomology-rings/`. **Track B:** 9 new Lean 4 modules (`Hypergraph/DisjointUnion*`, `Contact`, `ABGGLPExtras`, `AGGHKBounds`, `MultidegreeGranular`, `MultidegreeStar`, `VicinalAdjoint`, `QSATDictionary`) bringing the library to **109 modules / 2,908 declarations**. **Track C:** interactive asymptotics, LES diagrams, 1954–2026 audit matrix, 3-pass visual QA. |
 | **Flexible** | **New Unpublished Results** | Dedicated verified Lean namespace + monograph chapters as soon as statements are ready. |
 
 ## Proposed Mathlib PR Slicing

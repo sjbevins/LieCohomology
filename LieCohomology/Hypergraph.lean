@@ -9,6 +9,8 @@ public import LieCohomology.Hypergraph.Basic
 public import LieCohomology.Hypergraph.Cohomology
 public import LieCohomology.Hypergraph.ConeKernel
 public import LieCohomology.Hypergraph.ConstTerm
+public import LieCohomology.Hypergraph.DisjointUnionSign
+public import LieCohomology.Hypergraph.DisjointUnion
 public import LieCohomology.Hypergraph.ExactSeq
 public import LieCohomology.Hypergraph.GradedCohom
 public import LieCohomology.Hypergraph.GraphBridge
@@ -44,4 +46,7 @@ Hub module re-exporting all formalization modules for Aldi–Bevins (2024),
 * `LowDegree`: Proposition 20 (`b_0(G) = 1`), Proposition 25 (`b_i(G) = C(|V|, i)` for `i < N`),
   corrected Proposition 28 / Erratum #3 (`b_N(G)`), and Example 29 (`K_n^{(r)}`).
 * `SingleEdge`: Example 21 (single-edge hypergraphs `e_m`, even and odd `m`).
+* `DisjointUnionSign`, `DisjointUnion`: disjoint union Künneth formula `hyperBetti_disjointUnion`
+  for hypergraphs without `1`-edges and Example 30
+  (`hyperBetti_two_ofSimpleGraph_eq_pouseeleTirao`).
 -/
