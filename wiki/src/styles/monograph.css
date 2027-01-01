@@ -467,10 +467,26 @@ starlight-menu-button button[aria-expanded='true'] {
 }
 
 @media (min-width: 72rem) {
+  .right-sidebar-container {
+    min-width: 0;
+  }
+
+  .right-sidebar {
+    position: sticky !important;
+    top: var(--sl-nav-height) !important;
+    padding-top: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: calc(100vh - var(--sl-nav-height)) !important;
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+
   .right-sidebar-panel {
     box-sizing: border-box;
+    width: 100%;
     max-width: 100%;
-    padding-inline: 0.9rem;
+    padding: 1rem 0.9rem;
   }
 
   .right-sidebar-panel .sl-container {
@@ -490,7 +506,7 @@ starlight-menu-button button[aria-expanded='true'] {
   .right-sidebar-panel starlight-toc a {
     max-width: 100%;
     white-space: normal;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 }
 
