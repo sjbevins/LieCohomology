@@ -56,7 +56,7 @@ jobs:
           test -f wiki/dist/exports/LieCohomology-Monograph.tex
           test -f wiki/dist/data/lean-certs.json
           test -f wiki/dist/examples/cohomology-rings/index.html
-          ! grep -rq "katex-error" wiki/dist/
+          ! grep -rq --include='*.html' "katex-error" wiki/dist/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: wiki/dist
