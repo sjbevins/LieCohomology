@@ -209,10 +209,21 @@ header.header .header {
 
 /* Ensure mobile/Duo hamburger menu button respects light & dark archival surfaces */
 starlight-menu-button button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  line-height: 0 !important;
   background-color: var(--mono-bg-elevated) !important;
   color: var(--mono-ink) !important;
   border: 1px solid var(--mono-border-strong) !important;
   box-shadow: var(--mono-shadow-sm);
+}
+
+starlight-menu-button button svg {
+  display: block;
+  margin: 0;
+  flex-shrink: 0;
 }
 
 starlight-menu-button button:hover {
@@ -371,7 +382,7 @@ starlight-menu-button button[aria-expanded='true'] {
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   text-decoration-color: var(--mono-accent-border);
-  transition: color 0.14s ease, text-decoration-color 0.14s ease;
+  transition: text-decoration-color 0.14s ease;
 }
 
 .sl-markdown-content a:not(.mono-btn, .mono-nav-card, .mono-badge):hover {
@@ -453,6 +464,34 @@ starlight-menu-button button[aria-expanded='true'] {
   background: var(--mono-accent-soft);
   color: var(--mono-accent);
   font-weight: 600;
+}
+
+@media (min-width: 72rem) {
+  .right-sidebar-panel {
+    box-sizing: border-box;
+    max-width: 100%;
+    padding-inline: 0.9rem;
+  }
+
+  .right-sidebar-panel .sl-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+  }
+
+  .right-sidebar-panel starlight-toc,
+  .right-sidebar-panel starlight-toc nav,
+  .right-sidebar-panel starlight-toc ul,
+  .right-sidebar-panel starlight-toc li {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .right-sidebar-panel starlight-toc a {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
 }
 
 /* Hide Starlight's redundant page H1 panel on the Home splash page */
@@ -652,6 +691,12 @@ html:has(.mono-hero) .content-panel > .sl-container {
     min-width: 44px;
   }
 
+  starlight-menu-button button {
+    width: 44px !important;
+    height: 44px !important;
+    top: calc((var(--sl-nav-height) - 44px) / 2) !important;
+  }
+
   .mono-btn,
   .mono-pill,
   .mono-seg-btn,
@@ -773,7 +818,7 @@ html:has(.mono-hero) .content-panel > .sl-container {
   text-decoration: none !important;
   cursor: pointer;
   box-shadow: var(--mono-shadow-xs);
-  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .mono-btn:hover {
@@ -3268,16 +3313,16 @@ mobile-starlight-toc .display-current,
 /* 5. Graph Atlas desktop table fit — eliminate rightmost ESS column clip */
 .atlas-table th,
 .atlas-table td {
-  padding: 0.46rem 0.42rem;
-  font-size: 0.77rem;
+  padding: 0.4rem 0.3rem;
+  font-size: 0.73rem;
 }
 
 .atlas-table td.atlas-seq-col {
   white-space: normal;
-  min-width: 112px;
-  max-width: 158px;
+  min-width: 96px;
+  max-width: 142px;
   line-height: 1.38;
-  font-size: 0.71rem;
+  font-size: 0.69rem;
   word-spacing: -0.04em;
 }
 
@@ -3458,7 +3503,7 @@ mobile-starlight-toc .display-current,
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
-  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+  transition: border-color 140ms ease;
 }
 
 .mono-dl-btn:hover,

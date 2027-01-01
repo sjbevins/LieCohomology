@@ -325,19 +325,19 @@ export default function PathAsymptoticsChart() {
 
         <div className="viz-kpi-row">
           <div className="viz-kpi">
-            <span className="viz-kpi-k">Total b(Pₙ, 1)</span>
+            <span className="viz-kpi-k">Total b(P<sub>n</sub>, 1)</span>
             <span className="viz-kpi-v">{formatBigIntShort(pathData.totalBig)}</span>
           </div>
           <div className="viz-kpi">
-            <span className="viz-kpi-k">Exact bₙ(Pₙ)</span>
+            <span className="viz-kpi-k">Exact b<sub>n</sub>(P<sub>n</sub>)</span>
             <span className="viz-kpi-v">{formatBigIntShort(pathData.peakExactBig)}</span>
           </div>
           <div className="viz-kpi">
-            <span className="viz-kpi-k">Thm. 6.4 peak Aₙ</span>
+            <span className="viz-kpi-k">Thm. 6.4 peak A<sub>n</sub></span>
             <span className="viz-kpi-v">{formatCompact(pathData.peak)}</span>
           </div>
           <div className="viz-kpi">
-            <span className="viz-kpi-k">Ratio bₙ / Aₙ</span>
+            <span className="viz-kpi-k">Ratio b<sub>n</sub> / A<sub>n</sub></span>
             <span className="viz-kpi-v viz-kpi-accent">{pathData.ratio.toFixed(4)}</span>
           </div>
         </div>
@@ -453,7 +453,7 @@ export default function PathAsymptoticsChart() {
           <div className="viz-legend">
             <span className="viz-leg-item">
               <i className="viz-swatch" style={{ background: 'var(--chart-primary)' }} />
-              Exact bₚ(Pₙ)
+              Exact b<sub>p</sub>(P<sub>n</sub>)
             </span>
             <span className="viz-leg-item">
               <i className="viz-swatch viz-swatch-line" style={{ background: 'var(--chart-secondary)' }} />
